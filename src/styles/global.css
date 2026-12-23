@@ -905,3 +905,14 @@ html:has(dialog.cv-sheet[open]) .home, html:has(dialog.cv-sheet[open]) .dock { f
 .four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
 .four .shot { margin: 4px 0 !important; }
 @media (min-width: 900px) { :root:not([data-view='vertical']) .cs .shot.small .s1 { max-height: calc(100svh - 470px); } :root:not([data-view='vertical']) .cs .four .shot .s1 { max-height: calc((100svh - 440px) / 2); } }
+/* Resume viewer: dark, to match the Drive viewer */
+.cv-sheet::backdrop { background: rgba(8,9,11,.9); }
+.cv-in { background: #1e1f22; }
+.cv-bar { border-bottom-color: rgba(255,255,255,.08); color: #f2f2f3; }
+.cv-bar b { color: #f2f2f3; }
+.cv-bar .close { background: rgba(255,255,255,.1); color: #fff; }
+.cv-bar .close:hover { background: rgba(255,255,255,.2); }
+.cv-bar .btn { background: #fff !important; color: #111 !important; border-color: #fff !important; box-shadow: none !important; }
+.cv-in iframe { background: #2a2b2e; }
+.cv-open { color: #b8bac0; border-top: 1px solid rgba(255,255,255,.08); }
+.cv-open a { color: #fff; }
