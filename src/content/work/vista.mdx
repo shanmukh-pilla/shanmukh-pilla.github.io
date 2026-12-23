@@ -7,7 +7,7 @@ coverAlt: Smartwatch and phone screens of the Vista smart home app in white and 
 color: '#ff6b35'
 dark: true
 frame: inset
-ready: false
+ready: true
 kind: case-study
 order: 4
 context: Personal concept project
@@ -18,5 +18,121 @@ tags: [IoT, Cross-device, Interaction design]
 year: "2024"
 ---
 
-## Full case study in progress
+<Stats items={[
+  { v: '3', l: 'touchpoints: phone, watch, voice' },
+  { v: '1', l: 'shared structure: rooms first' },
+  { v: 'Rooms', l: 'not device types, organise everything' },
+  { v: 'Figma', l: 'concept and interactive screens' },
+]} />
 
+## The problem with smart homes
+
+A typical smart home has devices from several manufacturers, and each one comes with its own app and its own logic. Turning off the lights, the TV and the air conditioner can mean three different apps.
+
+When I looked at this as a personal project, I listed what makes it tiring:
+
+- device management is spread across apps,
+- there is no single place to control everything,
+- setup and configuration are complicated,
+- devices are hard to organise by room,
+- hands-free control is limited,
+- it is hard to see at a glance what is on.
+
+My goal was one experience that works the same way whether you are holding your phone, glancing at your watch, or speaking.
+
+## The decision that shaped everything: rooms first
+
+Most apps organise devices by type: lights, plugs, sensors. People don't think about their home like that. They think in rooms: living room, bedroom, kitchen, workspace.
+
+So I made the room the main unit of the whole system. Every room shows its devices, their status, quick toggles and room-specific controls. As someone adds more devices, the structure still holds.
+
+<Figure
+  src="/images/vista/vista-2.webp"
+  alt="Phone screen titled My Rooms with photo cards for each room and small device icons underneath"
+  caption="My Rooms. Each room is a card with a photo of the space and its devices underneath, so you recognise the place before you read the label."
+  n="1"
+  framed
+/>
+
+## The phone: the control centre
+
+The phone app is where everything lives. The dashboard shows what matters right now: active devices, scenes like Morning and Night, and the devices you use most. Deeper management sits one level down.
+
+<Figure
+  src="/images/vista/vista-1.webp"
+  alt="Dashboard with active devices at the top, morning and night scene toggles, and a grid of frequently used devices"
+  caption="The dashboard puts state first: what is on, which scene is active, and quick toggles for frequent devices."
+  n="2"
+  framed
+/>
+
+## Controls that fit the device
+
+A generic on/off switch is not enough for an air conditioner or a TV. Instead of one control for everything, each device type gets its own screen with only the controls that make sense for it.
+
+<Figure
+  src="/images/vista/vista-3.webp"
+  alt="Two phone screens: air conditioner control with a large 24 degree reading and slider, and smart TV control with channel and volume"
+  caption="Air conditioner: temperature, mode, airflow. Smart TV: power, channels, volume, mute and cast."
+  n="3"
+  framed
+/>
+
+## Adding devices without the headache
+
+Setup is often where people give up. I designed the add-device flow inside the room context: you pick a room, then tick the devices that belong there.
+
+<Figure
+  src="/images/vista/vista-4.webp"
+  alt="Bottom sheet titled Add devices to TV Lounge with selectable device tiles, next to the Living Room device screen"
+  caption="Adding devices to a room is a single sheet with visual tiles, so you see the relationship between rooms and devices while you set it up."
+  n="4"
+  framed
+/>
+
+## The watch: only what you need in a glance
+
+I did not shrink the phone app onto the watch. The watch shows the few things you do often: active devices, rooms, quick toggles. Targets are large and navigation is shallow, so a common action takes a couple of taps without reaching for the phone.
+
+<Figure
+  src="/images/vista/vista-5.webp"
+  alt="Six smartwatch screens: home, rooms list, active devices, smart TV control, living room devices, light control with a circular dial"
+  caption="The watch keeps the same room structure as the phone, with fewer controls and bigger targets."
+  n="5"
+  framed
+/>
+
+## Voice: control with feedback
+
+For hands-free control, Vista listens to plain sentences like "Turn on the living room lights" or "Activate a scene". The part I cared most about was feedback, because voice without feedback makes people unsure whether anything happened.
+
+<Steps items={[
+  { k: '01', title: 'Listening', body: 'A clear state shows that Vista is ready.' },
+  { k: '02', title: 'Transcription', body: 'Your request appears as text, so you can check it was understood.' },
+  { k: '03', title: 'Confirmation', body: 'Vista says what it is about to do.', hl: true },
+  { k: '04', title: 'Status', body: 'The result is shown when the action is done.' },
+]} />
+
+<Figure
+  src="/images/vista/vista-6.webp"
+  alt="Three watch screens: Vista logo, a transcribed request to turn on light 1 in the living room, and the confirmation Turning on Light 1 in the living room with a waveform"
+  caption="Voice on the watch: the request is transcribed, then confirmed before it runs."
+  n="6"
+  framed
+/>
+
+## Principles I designed by
+
+<Cards cols={3} items={[
+  { title: 'Simplicity', body: 'Focused screens and a clear hierarchy.' },
+  { title: 'Consistency', body: 'The same patterns on phone, watch and voice.' },
+  { title: 'Accessibility', body: 'Several ways to control the home, for different situations.' },
+  { title: 'Visibility', body: 'Device state always clear at a glance.' },
+  { title: 'Efficiency', body: 'As few steps as possible for common tasks.' },
+]} />
+
+## What I learned
+
+Vista made me design a system instead of a set of screens. The hardest part was keeping one mental model while adapting it to three very different devices.
+
+The main lesson: design around how people think about their space, not around the technology. Organising by rooms and plain sentences turned out to be simpler than organising by device type.
