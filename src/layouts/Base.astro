@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+interface Props { title?: string; description?: string; image?: string; dock?: { href: string; label: string }[]; }
+const { title, description = site.intro, image, dock } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const mainNav = [
+  { href: '/#work', label: 'Work' },
+  { href: '/about/', label: 'About', current: path.startsWith('/about') },
+  { href: '/cv/', label: 'CV', current: path.startsWith('/cv') },
+  { href: '#contact', label: 'Contact' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    <meta name="theme-color" content="#fbf9f5" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot name="top">
+      <header class="topbar">
+        <div class="wrap">
+          <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">SP</span>{site.name}</a>
+          <a class="pill" href={`mailto:${site.email}`} style="--c:#22c55e"><span class="dot"></span>Open to working-student roles</a>
+        </div>
+      </header>
+    </slot>
+    <main id="main"><slot /></main>
+    <footer class="site-footer wrap" id="contact">
+      <div class="footer-card">
+        <p class="label">Get in touch</p>
+        <h2>Let's make something people understand.</h2>
+        <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+        <ul class="pills">
+          {site.links.map((l) => <li><a class="pill" href={l.url} rel="me noopener" target="_blank">{l.label} ↗</a></li>)}
+          <li><a class="pill" href={`mailto:${site.uniEmail}`}>{site.uniEmail}</a></li>
+        </ul>
+      </div>
+      <div class="footer-meta"><span>© {new Date().getFullYear()} {site.name}</span><span>Oldenburg, Germany</span></div>
+    </footer>
+    <nav class="dock" aria-label={dock ? 'Sections' : 'Main'}>
+      {dock
+        ? <>{dock.map((d) => <a href={d.href}>{d.label}</a>)}</>
+        : mainNav.map((n) => <a href={n.href} aria-current={n.current ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+    <script>
+      // Fade sections in as they scroll into view, and mark the dock link for the section in view.
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('.dock a[href^="#"]')];
+      const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean) as HTMLElement[];
+      if (targets.length) {
+        const spy = new IntersectionObserver((es) => es.forEach((e) => {
+          if (!e.isIntersecting) return;
+          links.forEach((a) => {
+            const on = a.hash === `#${e.target.id}`;
+            a.classList.toggle('active', on);
+            if (on) { const d = a.parentElement!; d.scrollTo({ left: a.offsetLeft - d.clientWidth / 2 + a.clientWidth / 2, behavior: "smooth" }); }
+          });
+        }), { rootMargin: '-30% 0px -60% 0px' });
+        targets.forEach((t) => spy.observe(t));
+      }
+    </script>
+  </body>
+</html>

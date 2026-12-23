@@ -1,0 +1,13 @@
+---
+// <Figure src alt caption n wide framed />
+interface Props { src: string; alt: string; caption?: string; n?: string | number; wide?: boolean; framed?: boolean; }
+const { src, alt, caption, n, wide = false, framed = false } = Astro.props;
+import { imgSize } from '../lib';
+const size = await imgSize(src);
+---
+<figure class:list={[{ wide, framed }]}>
+  <img src={src} alt={alt} {...size} loading="lazy" decoding="async" />
+  {(caption || n) && (
+    <figcaption>{n && <span class="fig">Fig. {n}</span>}<span>{caption}</span></figcaption>
+  )}
+</figure>

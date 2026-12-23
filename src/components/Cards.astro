@@ -1,0 +1,15 @@
+---
+// <Cards cols={3} items={[{ k: 'R1', title, body }]} />
+interface Item { k?: string; title: string; body?: string; }
+interface Props { items: Item[]; cols?: 2 | 3; }
+const { items, cols = 2 } = Astro.props;
+---
+<div class:list={['grid-cards', { c3: cols === 3 }]}>
+  {items.map((it) => (
+    <div>
+      {it.k && <div class="k">{it.k}</div>}
+      <h4>{it.title}</h4>
+      {it.body && <p>{it.body}</p>}
+    </div>
+  ))}
+</div>

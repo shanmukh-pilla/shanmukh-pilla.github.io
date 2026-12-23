@@ -1,0 +1,11 @@
+---
+// A real screen placed on the project's colour field.
+import { imgSize } from '../lib';
+interface Props { src: string; alt: string; color: string; frame?: 'none' | 'inset' | 'browser'; big?: boolean; eager?: boolean; }
+const { src, alt, color, frame = 'none', big = false, eager = false } = Astro.props;
+const size = await imgSize(src);
+const img = { src, alt, ...size, loading: eager ? 'eager' : 'lazy', decoding: 'async' } as const;
+---
+<div class:list={['cover', `f-${frame}`, { 'cover-big': big }]} style={`--c:${color}`}>
+  {frame === 'browser' ? <div class="win"><img {...img} /></div> : <img {...img} />}
+</div>

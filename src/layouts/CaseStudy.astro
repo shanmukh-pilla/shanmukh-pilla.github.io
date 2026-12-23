@@ -1,0 +1,55 @@
+---
+import Base from './Base.astro';
+import Cover from '../components/Cover.astro';
+import { inkOn } from '../lib';
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+  entry: CollectionEntry<'work'>;
+  headings: { depth: number; slug: string; text: string }[];
+  index: number;
+  next?: CollectionEntry<'work'>;
+}
+const { entry, headings, index, next } = Astro.props;
+const d = entry.data;
+const sections = headings.filter((h) => h.depth === 2);
+const meta = [
+  d.role.length && { k: 'My role', v: d.role },
+  d.team && { k: 'Team', v: [d.team] },
+  d.context && { k: 'Context', v: [d.context] },
+  d.platform && { k: 'Platform', v: [d.platform] },
+  d.tools.length && { k: 'Tools', v: [d.tools.join(', ')] },
+  d.status && { k: 'Status', v: [d.status] },
+  d.showYear && d.year && { k: 'Year', v: [d.year] },
+].filter(Boolean) as { k: string; v: string[] }[];
+const dock = [{ href: '/#work', label: '← Work' }, ...sections.map((h) => ({ href: `#${h.slug}`, label: h.text }))];
+---
+<Base title={d.title} description={d.summary} image={d.cover} dock={dock}>
+  <article style={`--c:${d.color};--c-ink:${inkOn(d.dark)}`}>
+    <header class="cs-hero">
+      <div class="wrap">
+        <a class="back" href="/#work">← All work</a>
+        <p class="label">{d.kind === 'case-study' ? `Case study ${String(index).padStart(2, '0')}` : 'Project'} · {d.title}</p>
+        <h1>{d.outcome}</h1>
+        <p class="summary">{d.summary}</p>
+      </div>
+    </header>
+    <div class="wrap">
+      <div class="cs-cover-wrap">
+        <Cover src={d.cover} alt={d.coverAlt} color={d.color} frame={d.frame} big eager />
+        <dl class="cs-meta">
+          {meta.map((m) => <div><dt class="label">{m.k}</dt><dd>{m.v.map((x) => <span>{x}</span>)}</dd></div>)}
+        </dl>
+        {d.links.length > 0 && (
+          <p class="cs-links">{d.links.map((l) => <a class="btn primary" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}</p>
+        )}
+      </div>
+      <div class="prose"><slot /></div>
+      {next && (
+        <a class="next" href={`/work/${next.id}/`} style={`--c:${next.data.color}`}>
+          <div><span class="label">Next project</span><h3>{next.data.title}</h3><p>{next.data.outcome}</p></div>
+          <Cover src={next.data.cover} alt="" color={next.data.color} frame={next.data.frame} />
+        </a>
+      )}
+    </div>
+  </article>
+</Base>

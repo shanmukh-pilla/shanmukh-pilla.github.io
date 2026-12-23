@@ -1,0 +1,171 @@
+---
+title: Recipe-Following Interfaces
+outcome: Showing the whole recipe beat showing one step at a time
+summary: An HCI study in which we built three versions of the same recipe app and measured which layout people found easiest to use and least mentally demanding. The overview layout won on both counts.
+cover: /images/recipe-following-interfaces/recipe-following-interfaces-1.webp
+coverAlt: Five phone screens of the recipe study prototype, with the University of Oldenburg welcome screen in front
+color: '#2f5bff'
+dark: true
+frame: none
+ready: true
+kind: case-study
+order: 1
+context: Master's project, Engineering of Socio-Technical Systems, University of Oldenburg
+role: [HCI research, UX design, Prototyping, Data analysis]
+team: 3 student researchers
+tools: [Figma, SUS, NASA-TLX, Statistical analysis]
+tags: [HCI research, Experimental design, Cognitive load]
+links:
+  - label: Open the Figma prototype
+    url: https://www.figma.com/proto/02lv72LTmZiLgGA7aiaNak/PSY-III-Mini-Project--Copy-?node-id=2-10&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A10
+---
+
+<Stats items={[
+  { v: '3', l: 'layouts, same recipe content' },
+  { v: '85.0', l: 'SUS score of the winning layout' },
+  { v: '1.82', l: 'NASA-TLX workload, lowest of the three' },
+  { v: '35–40 min', l: 'per participant session' },
+]} />
+
+## The question
+
+Recipe apps compete on content: more recipes, better photos. When my two teammates and I looked at them closely, we noticed that almost nobody seemed to think about how the steps are laid out while you are actually cooking.
+
+Following a recipe is not just reading. You keep switching attention between the screen and the pan, remember what you already did, and look ahead to what is coming. So we asked a simple question:
+
+> Can the way information is laid out change how well people perform a task and how hard it feels?
+
+<Figure
+  src="/images/recipe-following-interfaces/recipe-following-interfaces-2.webp"
+  alt="Four research questions: accuracy, efficiency, usability (SUS) and workload (NASA-TLX)"
+  caption="We broke the question into four: does layout affect accuracy, completion time, perceived usability and mental workload?"
+  n="1"
+  framed
+/>
+
+## What makes cooking hard
+
+Before building anything, we read up on procedural tasks and cognitive load and listed the problems people run into while cooking from a screen:
+
+- losing track of where they are,
+- forgetting an instruction they read a minute ago,
+- missing a detail like a quantity or a time,
+- scrolling back and forth between steps,
+- feeling more mental effort as the recipe gets more complex.
+
+That list gave us our hypothesis: **the structure of information may affect performance as much as the information itself.**
+
+## Three layouts, one variable
+
+The hardest part of the project was keeping the comparison fair. Every participant saw exactly the same recipe text. Only the layout changed.
+
+<Figure
+  src="/images/recipe-following-interfaces/recipe-following-interfaces-3.webp"
+  alt="Three phone screens side by side: Step-by-Step, Overview and Visual Timeline layouts"
+  caption="The independent variable. A shows one step, B shows every step with your position marked, C arranges steps along a timeline."
+  n="2"
+  framed
+/>
+
+<Cards cols={3} items={[
+  { k: 'A', title: 'Step-by-Step', body: 'Only the current instruction is on screen. The idea: fewer distractions, full focus on the task in front of you.' },
+  { k: 'B', title: 'Overview', body: 'The whole recipe is visible: what you did, where you are, what comes next.' },
+  { k: 'C', title: 'Timeline', body: 'Steps arranged along a sequence, to help people build a mental model of the whole process.' },
+]} />
+
+Step-by-Step looks like the simplest design, so it was the obvious favourite on paper. The study tested that assumption.
+
+## Building the prototypes
+
+We built all three as interactive mobile prototypes in Figma. Visual style, type, buttons and recipe content were identical, so layout would be the only thing that could explain a difference.
+
+It took several iterations and a lot of discussion in the team. The hard part was balancing realism and control: participants had to feel they were using a real app, while every version stayed identical except for the arrangement of steps.
+
+<Figure
+  src="/images/recipe-following-interfaces/recipe-following-interfaces-7.webp"
+  alt="Figma canvas with a start screen and three rows of screens labelled Layout 1, Layout 2 and Layout 3"
+  caption="The Figma file: one shared start flow, then a full screen set for each layout."
+  n="3"
+  framed
+/>
+
+## Running the study
+
+Designing the session was as much work as designing the screens. We wrote participant instructions, prepared the questionnaires, ran the sessions and recorded observations.
+
+<Figure
+  src="/images/recipe-following-interfaces/recipe-following-interfaces-4.webp"
+  alt="Diagram of the session: onboarding, familiarisation, then a loop of task and questionnaire repeated three times, then conclusion"
+  caption="One session took 35–40 minutes. Each participant used all three layouts."
+  n="4"
+  framed
+/>
+
+<Steps items={[
+  { k: 'Start', title: 'Onboarding', body: 'Consent and demographics.' },
+  { k: 'Practice', title: 'Familiarisation', body: 'A practice task so the first real task is not also a learning task.' },
+  { k: 'Loop ×3', title: 'Task + questionnaire', body: 'One recipe task per layout, with SUS and NASA-TLX straight after.', hl: true },
+  { k: 'End', title: 'Debrief', body: 'Conclusion and questions.' },
+]} />
+
+One decision mattered a lot: **people filled in the questionnaires immediately after each task**, not at the end. That way they rated the layout they had just used, instead of comparing three from memory.
+
+<Figure
+  src="/images/recipe-following-interfaces/recipe-following-interfaces-5.webp"
+  alt="Timeline of one task: briefing 2 min, exploration 1–3 min, critical checkpoints 5–6 min, completion under 1 min"
+  caption="Each task followed the same 8–10 minute protocol. At the critical checkpoints, participants had to confirm predefined task parameters, which is where accuracy shows."
+  n="5"
+  framed
+/>
+
+## How we measured it
+
+We combined two standard instruments, because usability and effort are not the same thing. A layout can feel pleasant and still be tiring.
+
+<Cards items={[
+  { k: 'SUS', title: 'System Usability Scale', body: 'How usable each layout felt. Higher is better.' },
+  { k: 'NASA-TLX', title: 'Task Load Index', body: 'Mental demand, effort, frustration and perceived performance. Lower is better.' },
+]} />
+
+## Results
+
+The Overview layout came out on top on both measures: the highest usability score and the lowest workload. Step-by-Step, the layout that shows the least, was rated least usable and most demanding.
+
+<BarsRow>
+  <Bars title="Usability (SUS)" note="Score, 0–100. Higher is better." max={100} better="higher" items={[
+    { label: 'Overview', value: 85.0 },
+    { label: 'Timeline', value: 67.3 },
+    { label: 'Step-by-Step', value: 62.5 },
+  ]} />
+  <Bars title="Workload (NASA-TLX)" note="Score. Lower is better." max={6} better="lower" digits={2} items={[
+    { label: 'Overview', value: 1.82 },
+    { label: 'Timeline', value: 3.07 },
+    { label: 'Step-by-Step', value: 5.08 },
+  ]} />
+</BarsRow>
+
+<Figure
+  src="/images/recipe-following-interfaces/recipe-following-interfaces-6.webp"
+  alt="Two bar plots with error bars, SUS and NASA-TLX for each layout"
+  caption="The original analysis plots, with error bars."
+  n="6"
+  framed
+/>
+
+## What the numbers mean
+
+People wanted context. Seeing what was coming next made them more confident and less unsure about what to do. When we hid that context to "simplify" the screen, participants kept wanting to know where they were in the overall process.
+
+> Simplifying what is on screen does not always make a task simpler.
+
+For a recipe app, this points to a clear design direction: keep the whole procedure visible, and mark the current step strongly, rather than hiding everything except the current step.
+
+## Limits
+
+We tested with a small group, in a simulated cooking setup, not in real kitchens. Next steps would be a larger sample, real cooking, and other interaction patterns such as voice guidance or layouts that adapt to the user.
+
+## What I took away
+
+Before this project I saw layout as a way to organise content. Now I see it as something that shapes attention, memory, decisions, confidence and mental effort.
+
+It was also my first full experiment: designing conditions, running sessions, and analysing usability and workload data. The habit I kept from it is to test a design decision with real people and data before treating it as true.

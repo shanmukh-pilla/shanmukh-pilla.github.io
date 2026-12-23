@@ -1,0 +1,35 @@
+/* Design tokens. Swap the whole look from this one file.
+   Each project also has its own colour, set in its MDX file (color + dark). */
+:root {
+  --ink: #16142b;        /* near-black with a violet cast */
+  --ink-2: #47455e;      /* body text, 9:1 on paper */
+  --ink-3: #6c6a80;      /* labels, 5:1 on paper */
+  --paper: #fbf9f5;      /* warm off-white page */
+  --card: #ffffff;
+  --tint: #f1eee8;
+  --rule: #e4e0d8;
+
+  --cobalt: #2f5bff;     /* site accent */
+  --sun: #ffd23f;
+  --violet: #7c5cff;
+  --tangerine: #ff6b35;
+  --teal: #0e8a7e;
+  --blush: #ffb4c6;
+  --lime: #b8e986;
+  --coral: #ff4f5a;
+  --indigo: #1f1b4d;
+
+  --accent: var(--cobalt);
+  --accent-ink: #ffffff;
+
+  --display: 'Bricolage Grotesque Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --max: 1240px;
+  --text: 700px;
+  --gutter: clamp(18px, 4.5vw, 44px);
+  --radius: 28px;
+  --radius-s: 16px;
+  --shadow: 0 1px 2px rgba(22, 20, 43, .06), 0 12px 32px -12px rgba(22, 20, 43, .18);
+}

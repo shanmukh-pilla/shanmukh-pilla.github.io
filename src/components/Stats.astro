@@ -1,0 +1,8 @@
+---
+// <Stats items={[{ v: '3', l: 'layouts compared' }]} />
+interface Props { items: { v: string; l: string }[]; }
+const { items } = Astro.props;
+---
+<div class="stats">
+  {items.map((s) => <div><div class="v">{s.v}</div><div class="l">{s.l}</div></div>)}
+</div>

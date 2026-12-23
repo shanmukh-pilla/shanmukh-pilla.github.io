@@ -1,0 +1,20 @@
+---
+// Horizontal bar chart drawn with HTML, readable by screen readers.
+// <Bars title="SUS" note="Higher is better" max={100} better="higher" items={[{ label, value }]} />
+interface Props { title: string; note?: string; max: number; better?: 'higher' | 'lower'; items: { label: string; value: number }[]; digits?: number; }
+const { title, note, max, better = 'higher', items, digits = 1 } = Astro.props;
+const best = better === 'higher' ? Math.max(...items.map((i) => i.value)) : Math.min(...items.map((i) => i.value));
+---
+<figure class="bars">
+  <h4>{title}</h4>
+  {note && <p class="note">{note}</p>}
+  <ol>
+    {items.map((it) => (
+      <li class:list={[{ best: it.value === best }]}>
+        <span>{it.label}</span>
+        <span class="track" aria-hidden="true"><span class="fill" style={`width:${(it.value / max) * 100}%`}></span></span>
+        <span class="val">{it.value.toFixed(digits)}</span>
+      </li>
+    ))}
+  </ol>
+</figure>

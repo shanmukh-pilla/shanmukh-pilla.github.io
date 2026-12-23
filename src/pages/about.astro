@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, education, experience } from '../data/site';
+const interests = [
+  { t: 'Human-Computer Interaction', c: 'var(--sun)' },
+  { t: 'Human-centred AI', c: 'var(--blush)' },
+  { t: 'Explainable interfaces', c: 'var(--lime)' },
+  { t: 'Spatial & mixed reality', c: '#e6e0ff' },
+];
+---
+<Base title="About">
+  <section class="wrap about">
+    <p class="label">About</p>
+    <h1>Hi, I'm Shanmukh. I design products, build them, and test whether they work for people.</h1>
+    <div class="cols">
+      <div class="text">
+        <p>I'm a product designer and developer. I have contributed to digital products from early concepts to user-focused solutions, in industrial platforms, mobile applications and startups.</p>
+        <p>My background is in computer science. Over time my interest moved towards Human-Computer Interaction and human-centred AI: how people understand the systems they use, and how a design decision can be checked with evidence instead of taste.</p>
+        <p>Right now I'm doing my Master's in Engineering of Socio-Technical Systems at the University of Oldenburg and working as a research assistant at DFKI.</p>
+      </div>
+      <ul class="tiles">{interests.map((i) => <li style={`background:${i.c}`}>{i.t}</li>)}</ul>
+    </div>
+    <div class="rows-grid">
+      <div><h2 class="label">Experience</h2><ul class="rows">{experience.map((x) => <li><span><strong>{x.title}</strong>, {x.place}<br /><small>{x.type}</small></span><small>{x.period}</small></li>)}</ul></div>
+      <div><h2 class="label">Education</h2><ul class="rows">{education.map((x) => <li><span><strong>{x.title}</strong>{x.place && <><br /><small>{x.place}</small></>}</span><small>{x.period}</small></li>)}</ul></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .about { padding-top: clamp(40px, 7vw, 90px); }
+  h1 { font-size: clamp(36px, 5.6vw, 72px); letter-spacing: -.04em; margin: 14px 0 40px; max-width: 18ch; }
+  .cols { display: grid; gap: 28px; }
+  @media (min-width: 900px) { .cols { grid-template-columns: 1.3fr 1fr; gap: 56px; } }
+  .text p { color: var(--ink-2); font-size: 18px; }
+  .tiles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tiles li { border-radius: 22px; padding: 22px 18px; font-family: var(--display); font-weight: 650; font-size: 19px; line-height: 1.15; min-height: 120px; display: flex; align-items: flex-end; }
+  .rows-grid { display: grid; gap: 18px; margin-top: 64px; }
+  @media (min-width: 900px) { .rows-grid { grid-template-columns: 1.3fr 1fr; } }
+  .rows { list-style: none; padding: 8px 22px; margin: 12px 0 0; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); }
+  .rows li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .rows li:last-child { border-bottom: 0; }
+  .rows small { color: var(--ink-3); font-size: 14px; white-space: nowrap; }
+</style>

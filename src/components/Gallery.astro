@@ -1,0 +1,16 @@
+---
+// <Gallery cols={2} items={[{ src, alt, caption }]} />
+interface Item { src: string; alt: string; caption?: string; }
+interface Props { items: Item[]; cols?: 2 | 3; framed?: boolean; }
+const { items, cols = 2, framed = false } = Astro.props;
+import { imgSize } from '../lib';
+const sized = await Promise.all(items.map(async (it) => ({ ...it, size: await imgSize(it.src) })));
+---
+<div class:list={['gallery', `c${cols}`]}>
+  {sized.map((it) => (
+    <figure class:list={[{ framed }]}>
+      <img src={it.src} alt={it.alt} {...it.size} loading="lazy" decoding="async" />
+      {it.caption && <figcaption><span>{it.caption}</span></figcaption>}
+    </figure>
+  ))}
+</div>

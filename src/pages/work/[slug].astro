@@ -1,0 +1,27 @@
+---
+import { render } from 'astro:content';
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import { getWork } from '../../lib';
+import Figure from '../../components/Figure.astro';
+import Gallery from '../../components/Gallery.astro';
+import Cards from '../../components/Cards.astro';
+import Stats from '../../components/Stats.astro';
+import Steps from '../../components/Steps.astro';
+import Trio from '../../components/Trio.astro';
+import Bars from '../../components/Bars.astro';
+import BarsRow from '../../components/BarsRow.astro';
+import Todo from '../../components/Todo.astro';
+
+export async function getStaticPaths() {
+  const { pages } = await getWork();
+  return pages.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, next: pages.length > 1 ? pages[(i + 1) % pages.length] : undefined, index: i + 1 },
+  }));
+}
+const { entry, next, index } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+<CaseStudy entry={entry} headings={headings} next={next} index={index}>
+  <Content components={{ Figure, Gallery, Cards, Stats, Steps, Trio, Bars, BarsRow, Todo }} />
+</CaseStudy>

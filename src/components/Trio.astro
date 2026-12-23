@@ -1,0 +1,10 @@
+---
+// Need → question → decision, side by side.
+interface Props { need: string; question: string; decision: string; labels?: [string, string, string]; }
+const { need, question, decision, labels = ['What people needed', 'The question', 'What I designed'] } = Astro.props;
+---
+<div class="trio">
+  <div><span class="label">{labels[0]}</span><p>{need}</p></div>
+  <div><span class="label">{labels[1]}</span><p>{question}</p></div>
+  <div><span class="label">{labels[2]}</span><p>{decision}</p></div>
+</div>
