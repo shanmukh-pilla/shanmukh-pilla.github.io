@@ -66,7 +66,7 @@ const meta = [
     <nav class="dock" aria-label="Chapters">
       <button class="rb step prev" type="button" aria-label="Previous chapter"><Icons name="left" /></button>
       <div class="chap">
-        <button class="chap-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="chapters"><span class="cn">01</span><span class="ct">Intro</span><span class="cc" aria-hidden="true">▾</span></button>
+        <button class="chap-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="chapters"><span class="cn">•</span><span class="ct">Intro</span><span class="cc" aria-hidden="true">▾</span></button>
         <div class="chap-pop" id="chapters" hidden></div>
       </div>
       <button class="rb step next" type="button" aria-label="Next chapter"><Icons name="right" /></button>
@@ -89,7 +89,8 @@ const meta = [
       const go = (p: HTMLElement) => horizontal() ? p.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' }) : p.scrollIntoView({ behavior: 'smooth', block: 'start' });
       nav.innerHTML = '';
       const btn = document.querySelector<HTMLButtonElement>('.chap-btn')!;
-      const pad = (n: number) => String(n).padStart(2, '0');
+      const last = panels.length - 1;
+      const pad = (n: number) => (n === 0 || n === last ? '•' : String(n).padStart(2, '0'));
       const open = (v: boolean) => { nav.hidden = !v; btn.setAttribute('aria-expanded', String(v)); if (v) nav.querySelector<HTMLElement>('a.on')?.scrollIntoView({ block: 'nearest' }); };
       btn.addEventListener('click', (e) => { e.stopPropagation(); open(nav.hidden); }, { signal });
       document.addEventListener('click', (e) => { if (!nav.hidden && !(e.target as HTMLElement).closest('.chap')) open(false); }, { signal });
