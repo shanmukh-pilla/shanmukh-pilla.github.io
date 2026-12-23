@@ -5,7 +5,7 @@ import Phone from '../components/Phone.astro';
 import Icons from '../components/Icons.astro';
 import type { CollectionEntry } from 'astro:content';
 interface Props { entry: CollectionEntry<'work'>; next?: CollectionEntry<'work'>; }
-const { entry } = Astro.props;
+const { entry, next } = Astro.props;
 const d = entry.data;
 const cover = { src: d.cover, ...(await imgSize(d.cover)) };
 const back = '/#research';
@@ -48,7 +48,8 @@ const meta = [
           <h2>Thanks for reading.</h2>
           <p>That was {d.title}. If you would like to talk about it, or about a role, I would love to hear from you.</p>
           <div class="end-btns">
-            <button class="btn dark to-start" type="button">↑ Back to the start</button>
+            <button class="btn to-start" type="button">↑ Back to the start</button>
+            {next && <a class="btn dark next-case" href={`/work/${next.id}/`}>Next case study →<span class="nx">{next.data.title}</span></a>}
             <a class="rb close-x" href={back} aria-label="Close and go back to all work" title="Close"><Icons name="x" /></a>
           </div>
         </div>

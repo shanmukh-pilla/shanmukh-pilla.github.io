@@ -1,4 +1,6 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import Base from '../layouts/Base.astro';
 import Phone from '../components/Phone.astro';
 import Icons from '../components/Icons.astro';
@@ -28,6 +30,8 @@ const sets = {
   vid: videos.map((v) => ({ title: v.title, text: 'Edited for OutofTheBox EA, a YouTube channel that explains SAP topics in a simple, friendly way. I also designed its thumbnails.', focus: ['Video editing'], video: v.id, alt: v.title })),
   film: films.map((f) => ({ title: f.title, text: `${f.note}, made with friends under the name Uga Films.`, focus: ['Short film'], video: f.id, alt: f.title })),
 };
+const cvFile = '/Shanmukh_Pilla_CV.pdf';
+const hasCv = fs.existsSync(path.join(process.cwd(), 'public', cvFile));
 const seen = new Set<string>();
 const xp = experience.filter((x) => (seen.has(x.place) ? false : (seen.add(x.place), true)));
 const url = (l: string) => site.links.find((x) => x.label === l)!.url;
@@ -61,12 +65,11 @@ const socials = [
         </ul>
       </div>
       <div class="actions">
-        <a class="raised" href="/cv/"><Icons name="down" />Download resume</a>
+        {hasCv ? <button class="raised open-cv" type="button" aria-haspopup="dialog"><Icons name="down" />Download resume</button> : <a class="raised" href="/cv/"><Icons name="down" />Download resume</a>}
       </div>
       <p class="thanks">
-        Designing experiences that <b>simplify complexity</b>
+        Designing experiences that simplify complexity
         <button class="heart" type="button" aria-label="Send some love"><Icons name="heart" /><span class="n"></span></button>
-        <span class="sig">Shanmukh Pilla</span>
       </p>
     </aside>
 
@@ -126,6 +129,19 @@ const socials = [
             </div>
           </div>
         </dialog>
+        {hasCv && (
+          <dialog class="cv-sheet" aria-label="Resume">
+            <div class="cv-in">
+              <div class="cv-bar">
+                <b>Resume · Shanmukh Pilla</b>
+                <a class="btn dark" href={cvFile} download>Download resume</a>
+                <button class="close raised" type="button" aria-label="Close"><Icons name="x" /></button>
+              </div>
+              <iframe data-src={`${cvFile}#view=FitH`} title="Resume of Shanmukh Pilla"></iframe>
+              <a class="cv-open" href={cvFile} target="_blank" rel="noopener">Open the PDF in a new tab ↗</a>
+            </div>
+          </dialog>
+        )}
         <script type="application/json" id="shows-data" set:html={JSON.stringify(sets)} />
       </section>
 
@@ -179,9 +195,8 @@ const socials = [
       </div>
 
       <p class="thanks m">
-        Designing experiences that <b>simplify complexity</b>
+        Designing experiences that simplify complexity
         <button class="heart" type="button" aria-label="Send some love"><Icons name="heart" /><span class="n"></span></button>
-        <span class="sig">Shanmukh Pilla</span>
       </p>
     </main>
   </div>
@@ -264,6 +279,15 @@ const socials = [
       dlg.querySelector('.next')!.addEventListener('click', () => fill(cur + 1), { signal });
       dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }, { signal });
       dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') fill(cur + 1); if (e.key === 'ArrowLeft') fill(cur - 1); }, { signal });
+
+      // Resume viewer.
+      const cv = document.querySelector<HTMLDialogElement>('dialog.cv-sheet');
+      if (cv) {
+        const fr = cv.querySelector('iframe')!;
+        document.querySelectorAll('.open-cv').forEach((b) => b.addEventListener('click', () => { if (!fr.src) fr.src = fr.dataset.src!; cv.showModal(); }, { signal }));
+        cv.querySelector('.close')!.addEventListener('click', () => cv.close(), { signal });
+        cv.addEventListener('click', (e) => { if (e.target === cv) cv.close(); }, { signal });
+      }
 
       // Creative works tabs.
       const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tabs [role=tab]')];

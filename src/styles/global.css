@@ -709,3 +709,50 @@ html:has(.cs) { scroll-snap-type: none !important; }
 }
 :root[data-view='vertical'] .prose figure .frame img { max-height: 70vh; }
 @media (max-width: 899px) { .cs .intro-panel .phones-hero .phone { --pw: 92px !important; } .cs .intro-panel .phones-hero .phone:nth-child(2) { --pw: 110px !important; } }
+
+/* ================= Round 7: one accent colour, fuller chapters ================= */
+:root { --acc: #3154f5; --acc-soft: #eef1ff; --acc-line: #cdd6ff; }
+/* Footer: one colour */
+.thanks, .thanks b { color: var(--ink-2) !important; font-weight: 400; }
+.thanks .sig { display: none; }
+/* Accent on labels, numbers and highlights */
+.panel:not(.intro-panel):not(.end-panel) > .lbl::before { color: var(--acc); }
+.cs .grid-cards .k, .cs .steps .k, .cs .rq .n, .learned .k { color: var(--acc); }
+.learned .k::after { color: var(--ink-4); }
+.cs .stats .v { color: var(--acc); }
+.cs .bars li.best .fill { background: var(--acc); }
+.cs .prose blockquote { border-left-color: var(--acc); }
+.cs .steps li.hl, .cs .trio > div:last-child { background: var(--acc-soft); border-color: var(--acc-line); }
+.cs .rq .n { background: var(--acc-soft); }
+.cs .taskbar .bar > div.hl { background: var(--acc); }
+.cs .flow .loop { border-color: var(--acc-line); }
+.intro-panel .kicker i { background: var(--acc); }
+.dock .seg a.on { background: var(--ink); }
+/* User needs: tinted story cards with a quote mark, filling the chapter */
+#s-user-needs .grid-cards > div { position: relative; background: var(--acc-soft); border-color: transparent; padding: 22px 22px 26px; min-height: 150px; }
+#s-user-needs .grid-cards > div::after { content: '“'; position: absolute; right: 18px; top: 4px; font-size: 54px; line-height: 1; color: var(--acc-line); font-weight: 600; }
+#s-user-needs .grid-cards h4 { font-size: 16px; line-height: 1.35; margin-top: 12px; }
+#s-user-needs .grid-cards p { font-size: 13px; }
+/* Side-scrolling panels: content sits in the middle, no empty bottom */
+@media (min-width: 900px) {
+  :root:not([data-view='vertical']) .cs .panel:not(.intro-panel):not(.end-panel) > .body { display: flex; flex-direction: column; justify-content: center; }
+  :root:not([data-view='vertical']) .cs .panel > .body > * { flex: none; }
+}
+/* Ending: back to the start or on to the next case */
+.end-btns { align-items: center; }
+.next-case { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1.2; padding-top: 9px; padding-bottom: 9px; }
+.next-case .nx { font-size: 11px; font-weight: 400; opacity: .7; }
+/* Resume viewer */
+.open-cv { font: inherit; border: 0; cursor: pointer; }
+.cv-sheet { border: 0; padding: 0; width: min(900px, calc(100vw - 24px)); max-width: none; height: calc(100vh - 40px); max-height: none; background: transparent; overflow: visible; }
+.cv-sheet::backdrop { background: rgba(17,24,39,.32); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
+html:has(dialog.cv-sheet[open]) .home, html:has(dialog.cv-sheet[open]) .dock { filter: blur(14px); }
+.cv-sheet[open] { animation: sheet-in .45s cubic-bezier(.2,.9,.2,1); }
+.cv-in { height: 100%; display: flex; flex-direction: column; background: var(--card); border-radius: 26px; overflow: hidden; box-shadow: 0 40px 90px -30px rgba(0,0,0,.45); }
+.cv-bar { display: flex; align-items: center; gap: 10px; padding: 14px 14px 14px 22px; border-bottom: 1px solid var(--line); }
+.cv-bar b { flex: 1; font-size: 14px; }
+.cv-bar .close { position: static; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 0; background: var(--card); cursor: pointer; color: var(--ink); }
+.cv-bar .close svg { width: 15px; height: 15px; }
+.cv-in iframe { flex: 1; width: 100%; border: 0; background: #f4f5f7; }
+.cv-open { font-size: 12.5px; color: var(--ink-3); text-align: center; padding: 10px; }
+.next-case { height: auto; min-height: 44px; padding: 8px 18px; } .next-case .nx { color: rgba(255,255,255,.72); opacity: 1; margin-top: 2px; }
