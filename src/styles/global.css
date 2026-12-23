@@ -371,3 +371,12 @@ figcaption .fig { font-family: var(--mono); font-size: 10.5px; padding: 1px 7px;
 .row .art .phones .phone { --pw: 112px !important; }
 .row .art .phones .phone:nth-child(2) { --pw: 128px !important; }
 @media (max-width: 759px) { .row .art .phones .phone { --pw: 92px !important; } .row .art .phones .phone:nth-child(2) { --pw: 108px !important; } }
+.xp .logo { width: 38px; height: 38px; border-radius: 11px; object-fit: contain; background: #fff; box-shadow: var(--ring); padding: 3px; }
+.thanks { font-size: 12px; }
+.thanks b { color: var(--accent); font-weight: 650; }
+.thanks .sig { display: block; margin-top: 6px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
+.handle .soc { position: relative; }
+.handle .soc::after { content: attr(data-tip); position: absolute; top: calc(100% + 8px); left: 50%; transform: translate(-50%, -4px); font-size: 10.5px; font-weight: 600; white-space: nowrap; padding: 4px 8px; border-radius: 8px; background: var(--ink); color: var(--bg); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 5; }
+.handle .soc:hover::after, .handle .soc:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 1039px) { .ui-sect-first { padding-top: 60px; } }
+.main > .sect:first-child { padding-top: 44px; }

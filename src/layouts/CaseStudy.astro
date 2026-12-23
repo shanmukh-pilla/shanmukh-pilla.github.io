@@ -9,7 +9,7 @@ interface Props { entry: CollectionEntry<'work'>; next?: CollectionEntry<'work'>
 const { entry, next } = Astro.props;
 const d = entry.data;
 const cover = { src: d.cover, ...(await imgSize(d.cover)) };
-const back = d.kind === 'case-study' ? '/#research' : '/#engineering';
+const back = '/#research';
 const meta = [
   ['Role', d.role.join(' · ')],
   ['Team', d.team],

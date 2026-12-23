@@ -6,27 +6,22 @@ import ThemeToggle from '../components/ThemeToggle.astro';
 import { getWork, imgSize } from '../lib';
 import { site, testimonials, experience, uiShots } from '../data/site';
 
-const { caseStudies, more } = await getWork();
+const { caseStudies } = await getWork();
 const md = (s = '') => s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-const withCover = (list: typeof more) => Promise.all(list.map(async (e) => ({ e, cover: { src: e.data.cover, ...(await imgSize(e.data.cover)) } })));
-const research = await withCover(caseStudies);
-const engineeringAll = await withCover(more);
-const engWide = engineeringAll.slice(0, 2);   // the two biggest builds get wide cards
-const engSmall = engineeringAll.slice(2);
+const withCover = (list: typeof caseStudies) => Promise.all(list.map(async (e) => ({ e, cover: { src: e.data.cover, ...(await imgSize(e.data.cover)) } })));
+const research = await withCover(caseStudies.filter((e) => e.data.ready));
 const ui = await Promise.all(uiShots.map(async (u) => ({ ...u, size: await imgSize(u.image) })));
-const icon = { LinkedIn: 'linkedin', Dribbble: 'dribbble', GitHub: 'github' } as const;
 const seen = new Set<string>();
 const xp = experience.filter((x) => (seen.has(x.place) ? false : (seen.add(x.place), true)));
-const github = site.links.find((l) => l.label === 'GitHub')!.url;
+const linkedin = site.links.find((l) => l.label === 'LinkedIn')!.url;
 ---
 <Base>
   <div class="home">
     <aside class="side" aria-label="About Shanmukh">
       <div class="handle">
         <span class="me"><img src="/images/avatar.webp" width="96" height="96" alt="Shanmukh Pilla" /><span>Shanmukh Pilla</span></span>
-        {site.links.map((l) => (
-          <a class="soc raised" href={l.url} target="_blank" rel="me noopener" aria-label={l.label} title={l.label}><Icons name={icon[l.label as keyof typeof icon]} /></a>
-        ))}
+        <a class="soc raised" href={linkedin} target="_blank" rel="me noopener" aria-label="LinkedIn" data-tip="LinkedIn"><Icons name="linkedin" /></a>
+        <a class="soc raised" href={`mailto:${site.email}`} aria-label={`Email ${site.email}`} data-tip="Email me"><Icons name="mail" /></a>
       </div>
       <h1>Hi, I'm Shanmukh Pilla</h1>
       <p class="bio">I'm a <span class="hl">Product Designer &amp; Developer</span> with a computer science background. I've designed for <b>industrial platforms</b>, <b>mobile apps</b> and <b>startups</b>, and I build the prototypes myself.</p>
@@ -35,7 +30,7 @@ const github = site.links.find((l) => l.label === 'GitHub')!.url;
         <h2>Experience</h2>
         <ul class="xp">
           {xp.map((x, i) => (
-            <li><span class="tile" style={`--t:${x.tile}`} aria-hidden="true">{x.mark}</span><div><b>{x.place}{i === 0 && <span class="chip">Currently here</span>}</b><span class="r">{x.title}</span></div></li>
+            <li>{x.logo ? <img class="logo" src={x.logo} width="38" height="38" alt="" loading="lazy" /> : <span class="tile" style={`--t:${x.tile}`} aria-hidden="true">{x.mark}</span>}<div><b>{x.place}{i === 0 && <span class="chip">Currently here</span>}</b><span class="r">{x.title}</span></div></li>
           ))}
         </ul>
       </div>
@@ -43,23 +38,15 @@ const github = site.links.find((l) => l.label === 'GitHub')!.url;
         <a class="raised" href="/cv/"><Icons name="down" />Download resume</a>
       </div>
       <p class="thanks">
-        Forever grateful to my teammates and mentors in Oldenburg for every round of feedback
+        Designing experiences that <b>simplify complexity</b>
         <button class="heart" type="button" aria-label="Send some love"><Icons name="heart" /><span class="n"></span></button>
-        <span class="made">Designed and coded by hand · <a href={github} target="_blank" rel="me noopener">source on GitHub</a></span>
+        <span class="sig">Shanmukh Pilla</span>
       </p>
     </aside>
 
     <main class="main" id="main">
-      <section class="hero sky" aria-label="Introduction">
-        <p class="q">Designing experiences<br />that <b>simplify complexity</b></p>
-        <div class="meta">
-          <p>Product design · HCI research · Prototyping</p>
-          <div class="tags"><span>HCI</span><span>Human-centred AI</span><span>Interactive systems</span></div>
-        </div>
-      </section>
-
       <section class="sect" id="research" aria-labelledby="research-h">
-        <div class="sect-h"><h2 id="research-h">Design &amp; Research</h2><p>Studies and products, each with the reasoning behind it.</p></div>
+        <div class="sect-h"><h2 id="research-h">Selected work</h2><p>Design, development &amp; research, each with the reasoning behind it.</p></div>
         <ul class="rows">
           {research.map(({ e, cover }) => {
             const d = e.data;
@@ -70,7 +57,7 @@ const github = site.links.find((l) => l.label === 'GitHub')!.url;
                     <span class="ctx"><i></i>{d.tags[0]}</span>
                     <h3>{d.title}</h3>
                     <p class="line" set:html={md(d.card ?? d.outcome)} />
-                    <div class="pills">{d.role.slice(0, 3).map((r) => <span>{r}</span>)}</div>
+                    <div class="pills">{(d.role.length ? d.role : d.tools).slice(0, 3).map((r) => <span>{r}</span>)}</div>
                     <span class="more">Read case study <span>→</span></span>
                   </div>
                   <div class="art sky">
@@ -83,49 +70,6 @@ const github = site.links.find((l) => l.label === 'GitHub')!.url;
                     )}
                     {d.badge && <span class="badge" set:html={md(d.badge)} />}
                   </div>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
-      <section class="sect" id="engineering" aria-labelledby="eng-h">
-        <div class="sect-h"><h2 id="eng-h">Engineering</h2><p>Things I designed and built end to end, from interface to code.</p></div>
-        <ul class="rows">
-          {engWide.map(({ e, cover }) => {
-            const d = e.data;
-            return (
-              <li>
-                <a class="row" href={`/work/${e.id}/`} style={`--dot:${d.color}`}>
-                  <div class="txt">
-                    <span class="ctx"><i></i>{d.tags[0]}</span>
-                    <h3>{d.title}</h3>
-                    <p class="line" set:html={md(d.card ?? d.summary)} />
-                    <div class="pills">{d.tools.slice(0, 4).map((r) => <span>{r}</span>)}</div>
-                    <span class="more">See how it works <span>→</span></span>
-                  </div>
-                  <div class="art sky">
-                    <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src={cover.src} width={cover.width} height={cover.height} alt={d.coverAlt} loading="lazy" /></div>
-                    {d.badge && <span class="badge" set:html={md(d.badge)} />}
-                  </div>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-        <ul class="trio-cards">
-          {engSmall.map(({ e, cover }) => {
-            const d = e.data;
-            return (
-              <li>
-                <a class="card" href={`/work/${e.id}/`} style={`--dot:${d.color}`}>
-                  <div class="txt">
-                    <span class="ctx"><i></i>{d.tags[0]}</span>
-                    <h3>{d.title}</h3>
-                    <p class="line" set:html={md(d.card ?? d.outcome)} />
-                  </div>
-                  <div class="art sky"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src={cover.src} width={cover.width} height={cover.height} alt={d.coverAlt} loading="lazy" /></div></div>
                 </a>
               </li>
             );
@@ -155,34 +99,24 @@ const github = site.links.find((l) => l.label === 'GitHub')!.url;
         <h2>Experience</h2>
         <ul class="xp">
           {xp.map((x, i) => (
-            <li><span class="tile" style={`--t:${x.tile}`} aria-hidden="true">{x.mark}</span><div><b>{x.place}{i === 0 && <span class="chip">Currently here</span>}</b><span class="r">{x.title}</span></div></li>
+            <li>{x.logo ? <img class="logo" src={x.logo} width="38" height="38" alt="" loading="lazy" /> : <span class="tile" style={`--t:${x.tile}`} aria-hidden="true">{x.mark}</span>}<div><b>{x.place}{i === 0 && <span class="chip">Currently here</span>}</b><span class="r">{x.title}</span></div></li>
           ))}
         </ul>
       </div>
 
-      <section class="contact sky" id="contact">
-        <h2>Let's build something <em>clear</em>.</h2>
-        <p>I'm looking for working-student roles in UX, UI and product design. The fastest way to reach me is email.</p>
-        <div class="row-btns">
-          <a class="btn accent" href={`mailto:${site.email}`}><Icons name="mail" />{site.email}</a>
-          <a class="raised" href="/cv/"><Icons name="down" />Resume</a>
-        </div>
-      </section>
-
       <p class="thanks m">
-        Forever grateful to my teammates and mentors in Oldenburg
+        Designing experiences that <b>simplify complexity</b>
         <button class="heart" type="button" aria-label="Send some love"><Icons name="heart" /><span class="n"></span></button>
-        <span class="made">Designed and coded by hand · <a href={github} target="_blank" rel="me noopener">source on GitHub</a></span>
+        <span class="sig">Shanmukh Pilla</span>
       </p>
     </main>
   </div>
 
   <nav class="dock" aria-label="Sections">
     <div class="seg">
-      <a href="#research" class="on"><span class="l-long">Design &amp; Research</span><span class="l-short">Research</span></a>
-      <a href="#engineering">Engineering</a>
+      <a href="#research" class="on">Selected work</a>
       <a href="#ui"><span class="l-long">UI Design</span><span class="l-short">UI</span></a>
-      <a href="#contact">Contact</a>
+      <a href="#words">Kind words</a>
     </div>
     <ThemeToggle />
   </nav>
