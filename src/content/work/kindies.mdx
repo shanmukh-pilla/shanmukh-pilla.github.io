@@ -1,8 +1,8 @@
 ---
 title: Kindies
 outcome: Picture books that bring little ones closer to their languages
-summary: A startup concept for Hindi and German picture books for families living in Europe, and the prototype bookstore I designed and built to test it, with a virtual book that turns its pages and reads each word aloud.
-cover: /images/kindies/home.webp
+summary: A startup concept for Hindi and German picture books for families living in Europe, and a prototype bookstore to test it, with a virtual book that turns its pages and reads each word aloud.
+cover: /images/kindies/k-home.webp
 coverAlt: The Kindies home page with the headline Little Books, Big Connections and an illustration of a blue elephant reading with a family
 color: '#f15a24'
 frame: browser
@@ -12,10 +12,10 @@ card: 'A prototype bookstore for Hindi and German picture books, with a virtual 
 kind: case-study
 order: 8
 context: Entrepreneurship project
-role: [Brand and UX design, Front-end development]
 platform: Web (desktop and mobile)
 tools: [React, TypeScript, Vite]
 tags: [Startup, E-commerce, Children]
+palette: ['#FF541E', '#07566B', '#FFBD20', '#152C49', '#5BB4E5', '#152C49']
 ---
 
 ## Background :: Children growing up abroad **rarely see their home language in a book.**
@@ -24,16 +24,16 @@ Many families in Germany and across Europe want their children to grow up with t
 
 Kindies is a startup idea to change that, starting with Hindi and German: one book, two languages, for ages 0 to 4.
 
-## The challenge :: How might a bookshop feel **warm enough for a family, and clear enough to buy from?**
+## The challenge :: How might a bookshop feel **warm enough for a family, and clear enough to buy from?** [xwide]
 
-<Cards items={[
-  { k: 'Challenge 01', title: 'Two audiences', body: 'Parents choose and pay. Toddlers are the readers. The site has to speak to both.' },
-  { k: 'Challenge 02', title: 'Two languages on one page', body: 'Hindi script and German need to sit together without making the page feel crowded.' },
-  { k: 'Challenge 03', title: 'Trust in a new brand', body: 'Nobody knows Kindies yet. The site has to show what is inside a book before anyone buys it.' },
-  { k: 'Challenge 04', title: 'An honest prototype', body: 'Nothing is for sale yet, and the site has to say so without breaking the experience.' },
+<Decide a="The challenge" b="How the design answers" items={[
+  { a: 'Two audiences: parents choose and pay, toddlers are the readers', b: 'Big illustrations carry the brand; the shop around them stays quiet and clear' },
+  { a: 'Hindi script and German on one page', b: 'Every book pairs both languages, and every card says so with a small label' },
+  { a: 'Nobody knows the brand yet', b: 'A virtual book lets parents look inside before they buy' },
+  { a: 'Nothing is for sale yet', b: 'A prototype notice in the top bar, on book pages, in the bag and at checkout' },
 ]} />
 
-## Concept model :: Three kinds of stories, **one familiar world.**
+## Concept model :: Three kinds of stories, **one familiar world.** [wide]
 
 <Figure
   src="/images/kindies/stories.webp"
@@ -42,19 +42,31 @@ Kindies is a startup idea to change that, starting with Hindi and German: one bo
   n="1"
 />
 
-<Steps items={[
-  { k: 'Line 01', title: 'Familiar favourites', body: 'Toddler books children already know, in their home language.' },
-  { k: 'Line 02', title: 'Everyday stories', body: 'Kita, the doctor, the playground, bedtime, in the language of home.' },
-  { k: 'Line 03', title: 'Your world from home', body: 'Festivals, food, family traditions and music.' },
+<Pipe items={[
+  { t: 'Familiar favourites', n: 'Toddler books children already know, in their home language' },
+  { t: 'Everyday stories', n: 'Kita, the doctor, the playground, bedtime' },
+  { t: 'Your world from home', n: 'Festivals, food, family traditions and music' },
 ]} />
 
-## Design strategies :: Soft, round and playful, **but never in the way of buying.** [wide]
+## Information architecture :: A small shop with **clear ways in.** [xwide]
 
-<Steps items={[
-  { k: 'Strategy 01', title: 'Let the art lead', body: 'Big illustrations and book covers carry the brand. The interface stays quiet around them.' },
-  { k: 'Strategy 02', title: 'Both languages, side by side', body: 'Every book pairs Hindi with German, and every card says so with a small label.' },
-  { k: 'Strategy 03', title: 'Look inside first', body: 'A virtual book lets parents read before they buy.', hl: true },
-  { k: 'Strategy 04', title: 'Honest by design', body: 'A prototype notice appears in the announcement bar, on product pages, in the bag and at checkout.' },
+<Tree root="Kindies" note="Prototype bookstore · Hindi + German · ages 0–4" branches={[
+  { title: 'Home', items: ['Hero and categories', 'Featured books', 'Brand story', 'Languages'] },
+  { title: 'Shop', items: ['Search', 'Age, language, category', 'Filters kept in the address'] },
+  { title: 'Book', items: ['Details and price', 'Look inside: virtual book', 'Related books'] },
+  { title: 'Languages', items: ['Hindi first', 'Telugu, Tamil planned', 'Request your language'] },
+  { title: 'Bag', items: ['Quantity', 'Checkout preview', 'No payment, no order'] },
+  { title: 'Our story', items: ['Why Kindies exists', 'The people and the idea'] },
+]} />
+
+<FlowChart title="From the first visit to the checkout preview" steps={[
+  { t: 'Home', kind: 'start' },
+  { t: 'Shop by age and language' },
+  { t: 'Book page' },
+  { t: 'Look inside?', kind: 'q', no: 'Add to bag straight away' },
+  { t: 'Read the virtual book' },
+  { t: 'Bag' },
+  { t: 'Checkout preview', kind: 'end' },
 ]} />
 
 ## Brand & visual language :: Sunny, soft and round, **like the books themselves.** [wide]
@@ -74,38 +86,49 @@ The colours come from a children's picture book: a sunny yellow and a warm coral
   { name: 'Noto Sans Devanagari', use: 'Hindi' },
 ]} />
 
-## Information architecture :: A small shop with **clear ways in.**
-
-<Cards cols={3} items={[
-  { k: 'Home', title: 'The story and the books', body: 'Hero, categories, featured books, the brand story and the languages.' },
-  { k: 'Shop', title: 'Find by age and language', body: 'Search with filters for language, age and category, kept in the address so they can be shared.' },
-  { k: 'Book', title: 'Read before you buy', body: 'Details, quantity, related books and the virtual book.' },
-  { k: 'Languages', title: 'Ask for your language', body: 'Language cards and a form to request the next one.' },
-  { k: 'Bag', title: 'A calm checkout', body: 'The bag and a checkout preview, with no payment and no order.' },
-  { k: 'Our story', title: 'Why Kindies exists', body: 'The people and the idea behind the books.' },
-]} />
-
 ## Key features :: The virtual book **reads with you.** [wide]
 
-<Figure
-  src="/images/kindies/book.webp"
-  alt="The Kindies virtual book open on a spread: the Kindies title page and a picture of the elephant waking up with the Hindi word for good morning"
-  caption="One picture per page, almost no text: a Hindi word, a small reading for grown-ups, and the German word. Tap the picture and it wiggles and speaks; the speaker button reads the word in Hindi, then German."
-  n="2"
-/>
+<div class="split2">
+<div>
+
+One picture per page and almost no text: a Hindi word, a small reading for grown-ups, and the German word.
+
+Tap the picture and it wiggles and speaks. The speaker button reads the word in Hindi, then in German.
 
 Pages turn like a real book on wide screens and one at a time on phones. A strip of thumbnails, arrow keys and swipe all move through it, and reduced motion turns pages instantly.
 
-## The solution :: A bookshop that feels **like a picture book.** [wide]
+</div>
+<Shot src="/images/kindies/k-book.webp" alt="The Kindies virtual book open on a spread: the sun, Suraj, and the banana, Kela, each with its Hindi word, a reading guide and the German word" />
+</div>
 
-<Gallery cols={2} items={[
-  { src: '/images/kindies/shop.webp', alt: 'Shop page with search, age and category filters and four book covers', caption: 'Shop: filters for age, language and category.' },
-  { src: '/images/kindies/product.webp', alt: 'Product page for Meine ersten Hindi-Wörter with a book cover, price and Look inside button', caption: 'Book page: details and a way to look inside.' },
-]} />
+## Shop & book :: Find a book by age and language, **then look inside.** [xwide]
 
-<Phones width={170} items={[
-  { src: '/images/kindies/m-home.webp', alt: 'Kindies home page on a phone', title: 'Home', note: 'On a phone' },
-  { src: '/images/kindies/m-shop.webp', alt: 'Kindies shop page on a phone', title: 'Shop', note: 'Filters stay in reach', lead: true },
+<div class="two">
+<Shot src="/images/kindies/k-shop.webp" alt="Shop All Books with search, age group and category filters and four book covers" caption="Shop: search and filters for age and category." />
+<Shot src="/images/kindies/k-product.webp" alt="Book page for Meine ersten Hindi-Wörter with the cover, demonstration price, Add to Bag and Look inside" caption="Book page: both languages, a demonstration price and Look inside." />
+</div>
+
+## Honest by design :: A calm checkout that **never pretends to sell.** [xwide]
+
+<div class="two">
+<Shot src="/images/kindies/k-cart.webp" alt="Your Shopping Bag with one book, a summary and a prototype notice" caption="Bag: the summary carries a prototype notice." />
+<Shot src="/images/kindies/k-checkout.webp" alt="Checkout preview: Review your bag, with the payment button disabled and a note that no order is placed" caption="Checkout preview: nothing collects payment or places an order." />
+</div>
+
+## Story & languages :: Why Kindies exists, **and which language comes next.** [xwide]
+
+<div class="two">
+<Shot src="/images/kindies/k-story.webp" alt="Our Story: Every Language Has a Story, with the elephant reading with a mother and child" caption="Our story: growing up between cultures." />
+<Shot src="/images/kindies/k-languages.webp" alt="Stories in the Languages We Love: Hindi first, Telugu and Tamil planned, each with a request link" caption="Languages: Hindi first, and a way to ask for the next one." />
+</div>
+
+## On a phone :: The same shop, **one thumb away.** [wide]
+
+<Phones width={150} items={[
+  { src: '/images/kindies/k-m-home.webp', alt: 'Kindies home page on a phone', title: 'Home' },
+  { src: '/images/kindies/k-m-shop.webp', alt: 'Kindies shop page with filters on a phone', title: 'Shop' },
+  { src: '/images/kindies/k-m-product.webp', alt: 'Kindies book page on a phone', title: 'Book', lead: true },
+  { src: '/images/kindies/k-m-book.webp', alt: 'The virtual book cover on a phone, one page at a time', title: 'Virtual book' },
 ]} />
 
 ## What I learned :: A prototype makes an idea **easy to talk about.**
