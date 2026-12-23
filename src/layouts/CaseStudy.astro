@@ -39,7 +39,7 @@ const meta = [
       </section>
       <slot />
       {next && (
-        <section class="panel w-s next-panel" id="s-next" data-label="Next">
+        <section class="panel w-s next-panel" id="s-next" data-label="Next project">
           <p class="lbl" aria-hidden="true">Next project</p>
           <a class="body" href={`/work/${next.id}/`} style={`--c:${next.data.color}`}>
             <div><span class="chip"><i></i>{next.data.title}</span><h3>{next.data.outcome}</h3><p class="muted" style="font-size:13.5px;margin-top:8px">{next.data.summary}</p></div>
