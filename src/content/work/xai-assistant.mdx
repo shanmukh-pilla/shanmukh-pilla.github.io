@@ -2,18 +2,95 @@
 title: Multimodal XAI Assistant
 outcome: Showing users why an AI answered the way it did
 summary: A full-stack dashboard that classifies a question, extracts keywords, estimates confidence and shows each reasoning step next to the answer, so people can judge whether to trust it.
-cover: /images/home/home-7.webp
+cover: /images/xai-assistant/xai-assistant-1.webp
 coverAlt: Assistant interface with a chat in the middle and an explainability panel showing topic, confidence and a reasoning pipeline
 color: '#7c5cff'
 dark: true
 frame: browser
-ready: false
+ready: true
 kind: case-study
 order: 3
 role: [UI/UX design, Full-stack development]
-tools: [React, TypeScript, FastAPI, Python]
+tools: [React, TypeScript, Vite, FastAPI, Python]
 tags: [Explainable AI, Human-AI interaction, Full stack]
 ---
 
-## Full case study in progress
+<Stats items={[
+  { v: '6', l: 'reasoning steps made visible' },
+  { v: '7', l: 'signals in the explainability panel' },
+  { v: '5', l: 'research domains it can recognise' },
+  { v: '2', l: 'parts: React front end, FastAPI back end' },
+]} />
 
+## The problem: answers without reasons
+
+Most conversational AI gives you an answer and nothing else. You can't see why it said what it said, how sure it is, or which ideas drove the decision. So you either trust it blindly or not at all.
+
+That matters most where trust is critical: healthcare, research, sports analytics, immersive technology. I wanted to explore what changes when the interface shows the reasoning signals instead of only the final output.
+
+<Trio
+  labels={['What users lack', 'The question', 'What I built']}
+  need="No view of why a response was generated, how confident the system is, or which concepts influenced it."
+  question="How might we let people judge an AI answer, not just read it?"
+  decision="A dedicated explainability layer next to the chat that shows classification, confidence, keywords and each processing step."
+/>
+
+## The interface
+
+The screen has three parts that work together. You ask in the middle; the panel on the right explains what the system made of your question.
+
+<Figure
+  src="/images/xai-assistant/xai-assistant-1.webp"
+  alt="Three-column interface: navigation on the left, conversation in the middle with the question How does AR and VR work, and an explainability dashboard on the right"
+  caption="Asking “How does AR and VR work?”. The panel shows the detected topic and domain, a confidence score, risk level, interaction type, extracted keywords and the reasoning pipeline."
+  n="1"
+  wide
+  framed
+/>
+
+<Cards cols={3} items={[
+  { k: '01', title: 'Conversation', body: 'A plain chat. You ask in natural language and get a classified answer.' },
+  { k: '02', title: 'Explainability panel', body: 'Topic, domain, confidence score, risk level, interaction type, processing status and the recommended system behaviour.' },
+  { k: '03', title: 'Reasoning pipeline', body: 'Every stage the request went through, ticked off as it happens.' },
+]} />
+
+## Making the pipeline visible
+
+Instead of a spinner, the interface lists each step the system takes. This is the part I think matters most: the user sees the path from their question to the answer.
+
+<Steps items={[
+  { k: '01', title: 'Query received' },
+  { k: '02', title: 'Topic detected' },
+  { k: '03', title: 'Keywords extracted' },
+  { k: '04', title: 'Confidence estimated', hl: true },
+  { k: '05', title: 'Explanation generated' },
+  { k: '06', title: 'Response returned' },
+]} />
+
+## How it is built
+
+I kept interaction and processing apart. The React front end only talks to the FastAPI back end through REST, so the explainability engine can change without touching the interface.
+
+```
+User query → React front end → REST API → FastAPI back end
+  → explainability engine: topic → keywords → confidence → response
+  → explainability dashboard
+```
+
+The engine recognises research domains such as artificial intelligence, AR/VR, human-computer interaction, wearable computing and sports analytics.
+
+## Decisions and trade-offs
+
+<Cards items={[
+  { title: 'Show the middle, not just the end', body: 'Most AI tools hide intermediate reasoning. I surfaced classification, confidence and extracted concepts as first-class parts of the screen.' },
+  { title: 'Research tool, not a chatbot', body: 'I put the effort into explainability and trust, not into making the conversation more clever.' },
+  { title: 'Separate the layers', body: 'A clean client-server split keeps the interface simple and lets the processing logic grow later.' },
+]} />
+
+## Where it could go next
+
+The prototype is a starting point. Next steps I see: connecting a large language model, retrieval-augmented generation, SHAP or LIME explanations, voice and image input, feedback from users in the loop, and above all a user study to measure whether the panel actually changes how much people trust the answers.
+
+## What I learned
+
+Building this made the difference between accuracy and trust concrete for me. A correct answer is not enough if people can't tell whether it is correct. The interface has to give them something to judge it by.

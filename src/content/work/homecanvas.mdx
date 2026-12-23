@@ -7,16 +7,86 @@ coverAlt: 3D view of a furnished two-bedroom apartment with labelled rooms in th
 color: '#ffb4c6'
 dark: false
 frame: browser
-ready: false
+ready: true
 kind: more
 order: 10
-role: []
-tools: [Next.js, React Three Fiber, WebXR]
+platform: Web · VR headset (WebXR)
+tools: [Next.js, React Three Fiber, three.js, WebXR]
 tags: [3D, VR, Spatial interfaces]
 links:
   - label: Open the live studio
     url: https://test-3dmodel-kappa.vercel.app/studio
 ---
 
-## Full case study in progress
+## The idea
 
+Buying a flat off-plan means deciding on a home you can't stand in yet. You get a floor plan and a brochure. HomeCanvas turns that plan into a home you can look around: empty, as the builder hands it over, with its permanent fittings and the real sunlight.
+
+<Figure
+  src="/images/homecanvas/01-landing.webp"
+  alt="HomeCanvas landing page: See your home before it is built, with an upload area for a floor plan and a six-step overview"
+  caption="The start: upload a floor plan (PDF, PNG or JPG) or open the sample home. Six steps from plan to walk-through."
+  n="1"
+  framed
+/>
+
+## From a drawing to a 3D home
+
+The plan is read in the browser. The app reads its text, works out the scale from dimension lines and room sizes, and finds walls, doors, windows and stairs. Because detection is never perfect, there is a step to check and correct the result by hand before the home opens in 3D.
+
+<Figure
+  src="/images/homecanvas/09-trace.webp"
+  alt="A floor plan with detected walls and rooms drawn over it"
+  caption="Detected walls and rooms over the original drawing, ready to be checked."
+  n="2"
+  framed
+/>
+
+One rule shapes the whole app: **the plan stays on the device.** Reading, scaling and tracing all happen in the browser. Nothing needs an account.
+
+## The studio
+
+The studio shows the home at real size. A side list gives every room with its area, and the top bar groups what you can change: rooms, walls, flooring, furniture and lighting.
+
+<Gallery cols={2} items={[
+  { src: '/images/homecanvas/02-empty.webp', alt: 'Empty two-bedroom home in 3D with room labels and areas', caption: 'Empty home: walls, floors, doors and windows as delivered.' },
+  { src: '/images/homecanvas/03-furnished.webp', alt: 'The same home with furniture', caption: 'Furnished: switch with one toggle to check that furniture fits.' },
+]} />
+
+<Gallery cols={2} items={[
+  { src: '/images/homecanvas/04-plan2d.webp', alt: 'Top-down 2D plan view of the home', caption: '2D view, for reading the layout like a plan.' },
+  { src: '/images/homecanvas/07-walk.webp', alt: 'Eye-level view walking through the home', caption: 'Walk: every room at eye level.' },
+]} />
+
+## Light, finishes and plain-language requests
+
+The lighting panel has three modes: even daylight for choosing colours, a sun study that shows where the real sun falls at any hour and season, and an evening mode with lamps on. Floors and wall colours can be changed room by room.
+
+<Figure
+  src="/images/homecanvas/05-lighting.webp"
+  alt="Studio with the lighting panel open, showing Daylight, Sun study and Evening options"
+  caption="Lighting: daylight, sun study and evening."
+  n="3"
+  framed
+/>
+
+Changes can also be typed or spoken, such as “Oak wood flooring in all bedrooms”. Requests are understood with rules written into the app, with no outside AI service, and every change can be undone.
+
+<Figure
+  src="/images/homecanvas/08-ask.webp"
+  alt="Chat panel with suggested requests about materials, rooms, sunlight and furniture"
+  caption="Ask in words: suggested requests grouped by materials, rooms, sunlight and furniture."
+  n="4"
+  framed
+/>
+
+## Built to be trusted
+
+Every edit is stored as an operation on the original home and checked before it is applied. Undo, redo, saving, sharing and the chat all work on that list, so a broken or old link can't corrupt a home. The same scene runs in a VR headset through WebXR, where one metre in the scene is one real metre.
+
+<Stats items={[
+  { v: '1:1', l: 'scale in VR, one scene metre = one real metre' },
+  { v: '5', l: 'model formats you can bring in (GLB, glTF, OBJ, FBX, USD)' },
+  { v: '24', l: 'floor plans in the detection benchmark' },
+  { v: '0', l: 'accounts needed' },
+]} />
