@@ -9,7 +9,7 @@ dark: true
 frame: none
 ready: true
 badge: "SUS **85.0** for the Overview layout"
-card: 'Three layouts of one recipe app. The overview layout scored **SUS 85.0** and the lowest workload.'
+card: 'A controlled study of three recipe layouts: how the way steps are laid out changes accuracy, speed and the effort people feel while cooking.'
 shots: [/images/recipe-following-interfaces/screen-a.webp, /images/recipe-following-interfaces/screen-b.webp, /images/recipe-following-interfaces/screen-c.webp]
 span: w6
 kind: case-study
@@ -22,9 +22,10 @@ tags: [HCI research, Experimental design, Cognitive load]
 links:
   - label: Open the Figma prototype
     url: https://www.figma.com/proto/02lv72LTmZiLgGA7aiaNak/PSY-III-Mini-Project--Copy-?node-id=2-10&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A10
+eyebrow: 'Course research · University of Oldenburg'
 ---
 
-## Problem :: Recipe apps compete on content. Almost none think about **how the steps are laid out.**
+## Background :: Recipe apps compete on content. Almost none think about **how the steps are laid out.**
 
 More recipes, better photos. When my two teammates and I looked closely at recipe apps, almost none of them seemed to think about how the steps are laid out while you are actually cooking.
 
@@ -39,7 +40,7 @@ Following a recipe is not just reading. You switch attention between the screen 
   { n: 'RQ4', title: 'Workload', body: 'How much mental effort does it take? Measured with NASA-TLX.' },
 ]} />
 
-## Research :: Cooking from a screen fails in **four predictable ways.**
+## Findings :: Cooking from a screen fails in **four predictable ways.**
 
 Before building anything, we read up on procedural tasks and cognitive load, and listed what goes wrong when people cook from a screen.
 
@@ -52,7 +53,7 @@ Before building anything, we read up on procedural tasks and cognitive load, and
 
 <Trio labels={['What we saw', 'What we asked', 'Our hypothesis']} need="Most problems were about keeping the whole procedure in mind, not about understanding a single step." question="Is a screen that shows less really easier to cook from?" decision="The structure of information may affect performance as much as the information itself." />
 
-## Three layouts :: Same recipe, same words. **Only the layout changes.** [wide]
+## Concept model :: Same recipe, same words. **Only the layout changes.** [wide]
 
 The hardest part was keeping the comparison fair. Every participant saw exactly the same recipe text. Only the layout changed.
 
@@ -68,7 +69,7 @@ The hardest part was keeping the comparison fair. Every participant saw exactly 
   { k: 'C', title: 'Timeline', body: 'Steps along a sequence, to help people build a mental model of the whole process.' },
 ]} />
 
-## Prototype :: Three prototypes, **identical except for one thing.**
+## Initial interfaces :: Three prototypes, **identical except for one thing.**
 
 We built all three as interactive mobile prototypes in Figma. Visual style, type, buttons and recipe content were identical, so layout was the only thing that could explain a difference.
 
@@ -82,7 +83,7 @@ It took several rounds of discussion in the team. The balance was realism agains
   framed
 />
 
-## Study :: Every participant cooked with **all three layouts.** [wide]
+## Study design :: Every participant cooked with **all three layouts.** [wide]
 
 One session took 35–40 minutes, and every participant used all three layouts.
 
@@ -136,7 +137,7 @@ The Overview layout came out on top on both measures. Step-by-Step, the layout t
 </BarsRow>
 
 
-## Insight :: People feel surer when they can **see where they are.**
+## Key insight :: People feel surer when they can **see where they are.**
 
 People wanted context. Seeing what was coming next made them more confident about what to do. When we hid that context to "simplify" the screen, participants kept wanting to know where they were in the process.
 
@@ -149,7 +150,7 @@ People wanted context. Seeing what was coming next made them more confident abou
   { k: 'Do', title: 'Mark the current step strongly', body: 'Orientation comes from a clear "you are here", not from hiding the rest.' },
 ]} />
 
-## Reflection :: Layout shapes **attention, memory and effort.**
+## What I learned :: Layout shapes **attention, memory and effort.**
 
 **Limits.** We tested with a small group, in a simulated cooking setup, not in real kitchens. Next would be a larger sample, real cooking, and other patterns such as voice guidance or layouts that adapt to the user.
 

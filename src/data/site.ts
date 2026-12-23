@@ -50,9 +50,23 @@ export const experience = [
   { title: 'Programmer Analyst Trainee', place: 'Cognizant', type: 'Internship', period: 'May 2022 – Oct 2022', mark: 'C', tile: '#0b3d91', logo: '/images/logos/cognizant.png' },
 ];
 
-// Smaller UI pieces from the Notion "Recent Works (2)" gallery.
-// To give one its own page later, write an MDX file in src/content/work with kind: more.
-export const uiShots = [
-  { title: 'Mobile app UI', tools: 'Figma', image: '/images/home/home-11.webp', color: '#0e8a7e', alt: 'Collection of mobile app screens designed in Figma' },
-  { title: 'Web UI', tools: 'Figma', image: '/images/home/home-12.webp', color: '#ff6b35', alt: 'Collection of website screens designed in Figma' },
+// UI design showcases, from the Past Projects PDF. Images are cut out of their slides.
+// "focus" repeats the tags each piece had in that PDF.
+export const showcases = [
+  { title: 'AR book finder for libraries', image: '/images/ui/ar-library.webp', focus: ['UX', 'UI', 'AR'], alt: 'Three phone screens: browsing books, a book detail page, and AR arrows leading down a library aisle',
+    text: 'Large libraries make a single book hard to find. Pick a book in the app and AR arrows on the camera view walk you to its shelf, with the distance counting down as you go.' },
+  { title: 'AR city navigation', image: '/images/ui/ar-navigation.webp', focus: ['UI', 'AR'], alt: 'Two phone screens: a list of popular places with crowd levels, and AR directions over a seaside promenade',
+    text: 'New residents and visitors often feel anxious in an unfamiliar city. Directions are drawn onto the live camera view, with crowd levels and walking time shown before you set off.' },
+  { title: 'Vista on the smartwatch', image: '/images/ui/vista-watch.webp', focus: ['UX', 'UI optimisation'], alt: 'Six smartwatch screens for rooms, active devices, a TV remote and a light dimmer',
+    text: 'Managing many devices from the wrist got confusing. Rooms and active devices became the two ways in, with counts for device status and large buttons for quick control.' },
+  { title: 'Vista voice control', image: '/images/ui/vista-voice.webp', focus: ['VUI', 'UX'], alt: 'Three smartwatch screens: the Vista logo, a spoken request, and the confirmation with a sound wave',
+    text: 'For moments when hands are busy. A clear prompt, a prominent microphone and an immediate spoken and written confirmation, so you always know the request was understood.' },
+  { title: 'Music player', image: '/images/ui/music-player.webp', focus: ['User-centred design'], alt: 'Two music player screens on an orange to purple gradient: now playing and a library of albums',
+    text: 'A calmer take on a cluttered category: clear visual hierarchy, simple navigation and playback controls that are easy to reach, so finding and organising music takes less effort.' },
+  { title: 'Instagram, reimagined in a vintage UI', image: '/images/ui/vintage-instagram.webp', focus: ['UI', 'Creativity'], alt: 'Two Instagram screens styled like an old desktop window with menus and scroll bars',
+    text: 'A playful exploration: what if Instagram had been designed for the desktop windows of the 90s? A reminder of how much screen space, touch and expectations have changed.' },
+  { title: 'Job search app', image: '/images/ui/job-search.webp', focus: ['UI'], alt: 'Three job app screens: a dashboard, search results and a job description with an apply button',
+    text: 'Job apps often bury the search. Here the search bar and job types come first, so people reach relevant openings in fewer steps.' },
+  { title: 'UGA short-film streaming', image: '/images/ui/uga-streaming.webp', focus: ['Interaction design', 'UX'], alt: 'Two dark streaming app screens: a home page of short films and a film detail page',
+    text: 'Independent short films get lost on large platforms. A dark, cinematic interface with curated rows such as UGA Short Films and Upcoming gives them a home of their own.' },
 ];

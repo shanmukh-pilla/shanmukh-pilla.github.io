@@ -18,6 +18,8 @@ const work = defineCollection({
     frame: z.enum(['none', 'inset', 'browser']).default('none'), // how the cover sits on the colour
     ready: z.boolean().default(true),
     card: z.string().optional(),
+    eyebrow: z.string().optional(),         // small line above the title on the home card
+    thumb: z.string().optional(),           // cut-out image for the home card (no background)
     badge: z.string().optional(),           // small label on the home thumbnail, may use **bold**            // short line for the home card, may use **bold**
     shots: z.array(z.string()).default([]), // phone screens shown on the home card
     span: z.enum(['w2', 'w3', 'w4', 'w6']).default('w3'), // card width on the home grid       // false = card on the home page, no page yet

@@ -1,29 +1,29 @@
-/* Design tokens. Light is the default; dark is set by the toggle or by the system setting.
-   The accent is the sky blue from the Notion banner. */
+/* Design tokens. Black and white: light is the default; dark comes from the toggle or the system setting. */
 :root {
-  --ink: #0f1d3a;
-  --ink-2: #3f5072;
-  --ink-3: #65728d;
-  --ink-4: #a7b0c2;
-  --head-dim: #8a94a8;
+  --ink: #111827;
+  --ink-2: #4b5363;
+  --ink-3: #6b7280;
+  --ink-4: #c4c8d0;
+  --head-dim: #a3aab8;
   --bg: #ffffff;
-  --canvas: #f2f5fa;
+  --canvas: #f4f5f7;
   --card: #ffffff;
-  --soft: #f5f7fb;
-  --fill: rgba(15, 29, 58, .05);
-  --hair: rgba(15, 29, 58, .08);
-  --ring: inset 0 0 0 1px rgba(15, 29, 58, .07);
-  --lift: 0 1px 2px rgba(15,29,58,.04), 0 18px 44px -20px rgba(15,29,58,.25);
+  --soft: #f6f7f9;
+  --fill: rgba(17, 24, 39, .05);
+  --hair: rgba(17, 24, 39, .08);
+  --ring: inset 0 0 0 1px rgba(17, 24, 39, .07);
+  --lift: 0 1px 2px rgba(17,24,39,.04), 0 18px 44px -20px rgba(17,24,39,.25);
   --glass: rgba(255, 255, 255, .78);
   --raised: linear-gradient(180deg, #f7f8fb, #e6e9f0);
-  --raised-shadow: 0 8px 18px -6px rgba(15,29,58,.22), inset 0 1px 0 #fff, inset 0 -2px 3px rgba(15,29,58,.06);
+  --raised-shadow: 0 8px 18px -6px rgba(17,24,39,.22), inset 0 1px 0 #fff, inset 0 -2px 3px rgba(17,24,39,.06);
 
-  --accent: #3d72d8;
-  --accent-2: #2b5bb8;
-  --accent-soft: #e8f1fd;
-  --sky: linear-gradient(135deg, #e3efff 0%, #f1f7ff 55%, #fbfdff 100%);
-  --grid-line: rgba(61, 114, 216, .07);
-  --tint: #eef4fd;
+  --accent: #111827;
+  --accent-2: #000000;
+  --accent-soft: #f1f2f4;
+  --sky: none;
+  --grid-line: transparent;
+  --tint: #f6f7f9;
+  --line: #e6e8ec;
   --c: var(--accent);
   --c-ink: #ffffff;
 
@@ -35,29 +35,30 @@
   color-scheme: light;
 }
 :root[data-theme='dark'] {
-  --ink: #e9eef8;
-  --ink-2: #b6c1d6;
-  --ink-3: #8d99b2;
-  --ink-4: #4f5c78;
-  --head-dim: #66738f;
-  --bg: #080c18;
-  --canvas: #060913;
-  --card: #0f1526;
-  --soft: #151d32;
+  --ink: #f3f4f6;
+  --ink-2: #c3c7cf;
+  --ink-3: #8f95a1;
+  --ink-4: #4a4f59;
+  --head-dim: #6b7180;
+  --bg: #0b0c0e;
+  --canvas: #08090a;
+  --card: #131417;
+  --soft: #1a1b1f;
   --fill: rgba(255, 255, 255, .06);
   --hair: rgba(255, 255, 255, .08);
   --ring: inset 0 0 0 1px rgba(255, 255, 255, .07);
   --lift: 0 1px 2px rgba(0,0,0,.3), 0 22px 50px -20px rgba(0,0,0,.7);
-  --glass: rgba(17, 24, 42, .72);
-  --raised: linear-gradient(180deg, #1c253d, #121a2e);
+  --glass: rgba(22, 23, 26, .75);
+  --raised: linear-gradient(180deg, #202227, #16171a);
   --raised-shadow: 0 10px 22px -8px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08), inset 0 -2px 3px rgba(0,0,0,.3);
 
-  --accent: #7fb2ff;
-  --accent-2: #a9cbff;
-  --accent-soft: rgba(127, 178, 255, .12);
-  --sky: radial-gradient(120% 140% at 0% 0%, #17305e 0%, #0e1a36 45%, #0b1328 100%);
-  --grid-line: rgba(127, 178, 255, .08);
-  --tint: #111c34;
-  --c-ink: #0b1328;
+  --accent: #f3f4f6;
+  --accent-2: #ffffff;
+  --accent-soft: rgba(255,255,255,.07);
+  --sky: none;
+  --grid-line: transparent;
+  --tint: #16171a;
+  --line: #26282d;
+  --c-ink: #0b0c0e;
   color-scheme: dark;
 }

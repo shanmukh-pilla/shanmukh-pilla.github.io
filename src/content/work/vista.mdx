@@ -9,7 +9,7 @@ dark: true
 frame: inset
 ready: true
 badge: "Phone · Watch · **Voice**"
-card: 'Organised by **rooms, not device types**, with one structure across phone, watch and voice.'
+card: 'One mental model for the smart home: rooms instead of device types, carried across phone, smartwatch and voice.'
 kind: case-study
 order: 4
 context: Personal concept project
@@ -18,9 +18,11 @@ platform: Mobile · Smartwatch · Voice
 tools: [Figma]
 tags: [IoT, Cross-device, Interaction design]
 year: "2024"
+eyebrow: 'Product design · Phone, watch and voice'
+thumb: /images/covers/vista-phones.webp
 ---
 
-## Problem :: Every device brings its own app. **Nobody can see the whole home.**
+## Background :: Every device brings its own app. **Nobody can see the whole home.**
 
 A typical smart home has devices from several manufacturers, and each one comes with its own app and its own logic. Turning off the lights, the TV and the air conditioner can mean three different apps.
 
@@ -43,7 +45,7 @@ My goal was one experience that works the same way whether you are holding your 
   { v: 'Figma', l: 'concept and interactive screens' },
 ]} />
 
-## Rooms first :: People think in rooms, not device types. **So the room became the unit.**
+## Information architecture :: People think in rooms, not device types. **So the room became the unit.**
 
 Most apps organise devices by type: lights, plugs, sensors. People don't think about their home like that. They think in rooms: living room, bedroom, kitchen, workspace.
 
@@ -57,7 +59,7 @@ So I made the room the main unit of the whole system. Every room shows its devic
   framed
 />
 
-## Phone :: The phone is the control centre, with **state first.**
+## Key features :: The phone is the control centre, with **state first.**
 
 The phone app is where everything lives. The dashboard shows what matters right now: active devices, scenes like Morning and Night, and the devices you use most. Deeper management sits one level down.
 
@@ -69,7 +71,7 @@ The phone app is where everything lives. The dashboard shows what matters right 
   framed
 />
 
-## Controls :: An air conditioner is not a light switch. **Each device gets its own controls.**
+## Design strategies :: An air conditioner is not a light switch. **Each device gets its own controls.**
 
 A generic on/off switch is not enough for an air conditioner or a TV. Instead of one control for everything, each device type gets its own screen with only the controls that make sense for it.
 
@@ -81,7 +83,7 @@ A generic on/off switch is not enough for an air conditioner or a TV. Instead of
   framed
 />
 
-## Setup :: Setup is where people give up, so it happens **inside the room.**
+## User flow :: Setup is where people give up, so it happens **inside the room.**
 
 Setup is often where people give up. I designed the add-device flow inside the room context: you pick a room, then tick the devices that belong there.
 
@@ -93,7 +95,7 @@ Setup is often where people give up. I designed the add-device flow inside the r
   framed
 />
 
-## Watch :: The watch shows **only what you need in a glance.**
+## Watch version :: The watch shows **only what you need in a glance.**
 
 I did not shrink the phone app onto the watch. The watch shows the few things you do often: active devices, rooms, quick toggles. Targets are large and navigation is shallow, so a common action takes a couple of taps without reaching for the phone.
 
@@ -134,7 +136,7 @@ For hands-free control, Vista listens to plain sentences like "Turn on the livin
   { title: 'Efficiency', body: 'As few steps as possible for common tasks.' },
 ]} />
 
-## Learning :: Design around how people think about their space, **not around the technology.**
+## What I learned :: Design around how people think about their space, **not around the technology.**
 
 Vista made me design a system instead of a set of screens. The hardest part was keeping one mental model while adapting it to three very different devices.
 

@@ -1,0 +1,96 @@
+---
+title: Kindies
+outcome: Picture books that bring little ones closer to their languages
+summary: A startup concept for Hindi and German picture books for families living in Europe, and the prototype bookstore I designed and built to test it, with a virtual book that turns its pages and reads each word aloud.
+cover: /images/kindies/home.webp
+coverAlt: The Kindies home page with the headline Little Books, Big Connections and an illustration of a blue elephant reading with a family
+color: '#f15a24'
+frame: browser
+ready: false
+eyebrow: 'Startup concept · Prototype'
+card: 'A prototype bookstore for Hindi and German picture books, with a virtual book that turns its pages and reads each word aloud.'
+kind: case-study
+order: 8
+context: Entrepreneurship project
+role: [Brand and UX design, Front-end development]
+platform: Web (desktop and mobile)
+tools: [Figma, React, TypeScript, Vite]
+tags: [Startup, E-commerce, Children]
+---
+
+## Background :: Children growing up abroad **rarely see their home language in a book.**
+
+Many families in Germany and across Europe want their children to grow up with the language of home. For the youngest readers, there are very few picture books that feel like home: most are written for older children, shipped from far away, and show a world the child does not live in.
+
+Kindies is a startup idea to change that, starting with Hindi and German: one book, two languages, for ages 0 to 4.
+
+## The challenge :: How might a bookshop feel **warm enough for a family, and clear enough to buy from?**
+
+<Cards items={[
+  { k: 'Challenge 01', title: 'Two audiences', body: 'Parents choose and pay. Toddlers are the readers. The site has to speak to both.' },
+  { k: 'Challenge 02', title: 'Two languages on one page', body: 'Hindi script and German need to sit together without making the page feel crowded.' },
+  { k: 'Challenge 03', title: 'Trust in a new brand', body: 'Nobody knows Kindies yet. The site has to show what is inside a book before anyone buys it.' },
+  { k: 'Challenge 04', title: 'An honest prototype', body: 'Nothing is for sale yet, and the site has to say so without breaking the experience.' },
+]} />
+
+## Concept model :: Three kinds of stories, **one familiar world.**
+
+<Figure
+  src="/images/kindies/stories.webp"
+  alt="Illustrated cards of children in different places, from a European town to an Indian palace"
+  caption="The idea in one picture: stories about everyday life abroad, told in the language of home."
+  n="1"
+/>
+
+<Steps items={[
+  { k: 'Line 01', title: 'Familiar favourites', body: 'Toddler books children already know, in their home language.' },
+  { k: 'Line 02', title: 'Everyday stories', body: 'Kita, the doctor, the playground, bedtime, in the language of home.' },
+  { k: 'Line 03', title: 'Your world from home', body: 'Festivals, food, family traditions and music.' },
+]} />
+
+## Design strategies :: Soft, round and playful, **but never in the way of buying.** [wide]
+
+<Steps items={[
+  { k: 'Strategy 01', title: 'Let the art lead', body: 'Big illustrations and book covers carry the brand. The interface stays quiet around them.' },
+  { k: 'Strategy 02', title: 'Both languages, side by side', body: 'Every book pairs Hindi with German, and every card says so with a small label.' },
+  { k: 'Strategy 03', title: 'Look inside first', body: 'A virtual book lets parents read before they buy.', hl: true },
+  { k: 'Strategy 04', title: 'Honest by design', body: 'A prototype notice appears in the announcement bar, on product pages, in the bag and at checkout.' },
+]} />
+
+## Information architecture :: A small shop with **clear ways in.**
+
+<Cards cols={3} items={[
+  { k: 'Home', title: 'The story and the books', body: 'Hero, categories, featured books, the brand story and the languages.' },
+  { k: 'Shop', title: 'Find by age and language', body: 'Search with filters for language, age and category, kept in the address so they can be shared.' },
+  { k: 'Book', title: 'Read before you buy', body: 'Details, quantity, related books and the virtual book.' },
+  { k: 'Languages', title: 'Ask for your language', body: 'Language cards and a form to request the next one.' },
+  { k: 'Bag', title: 'A calm checkout', body: 'The bag and a checkout preview, with no payment and no order.' },
+  { k: 'Our story', title: 'Why Kindies exists', body: 'The people and the idea behind the books.' },
+]} />
+
+## Key features :: The virtual book **reads with you.** [wide]
+
+<Figure
+  src="/images/kindies/book.webp"
+  alt="The Kindies virtual book open on a spread: the Kindies title page and a picture of the elephant waking up with the Hindi word for good morning"
+  caption="One picture per page, almost no text: a Hindi word, a small reading for grown-ups, and the German word. Tap the picture and it wiggles and speaks; the speaker button reads the word in Hindi, then German."
+  n="2"
+/>
+
+Pages turn like a real book on wide screens and one at a time on phones. A strip of thumbnails, arrow keys and swipe all move through it, and reduced motion turns pages instantly.
+
+## The solution :: A bookshop that feels **like a picture book.** [wide]
+
+<Gallery cols={2} items={[
+  { src: '/images/kindies/shop.webp', alt: 'Shop page with search, age and category filters and four book covers', caption: 'Shop: filters for age, language and category.' },
+  { src: '/images/kindies/product.webp', alt: 'Product page for Meine ersten Hindi-Wörter with a book cover, price and Look inside button', caption: 'Book page: details and a way to look inside.' },
+]} />
+
+<Phones width={170} items={[
+  { src: '/images/kindies/m-home.webp', alt: 'Kindies home page on a phone', title: 'Home', note: 'On a phone' },
+  { src: '/images/kindies/m-shop.webp', alt: 'Kindies shop page on a phone', title: 'Shop', note: 'Filters stay in reach', lead: true },
+]} />
+
+## What I learned :: A prototype is **a way to ask a question.**
+
+Building the shop as a working prototype, instead of only screens, let us test the idea with parents: does a bilingual book make sense, and would they want to look inside before buying? It also showed how much trust depends on small honest details, like saying clearly that nothing is for sale yet.

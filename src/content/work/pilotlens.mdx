@@ -1,0 +1,80 @@
+---
+title: PilotLens
+outcome: Ask a question of a city's open data, in your own language
+summary: A hackathon entry for the European DS2 data-space programme. PilotLens fetches pilot datasets live and turns them into plain answers, charts and data cards for people who have never used an API.
+cover: /images/pilotlens/ask.webp
+coverAlt: The PilotLens Ask screen with a question box, suggested questions and a live air-quality summary for Murska Sobota
+color: '#111827'
+frame: browser
+ready: false
+eyebrow: 'Hackathon · European data spaces'
+card: 'A multilingual assistant that turns live data-space datasets into plain answers, charts and data cards for non-experts.'
+kind: case-study
+order: 7
+context: DS2 (Data Space 2) hackathon
+platform: Web app
+tools: [Python, Streamlit, pandas, Plotly, Gemini]
+tags: [Hackathon, Data, Human-centred AI]
+---
+
+## Background :: Data spaces hold real city data. **Almost nobody outside them can read it.**
+
+DS2 is a European programme that lets organisations share data through connectors and data offers. The hackathon gave teams pilot datasets from three regions: air quality and bike stations in Murska Sobota (Slovenia), PM10 history and city bikes in Cluj-Napoca (Romania), and crop yields in Greece.
+
+The data was real, but it arrived as raw JSON behind tokens, paging rules and field names in Romanian and Greek. A citizen, a journalist or a city officer could not do much with it.
+
+## The challenge :: How might someone ask a dataset a question **without knowing what an API is?**
+
+<Cards items={[
+  { k: 'Challenge 01', title: 'Make it readable', body: 'How might we turn raw, nested data into an answer a non-expert can act on?' },
+  { k: 'Challenge 02', title: 'Make it trustworthy', body: 'How might people see where an answer comes from and how fresh it is?' },
+  { k: 'Challenge 03', title: 'Make it local', body: 'How might people in each pilot region ask in their own language?' },
+  { k: 'Challenge 04', title: 'Close the loop', body: 'How might data owners see how their data is being used?' },
+]} />
+
+## Design strategies :: Answer first, **then show the working.** [wide]
+
+<Steps items={[
+  { k: 'Strategy 01', title: 'Always live', body: 'Every answer is fetched from the data offer at the moment of asking, never from a saved copy.' },
+  { k: 'Strategy 02', title: 'Numbers come from code', body: 'The language model chooses the datasets. Every figure is calculated in code, not written by the model.' },
+  { k: 'Strategy 03', title: 'Trust you can see', body: 'Each answer carries its sources, the steps taken and a trust score for how complete and fresh the data was.' },
+  { k: 'Strategy 04', title: 'Your language', body: 'The whole interface and every answer work in English, Slovenian, Romanian and Greek, typed or spoken.', hl: true },
+]} />
+
+## Information architecture :: Four doors into **the same live data.**
+
+<Cards items={[
+  { k: 'Ask', title: 'Questions in plain words', body: 'Type or speak a question. Get an answer with a chart, sources and the steps behind it.' },
+  { k: 'Insights', title: 'The key numbers', body: 'Charts across the pilots, each with a one-line takeaway and a CSV download.' },
+  { k: 'Explain', title: 'A data card for any dataset', body: 'What a dataset contains, in plain language, for a pilot, any DS2 endpoint or your own file.' },
+  { k: 'Owner report', title: 'For the people who share data', body: 'How each dataset was used, built from a log of every connector call.' },
+]} />
+
+## User flow :: From a question **to an answer you can check.** [wide]
+
+<Flow
+  before={[{ title: 'Ask', note: 'Type or speak, in one of four languages' }]}
+  loop={{ title: 'Behind the scenes', times: 'live', nodes: [
+    { title: 'Pick datasets', note: 'The agent chooses which pilots can answer' },
+    { title: 'Fetch live', note: 'Through the DS2 connector, page by page' },
+    { title: 'Compute', note: 'Every number in code' },
+  ] }}
+  after={[{ title: 'Answer', note: 'Chart, trust score, sources and steps' }]}
+/>
+
+## Key features :: One question box, with **the city's pulse beside it.** [wide]
+
+<Figure
+  src="/images/pilotlens/ask.webp"
+  alt="PilotLens Ask screen: a question box with suggested questions in several languages, and a side panel with live air quality for Murska Sobota"
+  caption="The Ask screen in the design mockup (sample values). Suggested questions show what is possible, across pilots and languages, and the side panel keeps the current reading in view."
+  n="1"
+/>
+
+For air quality the app also gives a 7-day PM10 forecast, with its accuracy on past data shown next to it, so a forecast is never presented as certain.
+
+## What I learned :: Explaining data is **a design problem first.**
+
+The hard part was not fetching the data. It was deciding what a person needs to see to believe an answer: where it came from, how fresh it is, and what was done to it. Showing the working made the answers slower to read but much easier to trust.
+
+Designing for four languages from the start also changed the layout: labels, buttons and charts had to leave room for the longest translation, not the English one.

@@ -4,24 +4,35 @@ import Phone from '../components/Phone.astro';
 import Icons from '../components/Icons.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { getWork, imgSize } from '../lib';
-import { site, testimonials, experience, uiShots } from '../data/site';
+import { site, testimonials, experience, showcases } from '../data/site';
 
 const { caseStudies } = await getWork();
 const md = (s = '') => s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-const withCover = (list: typeof caseStudies) => Promise.all(list.map(async (e) => ({ e, cover: { src: e.data.cover, ...(await imgSize(e.data.cover)) } })));
-const research = await withCover(caseStudies.filter((e) => e.data.ready));
-const ui = await Promise.all(uiShots.map(async (u) => ({ ...u, size: await imgSize(u.image) })));
+const work = await Promise.all(caseStudies.filter((e) => e.data.ready).map(async (e) => {
+  const src = e.data.thumb ?? e.data.cover;
+  return { e, img: { src, ...(await imgSize(src)) } };
+}));
+const ui = await Promise.all(showcases.map(async (u) => ({ ...u, size: await imgSize(u.image) })));
 const seen = new Set<string>();
 const xp = experience.filter((x) => (seen.has(x.place) ? false : (seen.add(x.place), true)));
-const linkedin = site.links.find((l) => l.label === 'LinkedIn')!.url;
+const url = (l: string) => site.links.find((x) => x.label === l)!.url;
+const socials = [
+  { label: 'LinkedIn', href: url('LinkedIn'), icon: 'linkedin' as const },
+  { label: 'GitHub', href: url('GitHub'), icon: 'github' as const },
+  { label: 'Dribbble', href: url('Dribbble'), icon: 'dribbble' as const },
+  { label: 'Email', href: `mailto:${site.email}`, icon: 'mail' as const },
+];
 ---
 <Base>
   <div class="home">
     <aside class="side" aria-label="About Shanmukh">
       <div class="handle">
         <span class="me"><img src="/images/avatar.webp" width="96" height="96" alt="Shanmukh Pilla" /><span>Shanmukh Pilla</span></span>
-        <a class="soc raised" href={linkedin} target="_blank" rel="me noopener" aria-label="LinkedIn" data-tip="LinkedIn"><Icons name="linkedin" /></a>
-        <a class="soc raised" href={`mailto:${site.email}`} aria-label={`Email ${site.email}`} data-tip="Email me"><Icons name="mail" /></a>
+      </div>
+      <div class="socials">
+        {socials.map((s) => (
+          <a class="soc raised" href={s.href} target={s.icon === 'mail' ? undefined : '_blank'} rel={s.icon === 'mail' ? undefined : 'me noopener'} aria-label={s.label} data-tip={s.label}><Icons name={s.icon} /></a>
+        ))}
       </div>
       <h1>Hi, I'm Shanmukh Pilla</h1>
       <p class="bio">I'm a <span class="hl">Product Designer &amp; Developer</span> with a computer science background. I've designed for <b>industrial platforms</b>, <b>mobile apps</b> and <b>startups</b>, and I build the prototypes myself.</p>
@@ -36,6 +47,7 @@ const linkedin = site.links.find((l) => l.label === 'LinkedIn')!.url;
       </div>
       <div class="actions">
         <a class="raised" href="/cv/"><Icons name="down" />Download resume</a>
+        <a class="raised" href={`mailto:${site.email}`}><Icons name="mail" />Email me</a>
       </div>
       <p class="thanks">
         Designing experiences that <b>simplify complexity</b>
@@ -46,29 +58,28 @@ const linkedin = site.links.find((l) => l.label === 'LinkedIn')!.url;
 
     <main class="main" id="main">
       <section class="sect" id="research" aria-labelledby="research-h">
-        <div class="sect-h"><h2 id="research-h">Selected work</h2><p>Design, development &amp; research, each with the reasoning behind it.</p></div>
+        <div class="sect-h"><h2 id="research-h">Selected work</h2><p>Design, development and research, each with the thinking behind it.</p></div>
         <ul class="rows">
-          {research.map(({ e, cover }) => {
+          {work.map(({ e, img }) => {
             const d = e.data;
+            const browser = !d.thumb && d.frame === 'browser';
             return (
               <li>
-                <a class="row" href={`/work/${e.id}/`} style={`--dot:${d.color}`}>
+                <a class="row" href={`/work/${e.id}/`}>
                   <div class="txt">
-                    <span class="ctx"><i></i>{d.tags[0]}</span>
+                    {d.eyebrow && <span class="ctx">{d.eyebrow}</span>}
                     <h3>{d.title}</h3>
                     <p class="line" set:html={md(d.card ?? d.outcome)} />
-                    <div class="pills">{(d.role.length ? d.role : d.tools).slice(0, 3).map((r) => <span>{r}</span>)}</div>
-                    <span class="more">Read case study <span>→</span></span>
+                    <span class="more">Read case study <span aria-hidden="true">→</span></span>
                   </div>
-                  <div class="art sky">
-                    {d.shots.length ? (
+                  <div class="art">
+                    {d.shots.length && !d.thumb ? (
                       <div class="phones">{d.shots.map((s, i) => <Phone src={s} alt="" width={i === 1 ? 150 : 128} />)}</div>
-                    ) : d.frame === 'browser' ? (
-                      <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src={cover.src} width={cover.width} height={cover.height} alt={d.coverAlt} loading="lazy" /></div>
+                    ) : browser ? (
+                      <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src={img.src} width={img.width} height={img.height} alt={d.coverAlt} loading="lazy" /></div>
                     ) : (
-                      <img class="shot-float" src={cover.src} width={cover.width} height={cover.height} alt={d.coverAlt} loading="lazy" />
+                      <img class:list={['cut', { paper: !d.thumb }]} src={img.src} width={img.width} height={img.height} alt={d.coverAlt} loading="lazy" />
                     )}
-                    {d.badge && <span class="badge" set:html={md(d.badge)} />}
                   </div>
                 </a>
               </li>
@@ -78,12 +89,30 @@ const linkedin = site.links.find((l) => l.label === 'LinkedIn')!.url;
       </section>
 
       <section class="sect" id="ui" aria-labelledby="ui-h">
-        <div class="sect-h"><h2 id="ui-h">UI Design Showcases</h2><p>Screens from client and freelance work.</p></div>
-        <ul class="ui-grid">
-          {ui.map((u) => (
-            <li><div class="card" style={`--dot:${u.color}`}><div class="txt"><span class="ctx"><i></i>{u.tools}</span><h3>{u.title}</h3></div><div class="art"><img src={u.image} {...u.size} alt={u.alt} loading="lazy" /></div></div></li>
+        <div class="sect-h"><h2 id="ui-h">UI Design Showcases</h2><p>Smaller explorations. Open one to read how and why.</p></div>
+        <ul class="shows">
+          {ui.map((u, i) => (
+            <li>
+              <button class="show" type="button" data-i={i} aria-haspopup="dialog">
+                <span class="pic"><img src={u.image} {...u.size} alt={u.alt} loading="lazy" /></span>
+                <span class="cap"><b>{u.title}</b><span>{u.focus.join(' · ')}</span></span>
+              </button>
+            </li>
           ))}
         </ul>
+        <dialog class="sheet" aria-labelledby="sheet-t">
+          <div class="inner">
+            <button class="close raised" type="button" aria-label="Close"><Icons name="x" /></button>
+            <div class="media"><img src={ui[0].image} alt="" /></div>
+            <div class="info">
+              <h3 id="sheet-t"></h3>
+              <p class="txt"></p>
+              <div class="focus"><span class="k">Focus</span><span class="pills"></span></div>
+              <div class="nav"><button type="button" class="prev" aria-label="Previous">←</button><button type="button" class="next" aria-label="Next">→</button></div>
+            </div>
+          </div>
+        </dialog>
+        <script type="application/json" id="shows-data" set:html={JSON.stringify(ui.map(({ title, text, focus, image, alt }) => ({ title, text, focus, image, alt })))} />
       </section>
 
       <section class="sect" id="words" aria-labelledby="words-h">
@@ -122,7 +151,11 @@ const linkedin = site.links.find((l) => l.label === 'LinkedIn')!.url;
   </nav>
 
   <script>
+    let stopHome: AbortController | null = null;
     function initHome() {
+      stopHome?.abort();
+      stopHome = new AbortController();
+      const signal = stopHome.signal;
       const links = [...document.querySelectorAll<HTMLAnchorElement>('.dock .seg a')];
       const io = new IntersectionObserver((es) => es.forEach((e) => {
         if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.hash === '#' + e.target.id));
@@ -130,8 +163,10 @@ const linkedin = site.links.find((l) => l.label === 'LinkedIn')!.url;
       links.forEach((a) => {
         const el = document.getElementById(a.hash.slice(1));
         if (el) io.observe(el);
-        a.addEventListener('click', (ev) => { ev.preventDefault(); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        a.addEventListener('click', (ev) => { ev.preventDefault(); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, { signal });
       });
+      signal.addEventListener('abort', () => io.disconnect());
+
       // The heart: a small burst and a count kept in this browser.
       const hearts = [...document.querySelectorAll<HTMLButtonElement>('.heart')];
       const show = () => { const n = +(localStorage.getItem('hearts') || 0); hearts.forEach((h) => (h.querySelector('.n')!.textContent = n ? String(n) : '')); };
@@ -151,8 +186,31 @@ const linkedin = site.links.find((l) => l.label === 'LinkedIn')!.url;
           h.appendChild(p);
           setTimeout(() => p.remove(), 950);
         }
-      }));
+      }, { signal }));
+
+      // UI showcases open in a sheet: the piece on one side, how and why on the other.
+      const dlg = document.querySelector<HTMLDialogElement>('dialog.sheet');
+      const data = JSON.parse(document.getElementById('shows-data')?.textContent || '[]');
+      if (!dlg || !data.length) return;
+      const inner = dlg.querySelector<HTMLElement>('.inner')!;
+      let cur = 0;
+      const fill = (i: number) => {
+        cur = (i + data.length) % data.length;
+        const d = data[cur];
+        const img = dlg.querySelector('img')!;
+        img.src = d.image; img.alt = d.alt;
+        dlg.querySelector('h3')!.textContent = d.title;
+        dlg.querySelector('.txt')!.textContent = d.text;
+        dlg.querySelector('.pills')!.innerHTML = d.focus.map((f: string) => `<span>${f}</span>`).join('');
+        inner.classList.remove('swap'); void inner.offsetWidth; inner.classList.add('swap');
+      };
+      document.querySelectorAll<HTMLButtonElement>('.show').forEach((b) => b.addEventListener('click', () => { fill(+b.dataset.i!); dlg.showModal(); }, { signal }));
+      dlg.querySelector('.close')!.addEventListener('click', () => dlg.close(), { signal });
+      dlg.querySelector('.prev')!.addEventListener('click', () => fill(cur - 1), { signal });
+      dlg.querySelector('.next')!.addEventListener('click', () => fill(cur + 1), { signal });
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }, { signal });
+      dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') fill(cur + 1); if (e.key === 'ArrowLeft') fill(cur - 1); }, { signal });
     }
-    document.addEventListener('astro:page-load', () => { if (document.querySelector('.home')) initHome(); });
+    document.addEventListener('astro:page-load', () => { if (document.querySelector('.home')) initHome(); else stopHome?.abort(); });
   </script>
 </Base>

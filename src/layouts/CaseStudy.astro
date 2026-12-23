@@ -6,7 +6,7 @@ import Icons from '../components/Icons.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import type { CollectionEntry } from 'astro:content';
 interface Props { entry: CollectionEntry<'work'>; next?: CollectionEntry<'work'>; }
-const { entry, next } = Astro.props;
+const { entry } = Astro.props;
 const d = entry.data;
 const cover = { src: d.cover, ...(await imgSize(d.cover)) };
 const back = '/#research';
@@ -34,28 +34,26 @@ const meta = [
             <dl>{meta.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
           </div>
           {d.shots.length ? (
-            <div class="visual sky phones-hero">{d.shots.map((s, i) => <Phone src={s} alt="" width={i === 1 ? 190 : 160} />)}</div>
+            <div class="visual phones-hero">{d.shots.map((s, i) => <Phone src={s} alt="" width={i === 1 ? 190 : 160} />)}</div>
           ) : d.frame === 'browser' ? (
-            <div class="visual sky"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src={cover.src} width={cover.width} height={cover.height} alt={d.coverAlt} fetchpriority="high" /></div></div>
+            <div class="visual"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src={cover.src} width={cover.width} height={cover.height} alt={d.coverAlt} fetchpriority="high" /></div></div>
           ) : (
-            <div class="visual sky"><img src={cover.src} width={cover.width} height={cover.height} alt={d.coverAlt} fetchpriority="high" /></div>
+            <div class="visual"><img src={cover.src} width={cover.width} height={cover.height} alt={d.coverAlt} fetchpriority="high" /></div>
           )}
         </div>
       </section>
       <slot />
-      {next && (
-        <section class="panel w-s next-panel" id="s-next" data-label="Next project">
-          <p class="lbl" aria-hidden="true">Up next</p>
-          <a class="body" href={`/work/${next.id}/`} style={`--dot:${next.data.color}`}>
-            <div>
-              <span class="eyebrow">Next project <span class="go" aria-hidden="true">→</span></span>
-              <h3>{next.data.title}</h3>
-              <p class="muted" style="font-size:13.5px;margin-top:8px">{next.data.outcome}</p>
-            </div>
-            <div class="stage sky"><img src={next.data.cover} alt="" loading="lazy" /></div>
-          </a>
-        </section>
-      )}
+      <section class="panel w-s end-panel" id="s-end" data-label="Thanks">
+        <p class="lbl" aria-hidden="true">The end</p>
+        <div class="body">
+          <h2>Thanks for reading.</h2>
+          <p>That was {d.title}. If you would like to talk about it, or about a role, I would love to hear from you.</p>
+          <div class="end-btns">
+            <button class="btn dark to-start" type="button">↑ Back to the start</button>
+            <a class="btn" href={back}>All work</a>
+          </div>
+        </div>
+      </section>
     </main>
     <nav class="dock" aria-label="Chapters">
       <div class="seg" id="chapters"></div>
@@ -81,8 +79,7 @@ const meta = [
       const links = panels.map((p) => {
         const a = document.createElement('a');
         a.href = '#' + p.id;
-        a.textContent = p.id === 's-next' ? 'Next project →' : p.dataset.label || '';
-        if (p.id === 's-next') a.className = 'go';
+        a.textContent = p.dataset.label || '';
         a.addEventListener('click', (e) => { e.preventDefault(); go(p); });
         nav.appendChild(a);
         return a;
@@ -124,7 +121,21 @@ const meta = [
         e.preventDefault();
         canvas.scrollBy({ left: e.deltaY * 1.2 });
       }, { passive: false, signal });
+      document.querySelector('.to-start')?.addEventListener('click', () => go(panels[0]), { signal });
+      // Any screen in the story opens full size.
+      const box = document.createElement('div');
+      box.className = 'lightbox';
+      box.innerHTML = '<img alt="" /><button class="rb" type="button" aria-label="Close">✕</button>';
+      document.body.appendChild(box);
+      signal.addEventListener('abort', () => box.remove());
+      const shut = () => box.classList.remove('open');
+      box.addEventListener('click', shut);
+      canvas.querySelectorAll<HTMLImageElement>('.panel .body img').forEach((img) => {
+        img.classList.add('zoomable');
+        img.addEventListener('click', () => { const big = box.querySelector('img')!; big.src = img.currentSrc || img.src; big.alt = img.alt; box.classList.add('open'); }, { signal });
+      });
       document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && box.classList.contains('open')) { shut(); return; }
         if (e.key === 'Escape') { location.href = back; return; }
         if (!horizontal()) return;
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
