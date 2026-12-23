@@ -8,6 +8,7 @@ color: '#ffd23f'
 dark: false
 frame: inset
 ready: true
+card: 'Why international students rarely take part, and a concept that brings **one-minute participation** to where they already are.'
 kind: case-study
 order: 2
 context: Human-Computer Interaction course, University of Oldenburg
@@ -21,119 +22,92 @@ links:
     url: https://www.figma.com/board/81SzDo68EaPEzCbMzPRc8N/Louder?node-id=0-1
 ---
 
+## Start :: International students rarely take part. **We didn't assume they don't care.**
+
+Universities and cities ask for opinions all the time: surveys, consultations, feedback rounds. Yet many international students never take part, and the easy explanation is that they aren't interested.
+
+As part of the HCI course at the University of Oldenburg, my two teammates and I set out to find what actually stops them, and how design could lower those barriers.
+
 <Stats items={[
-  { v: '4', l: 'barriers found in interviews and a survey' },
+  { v: '3', l: 'research methods: literature, interviews, survey' },
+  { v: '4', l: 'barriers that kept coming up' },
   { v: '5', l: 'design requirements derived from them' },
-  { v: '4', l: 'places where participation could show up' },
-  { v: 'Ongoing', l: 'research, concept and prototype' },
+  { v: '4', l: 'everyday places for participation' },
 ]} />
 
-## Start :: The starting point
+## Research :: Four barriers kept coming up, and **none of them was motivation.** [wide]
 
-Universities and cities ask for opinions all the time: surveys, consultations, feedback rounds. Yet many international students never take part. The easy explanation is that they don't care.
-
-We didn't want to start from that assumption. As part of the HCI course at the University of Oldenburg, my two teammates and I set out to find what actually stops international students from taking part, and how design could lower those barriers.
-
-## Research :: What we did first
-
-We combined three kinds of research: a literature review, stakeholder interviews and a student survey. My part was the research and then turning what we found into requirements and a concept.
-
-<Figure
-  src="/images/louder/louder-2.webp"
-  alt="Four columns of findings: low awareness, language barriers, existing channels, trust and impact, each with stakeholder and student insights"
-  caption="Findings from the stakeholder interview and student survey (n = 5). Each barrier has a stakeholder view and a student view."
-  n="1"
-  framed
-/>
-
-Four barriers kept coming up:
+We combined a literature review, stakeholder interviews and a student survey (n = 5). My part was the research and then turning what we found into requirements and a concept.
 
 <Cards items={[
-  { k: '01', title: 'Low awareness', body: 'Students often never hear about local participation opportunities. They are not promoted where students look.' },
-  { k: '02', title: 'Language barriers', body: 'Information is often only in German. International students struggle to understand what is being asked of them.' },
-  { k: '03', title: 'Existing channels', body: 'Students already live in WhatsApp groups, Stud.IP, university email and peer networks. New platforms compete with all of that.' },
-  { k: '04', title: 'Trust and impact', body: 'Students feel their opinion does not change anything. Feedback disappears and nobody reports back.' },
+  { k: 'Barrier 01', title: 'Low awareness', body: 'Students often never hear about local participation opportunities. They are not promoted where students look.' },
+  { k: 'Barrier 02', title: 'Language', body: 'Information is often only in German. International students struggle to understand what is being asked of them.' },
+  { k: 'Barrier 03', title: 'Crowded channels', body: 'Students already live in WhatsApp groups, Stud.IP, university email and peer networks. A new platform competes with all of that.' },
+  { k: 'Barrier 04', title: 'Trust and impact', body: 'Students feel their opinion changes nothing. Feedback disappears and nobody reports back.' },
 ]} />
 
 > Participation is not the problem. Visibility, accessibility and trust are.
 
-That sentence changed the project. We stopped asking "how do we motivate students?" and started asking "what is in their way?"
+<Trio labels={['We started by asking', 'The research showed', 'So we now ask']} need="How do we motivate international students to take part?" question="They are willing. Things in their way make taking part harder than it should be." decision="What is in their way, and which of those barriers can design remove?" />
 
-## Requirements :: From barriers to requirements
-
-Next, we turned each insight into a requirement we could design against, with concrete opportunities for each.
-
-<Figure
-  src="/images/louder/louder-3.webp"
-  alt="Five requirement cards R1 to R5, each with design opportunities and a small illustration"
-  caption="Requirements and design opportunities. The key insight: participation must be low-effort, inclusive and part of channels students already use."
-  n="2"
-  framed
-/>
+## Requirements :: Every barrier became **a requirement we could design against.** [wide]
 
 <Cards cols={3} items={[
   { k: 'R1', title: 'Increase visibility', body: 'Opportunities should be easy to discover: context-aware prompts, location-based engagement.' },
   { k: 'R2', title: 'Reduce effort', body: 'Participation should take a minute, not an evening: micro-interactions, one-minute polls, QR codes.' },
-  { k: 'R3', title: 'Support inclusivity', body: 'Students come from different languages and cultures: multilingual participation, inclusive wording.' },
+  { k: 'R3', title: 'Support inclusivity', body: 'Different languages and cultures: multilingual participation, inclusive wording.' },
   { k: 'R4', title: 'Build trust', body: 'People need to see their input matter: transparent feedback loops, visible results and updates.' },
-  { k: 'R5', title: 'Use existing channels', body: 'Meet students where they already are: WhatsApp, Stud.IP, community-based communication.' },
+  { k: 'R5', title: 'Use existing channels', body: 'Meet students where they already are: WhatsApp, Stud.IP, community communication.' },
 ]} />
 
-## Questions :: The questions we are answering
+The key insight behind all five: participation has to be **low-effort, inclusive and part of channels students already use.**
 
-We rewrote the project into four research questions that now guide every design decision.
+## Questions :: Four questions now **guide every design decision.**
 
-<Figure
-  src="/images/louder/louder-4.webp"
-  alt="Four research questions RQ1 to RQ4, optimisation goals and open questions"
-  caption="Research questions, the goals we optimise for (awareness, accessibility, trust, inclusivity, engagement) and the questions still open."
-  n="3"
-  framed
-/>
+<RQ items={[
+  { n: 'RQ1', title: 'Visibility', body: 'How can civic participation opportunities become more visible to international students?' },
+  { n: 'RQ2', title: 'Everyday fit', body: "How can participation fit into students' everyday environments?" },
+  { n: 'RQ3', title: 'Trust', body: 'How can trust and perceived impact be improved?' },
+  { n: 'RQ4', title: 'Channels', body: 'Which communication channels reach international students best?' },
+]} />
 
-- **RQ1:** How can civic participation opportunities become more visible to international students?
-- **RQ2:** How can participation fit into students' everyday environments?
-- **RQ3:** How can trust and perceived impact be improved?
-- **RQ4:** Which communication channels reach international students best?
+We optimise for five goals: awareness, accessibility, trust, inclusivity and engagement.
 
-## Concept :: The concept: participation where you already are
+## Concept :: Not one more app. **Participation where students already are.** [wide]
 
-Instead of one more app that students have to remember to open, the concept brings small participation moments into places and channels students already use.
+Instead of an app students have to remember to open, the concept brings small participation moments into places and channels they already use. Each place gets the kind of question that fits it.
+
+<Steps items={[
+  { k: 'On campus', title: 'Quick polls', body: 'Short polls about student life and campus facilities.' },
+  { k: 'In cafeterias', title: 'Opinions on services', body: 'Questions about services and student experience, while people wait.' },
+  { k: 'Near transport', title: 'Mobility feedback', body: 'Feedback on mobility and accessibility near stops and stations.', hl: true },
+  { k: 'At events', title: 'Linked initiatives', body: 'Participation tied to activities already happening in the community.' },
+]} />
 
 <Figure
   src="/images/louder/louder-5.webp"
   alt="Concept map with Louder in the centre and four contexts around it: on campus, in cafeterias, near transport areas, at community events"
-  caption="The context-aware concept. Each place gets the kind of question that fits it."
-  n="4"
+  caption="Our concept map: Louder in the middle, four everyday contexts around it."
+  n="1"
   framed
 />
 
-<Steps items={[
-  { k: 'Campus', title: 'Quick polls', body: 'Short polls about student life and feedback on campus facilities.' },
-  { k: 'Cafeterias', title: 'Opinions on services', body: 'Questions about services and student experiences, while people wait.' },
-  { k: 'Transport', title: 'Mobility feedback', body: 'Feedback about mobility and accessibility near bus stops and stations.' },
-  { k: 'Events', title: 'Linked initiatives', body: 'Participation tied to activities already happening in the community.' },
-]} />
+## Wireframes :: The first screens are about **language and trust.** [wide]
 
-## Wireframes :: First wireframes
-
-The first flow covers onboarding and trust: a welcome in several languages, choosing interests, and asking how comfortable someone is with German so the app can adapt its language from the start.
+The onboarding welcomes people in several languages, lets them choose interests, and asks how comfortable they are with German, so the app can adapt its language from the start.
 
 <Figure
   src="/images/louder/louder-6.webp"
   alt="Hand-drawn style wireframes: welcome screen with language options, interest selection, German level selection, with annotation notes"
   caption="Low-fidelity wireframes for onboarding and trust, with notes on what each screen has to do. We use them to test assumptions before going to higher fidelity."
-  n="5"
-  wide
+  n="2"
   framed
 />
 
-## Status :: Where it stands
+## Learning :: Many participation problems are **barriers, not unwillingness.**
 
-Louder is still in progress. Research, concept development and prototype refinement are ongoing, and the wireframes are being used to gather feedback before the next round.
+**Where it stands.** Louder is ongoing. Research, concept development and prototype refinement continue, and we use the wireframes to gather feedback before the next round.
 
-## Learning :: What I'm learning
+**What I'm learning.** This project goes beyond usability. It is about social behaviour, trust, accessibility and community, which makes requirements harder to pin down than in a typical app.
 
-This project goes beyond usability. It is about social behaviour, trust, accessibility and community, which makes the requirements harder to pin down than in a typical app.
-
-It has given me hands-on practice in requirement analysis, stakeholder interviews, survey design and research synthesis. The biggest lesson so far: many participation problems are not about unwillingness. They come from barriers that make taking part harder than it should be. Design can remove some of them.
+It has given me hands-on practice in requirement analysis, stakeholder interviews, survey design and research synthesis. The biggest lesson so far: much of what looks like disinterest comes from barriers that design can remove.
