@@ -97,7 +97,7 @@ const meta = [
       const links = panels.map((p, i) => {
         const a = document.createElement('a');
         a.href = '#' + p.id;
-        a.innerHTML = `<span class="cn">${pad(i + 1)}</span><span></span>`;
+        a.innerHTML = `<span class="cn">${pad(i)}</span><span></span>`;
         (a.lastChild as HTMLElement).textContent = p.dataset.label || '';
         a.addEventListener('click', (e) => { e.preventDefault(); open(false); go(p); });
         nav.appendChild(a);
@@ -107,7 +107,7 @@ const meta = [
       const setOn = (id: string) => links.forEach((a, i) => {
         const on = a.hash === '#' + id;
         a.classList.toggle('on', on);
-        if (on) { cur = i; btn.querySelector('.cn')!.textContent = pad(i + 1); btn.querySelector('.ct')!.textContent = panels[i].dataset.label || ''; }
+        if (on) { cur = i; btn.querySelector('.cn')!.textContent = pad(i); btn.querySelector('.ct')!.textContent = panels[i].dataset.label || ''; }
       });
       const step = (d: number) => go(panels[Math.max(0, Math.min(panels.length - 1, cur + d))]);
       document.querySelector('.rb.step.prev')?.addEventListener('click', () => step(-1), { signal });
