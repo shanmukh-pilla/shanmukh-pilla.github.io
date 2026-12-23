@@ -1,0 +1,11 @@
+---
+// Behind the scenes: three numbered takeaways.
+// <Learned items={[{ title, body }]} />
+interface Item { title: string; body: string; }
+const { items } = Astro.props as { items: Item[] };
+---
+<ol class="learned">
+  {items.map((it, i) => (
+    <li><span class="k">{String(i + 1).padStart(2, '0')}</span><h4>{it.title}</h4><p>{it.body}</p></li>
+  ))}
+</ol>

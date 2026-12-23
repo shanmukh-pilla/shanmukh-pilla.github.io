@@ -30,11 +30,11 @@ Universities and cities ask for opinions all the time: surveys, consultations, f
 
 As part of the HCI course at the University of Oldenburg, my two teammates and I set out to find what actually stops them, and how design could lower those barriers.
 
-<Stats items={[
-  { v: '3', l: 'research methods: literature, interviews, survey' },
-  { v: '4', l: 'barriers that kept coming up' },
-  { v: '5', l: 'design requirements derived from them' },
-  { v: '4', l: 'everyday places for participation' },
+<Steps items={[
+  { k: 'Read', title: 'Literature review', body: 'What is already known about student participation.' },
+  { k: 'Listen', title: 'Stakeholder interviews', body: 'People who run participation at the university and city.' },
+  { k: 'Ask', title: 'Student survey', body: 'International students on what gets in their way.' },
+  { k: 'Shape', title: 'Requirements', body: 'Findings turned into rules a design must follow.', hl: true },
 ]} />
 
 ## Findings :: Four barriers kept coming up, and **none of them was motivation.** [wide]
@@ -48,9 +48,20 @@ We combined a literature review, stakeholder interviews and a student survey (n 
   { k: 'Barrier 04', title: 'Trust and impact', body: 'Students feel their opinion changes nothing. Feedback disappears and nobody reports back.' },
 ]} />
 
+## Reframing :: We changed the question, **from motivation to barriers.**
+
 > Participation is not the problem. Visibility, accessibility and trust are.
 
 <Trio labels={['We started by asking', 'The research showed', 'So we now ask']} need="How do we motivate international students to take part?" question="They are willing. Things in their way make taking part harder than it should be." decision="What is in their way, and which of those barriers can design remove?" />
+
+## User needs :: What students told us they need, **as simple stories.**
+
+<Cards items={[
+  { k: 'Story 01', title: 'I want to hear about it where I already am', body: 'in WhatsApp groups or on Stud.IP, so I do not miss it.' },
+  { k: 'Story 02', title: 'I want to read the question in a language I know', body: 'so I can answer with confidence.' },
+  { k: 'Story 03', title: 'I want to answer in a minute, between classes', body: 'so taking part fits into my day.' },
+  { k: 'Story 04', title: 'I want to see what happened with my feedback', body: 'so I know it was worth giving.' },
+]} />
 
 ## Design strategies :: Every barrier became **a requirement we could design against.** [wide]
 
@@ -108,8 +119,10 @@ The onboarding welcomes people in several languages, lets them choose interests,
 
 ## What I learned :: Many participation problems are **barriers, not unwillingness.**
 
-**Where it stands.** Louder is ongoing. Research, concept development and prototype refinement continue, and we use the wireframes to gather feedback before the next round.
+Louder is ongoing. We use the wireframes to collect feedback before the next, higher-fidelity round.
 
-**What I'm learning.** This project goes beyond usability. It is about social behaviour, trust, accessibility and community, which makes requirements harder to pin down than in a typical app.
-
-It has given me hands-on practice in requirement analysis, stakeholder interviews, survey design and research synthesis. The biggest lesson so far: much of what looks like disinterest comes from barriers that design can remove.
+<Learned items={[
+  { title: 'Look for barriers before blaming motivation', body: 'Much of what looked like disinterest came from things design can remove: language, visibility and silence after feedback.' },
+  { title: 'Social problems need careful requirements', body: 'Trust and community are harder to pin down than a feature list, so every requirement had to trace back to a finding.' },
+  { title: 'Research first, screens second', body: 'Interviews, a survey and synthesis came before any wireframe, and the wireframes exist to test what we still assume.' },
+]} />

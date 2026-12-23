@@ -22,6 +22,9 @@ const PAGES = {
   'ai-solution-architect': '3809d165-ed95-8005-9efe-e565381860c9',
   'har-dashboard': '3809d165-ed95-80de-a1a7-eea9e4da3209',
   'food-nutrition-explorer': '3809d165-ed95-80b6-b375-ff3b4a9e622b',
+  'graphic-designs': '3339d165-ed95-80e7-bbcb-d7a87da42989',
+  'video-editing': '3339d165-ed95-806c-803e-f729ad0178b4',
+  'short-films': '3339d165-ed95-80e8-9fa8-f113a16003da',
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

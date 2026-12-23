@@ -70,3 +70,48 @@ export const showcases = [
   { title: 'UGA short-film streaming', image: '/images/ui/uga-streaming.webp', focus: ['Interaction design', 'UX'], alt: 'Two dark streaming app screens: a home page of short films and a film detail page',
     text: 'Independent short films get lost on large platforms. A dark, cinematic interface with curated rows such as UGA Short Films and Upcoming gives them a home of their own.' },
 ];
+
+// Creative works: graphic design, video editing and short films (from the Notion portfolio).
+const gd = (n: number, client: string, alt: string) => ({ image: `/images/graphic-designs/graphic-designs-${n}.webp`, client, alt });
+export const graphics = [
+  gd(1, 'Caset', 'Caset Academy poster for a three-week app-building course'),
+  gd(3, 'Caset', 'Caset Buy and Trade Streaks ad with a phone in hand'),
+  gd(5, 'Caset', 'Caset daily stock prediction challenge on a dark background'),
+  gd(7, 'Caset', 'Caset Introducing Contracts announcement'),
+  gd(14, 'Caset', 'Caset ad: Trade just got a 21st century update'),
+  gd(11, 'Caset', 'OG Clan winners announcement with three medals'),
+  gd(2, 'Urzza Charge Tech', 'Urzza ad for starting an EV charging business, yellow'),
+  gd(12, 'Urzza Charge Tech', 'Urzza ad for starting an EV charging business, mint'),
+  gd(10, 'Urzza Charge Tech', 'Urzza DC fast charger network post'),
+  gd(15, 'Urzza Charge Tech', 'Urzza DC fast charger network banner with a map pin'),
+  gd(20, 'Urzza Charge Tech', 'Urzza post: why your EV voltage matters'),
+  gd(25, 'Urzza Charge Tech', 'UrzzaGo charging app download ad'),
+  gd(26, 'Urzza Charge Tech', 'Join Urzza as a franchisee ad'),
+  gd(8, 'Urzza Charge Tech', 'Urzza Powering Green India standee'),
+  gd(19, 'Urzza Charge Tech', 'Urzza Vizag EV Drive standee'),
+  gd(18, 'Urzza Charge Tech', 'Urzza welcome email layout'),
+  gd(4, 'OutofTheBox EA', '20 SAP Integration Techniques channel post'),
+  gd(9, 'OutofTheBox EA', 'Learn 20 SAP Integration Techniques poster'),
+  gd(13, 'OutofTheBox EA', 'OutofTheBox EA live webinar poster on SAP FPSL'),
+  gd(17, 'OutofTheBox EA', 'YouTube thumbnail: Code less SAP ABAP, do more'),
+  gd(22, 'OutofTheBox EA', 'YouTube thumbnail: SAP ABAP and HANA integrations in Hindi'),
+  gd(21, 'OutofTheBox EA', 'Knowledge is Divine thumbnail'),
+  gd(6, 'PRMIA', 'PRMIA Financial Risk Conclave standee'),
+  gd(24, 'Ohi Medicals', 'Ohi Medicals Ugadi festival post'),
+  gd(23, 'Uga Films', 'Poster for the short film The Past'),
+  gd(16, 'Uga Films', 'Thumbnail for the short film KIBO'),
+];
+export const videos = [
+  { id: 'YCVEtGj8S2g', title: 'SAP CPI + n8n integration: five automation use cases' },
+  { id: 'OQfXEvbqkk4', title: '20 SAP ABAP HANA integration techniques' },
+  { id: 'S_mWnenBhnc', title: 'Basics of integration, with a funny example' },
+  { id: 'rxA1nh74oek', title: 'Unboxing SAP FPSL' },
+  { id: 'LT6bf2WU1PU', title: 'How to get an onsite job' },
+  { id: 'v30WfsBch4I', title: 'Channel introduction' },
+  { id: '0s2SboEDZD8', title: 'OutofTheBox EA introduction video' },
+];
+export const films = [
+  { id: 'hjrs6d-lBlE', title: 'KIBO', note: 'Telugu fantasy short film, 2022' },
+  { id: 'SoQf4uG-tMg', title: 'The Day Before Diwali', note: 'Short film in English, 2021' },
+  { id: 'yEu3Ax1HCYI', title: "Repati Bharatham (Tomorrow's India)", note: 'Short film' },
+];

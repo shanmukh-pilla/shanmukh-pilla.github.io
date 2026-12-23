@@ -53,6 +53,16 @@ Before building anything, we read up on procedural tasks and cognitive load, and
 
 <Trio labels={['What we saw', 'What we asked', 'Our hypothesis']} need="Most problems were about keeping the whole procedure in mind, not about understanding a single step." question="Is a screen that shows less really easier to cook from?" decision="The structure of information may affect performance as much as the information itself." />
 
+## User needs :: What a cook needs from the screen, **in their own words.**
+
+We turned the findings into needs, written from the cook's side of the counter. Each one became something the layouts had to answer.
+
+<Cards cols={3} items={[
+  { k: 'Need 01', title: 'I want to see what comes next', body: 'so I can get the next ingredient ready before the pan needs it.' },
+  { k: 'Need 02', title: 'I want to find my place at a glance', body: 'so that looking away to stir does not cost me a step.' },
+  { k: 'Need 03', title: 'I want quantities and times where I need them', body: 'so I do not skip a detail that changes the dish.' },
+]} />
+
 ## Concept model :: Same recipe, same words. **Only the layout changes.** [wide]
 
 The hardest part was keeping the comparison fair. Every participant saw exactly the same recipe text. Only the layout changed.
@@ -62,6 +72,10 @@ The hardest part was keeping the comparison fair. Every participant saw exactly 
   { src: '/images/recipe-following-interfaces/screen-b.webp', alt: 'Overview layout listing every step with the current one marked', title: 'B · Overview', note: 'Every step, position marked', lead: true },
   { src: '/images/recipe-following-interfaces/screen-c.webp', alt: 'Timeline layout with steps along a line', title: 'C · Timeline', note: 'Steps along a sequence' },
 ]} />
+
+## Ideation :: Three ideas about what helps a cook, **each with its own promise.**
+
+We sketched many ways to show a recipe and narrowed them to three, each built on a different belief about attention.
 
 <Cards cols={3} items={[
   { k: 'A', title: 'Step-by-Step', body: 'Fewer distractions, full focus on the task in front of you. The obvious favourite on paper.' },
@@ -94,6 +108,8 @@ One session took 35–40 minutes, and every participant used all three layouts.
 />
 
 One decision mattered a lot: **people filled in the questionnaires immediately after each task**, not at the end. They rated the layout they had just used, instead of comparing three from memory.
+
+## Inside a session :: One task, **four phases, two questionnaires.** [wide]
 
 ### Anatomy of one task
 
@@ -152,8 +168,10 @@ People wanted context. Seeing what was coming next made them more confident abou
 
 ## What I learned :: Layout shapes **attention, memory and effort.**
 
-**Limits.** We tested with a small group, in a simulated cooking setup, not in real kitchens. Next would be a larger sample, real cooking, and other patterns such as voice guidance or layouts that adapt to the user.
+We tested with a small group in a simulated kitchen. Next would be real kitchens, more people, and ideas such as voice guidance or layouts that adapt.
 
-**What I took away.** Before this project I saw layout as a way to organise content. Now I see it as something that shapes attention, memory, decisions, confidence and mental effort.
-
-It was also my first full experiment: designing conditions, running sessions, and analysing usability and workload data. The habit I kept is to test a design decision with real people before treating it as true.
+<Learned items={[
+  { title: 'Layout is never neutral', body: 'I used to see layout as a way to organise content. Now I see it shaping attention, memory, confidence and effort.' },
+  { title: 'Simpler screens are not always simpler tasks', body: 'Hiding context to "simplify" left people unsure where they were. Showing more made the task feel lighter.' },
+  { title: 'Test the decision, not the opinion', body: 'My first full experiment: designing fair conditions, running sessions and reading usability and workload together.' },
+]} />

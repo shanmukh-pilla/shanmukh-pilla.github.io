@@ -19,35 +19,14 @@ const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.r
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline>
-      // Pick the theme before the first paint: saved choice, else the system setting.
-      (function () {
-        var apply = function () {
-          var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-          document.documentElement.dataset.theme = t;
-          document.documentElement.dataset.view = localStorage.getItem('view') || 'horizontal';
-        };
-        apply();
-        document.addEventListener('astro:after-swap', apply);
-      })();
+      // One light theme only.
+      document.documentElement.dataset.theme = 'light';
+      document.addEventListener('astro:after-swap', function () { document.documentElement.dataset.theme = 'light'; });
     </script>
     <ClientRouter />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <slot />
-    <script>
-      function bindTheme() {
-        document.querySelectorAll<HTMLButtonElement>('.theme-toggle').forEach((b) => {
-          if (b.dataset.bound) return;
-          b.dataset.bound = '1';
-          b.addEventListener('click', () => {
-            const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-            document.documentElement.dataset.theme = next;
-            localStorage.setItem('theme', next);
-          });
-        });
-      }
-      document.addEventListener('astro:page-load', bindTheme);
-    </script>
   </body>
 </html>

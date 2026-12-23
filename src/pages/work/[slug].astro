@@ -5,6 +5,8 @@ import { getWork } from '../../lib';
 import Figure from '../../components/Figure.astro';
 import Gallery from '../../components/Gallery.astro';
 import Cards from '../../components/Cards.astro';
+import Learned from '../../components/Learned.astro';
+import Palette from '../../components/Palette.astro';
 import Stats from '../../components/Stats.astro';
 import Steps from '../../components/Steps.astro';
 import Trio from '../../components/Trio.astro';
@@ -29,5 +31,5 @@ const { entry, next } = Astro.props;
 const { Content } = await render(entry);
 ---
 <CaseStudy entry={entry} next={next}>
-  <Content components={{ Figure, Gallery, Cards, Stats, Steps, Trio, Bars, BarsRow, Todo, Phone, Phones, Flow, TaskBar, RQ, Embed }} />
+  <Content components={{ Figure, Gallery, Cards, Stats, Steps, Trio, Bars, BarsRow, Todo, Phone, Phones, Flow, TaskBar, RQ, Embed, Learned, Palette }} />
 </CaseStudy>

@@ -50,7 +50,8 @@ export default function rehypePanels() {
           };
           strip(node);
         }
-        open(label, size);
+        open(label, size, /learned/i.test(label) ? 'learned-panel' : '');
+        if (/learned/i.test(label)) cur.children[0].children[0].value = 'Behind the scenes';
         cur.body.children.push(node);
         continue;
       }

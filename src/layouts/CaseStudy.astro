@@ -3,7 +3,6 @@ import Base from './Base.astro';
 import { imgSize } from '../lib';
 import Phone from '../components/Phone.astro';
 import Icons from '../components/Icons.astro';
-import ThemeToggle from '../components/ThemeToggle.astro';
 import type { CollectionEntry } from 'astro:content';
 interface Props { entry: CollectionEntry<'work'>; next?: CollectionEntry<'work'>; }
 const { entry } = Astro.props;
@@ -50,15 +49,13 @@ const meta = [
           <p>That was {d.title}. If you would like to talk about it, or about a role, I would love to hear from you.</p>
           <div class="end-btns">
             <button class="btn dark to-start" type="button">↑ Back to the start</button>
-            <a class="btn" href={back}>All work</a>
+            <a class="rb close-x" href={back} aria-label="Close and go back to all work" title="Close"><Icons name="x" /></a>
           </div>
         </div>
       </section>
     </main>
     <nav class="dock" aria-label="Chapters">
       <div class="seg" id="chapters"></div>
-      <button class="rb view" type="button" aria-label="Switch between side-scrolling and top-to-bottom reading" title="Change reading direction"><span class="ico-v"><Icons name="rows" /></span><span class="ico-h"><Icons name="cols" /></span></button>
-      <ThemeToggle />
       <a class="rb" href={back} aria-label="Close and go back to all work"><Icons name="x" /></a>
     </nav>
   </div>
@@ -73,7 +70,7 @@ const meta = [
       if (!canvas || !nav) return;
       const back = canvas.dataset.back || '/';
       const panels = [...canvas.querySelectorAll<HTMLElement>('section.panel')];
-      const horizontal = () => getComputedStyle(canvas).display === 'flex';
+      const horizontal = () => false;
       const go = (p: HTMLElement) => horizontal() ? p.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' }) : p.scrollIntoView({ behavior: 'smooth', block: 'start' });
       nav.innerHTML = '';
       const links = panels.map((p) => {
@@ -100,27 +97,6 @@ const meta = [
       };
       watch();
       setOn(panels[0].id);
-      // Reading direction: side by side, or one under the other.
-      document.querySelector('.rb.view')?.addEventListener('click', () => {
-        const on = links.find((a) => a.classList.contains('on'));
-        const v = document.documentElement.dataset.view === 'vertical' ? 'horizontal' : 'vertical';
-        document.documentElement.dataset.view = v;
-        localStorage.setItem('view', v);
-        watch();
-        const p = on && document.getElementById(on.hash.slice(1));
-        if (p) requestAnimationFrame(() => horizontal() ? p.scrollIntoView({ inline: 'start', block: 'nearest' }) : p.scrollIntoView({ block: 'start' }));
-      }, { signal });
-      // A vertical mouse wheel moves sideways, unless a panel still has its own text to scroll.
-      canvas.addEventListener('wheel', (e) => {
-        if (!horizontal() || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-        const body = (e.target as HTMLElement).closest('.body') as HTMLElement | null;
-        if (body && body.scrollHeight > body.clientHeight + 2) {
-          const atTop = body.scrollTop <= 0, atEnd = body.scrollTop + body.clientHeight >= body.scrollHeight - 2;
-          if ((e.deltaY > 0 && !atEnd) || (e.deltaY < 0 && !atTop)) return;
-        }
-        e.preventDefault();
-        canvas.scrollBy({ left: e.deltaY * 1.2 });
-      }, { passive: false, signal });
       document.querySelector('.to-start')?.addEventListener('click', () => go(panels[0]), { signal });
       // Any screen in the story opens full size.
       const box = document.createElement('div');

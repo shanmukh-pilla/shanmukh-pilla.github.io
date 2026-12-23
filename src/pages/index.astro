@@ -2,9 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Phone from '../components/Phone.astro';
 import Icons from '../components/Icons.astro';
-import ThemeToggle from '../components/ThemeToggle.astro';
 import { getWork, imgSize } from '../lib';
-import { site, testimonials, experience, showcases } from '../data/site';
+import { site, testimonials, experience, showcases, graphics, videos, films } from '../data/site';
 
 const { caseStudies } = await getWork();
 const md = (s = '') => s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
@@ -13,6 +12,22 @@ const work = await Promise.all(caseStudies.filter((e) => e.data.ready).map(async
   return { e, img: { src, ...(await imgSize(src)) } };
 }));
 const ui = await Promise.all(showcases.map(async (u) => ({ ...u, size: await imgSize(u.image) })));
+const clientLine: Record<string, string> = {
+  'Caset': 'Launch ads and social posts for Caset, a stock-trading app, made while I was its UI designer.',
+  'Urzza Charge Tech': "Ads, standees, emails and posts for Urzza Charge Tech's EV charging network.",
+  'OutofTheBox EA': 'Thumbnails and posters for OutofTheBox EA, a YouTube channel that teaches SAP.',
+  'PRMIA': 'An event standee for a financial risk conclave.',
+  'Ohi Medicals': 'A festival post for a local pharmacy brand.',
+  'Uga Films': 'Posters and thumbnails for the short films we made as Uga Films.',
+};
+const gfx = await Promise.all(graphics.map(async (g) => ({ ...g, size: await imgSize(g.image) })));
+const yt = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const sets = {
+  ui: ui.map(({ title, text, focus, image, alt }) => ({ title, text, focus, image, alt })),
+  gd: gfx.map((g) => ({ title: g.client, text: clientLine[g.client], focus: ['Graphic design'], image: g.image, alt: g.alt })),
+  vid: videos.map((v) => ({ title: v.title, text: 'Edited for OutofTheBox EA, a YouTube channel that explains SAP topics in a simple, friendly way. I also designed its thumbnails.', focus: ['Video editing'], video: v.id, alt: v.title })),
+  film: films.map((f) => ({ title: f.title, text: `${f.note}, made with friends under the name Uga Films.`, focus: ['Short film'], video: f.id, alt: f.title })),
+};
 const seen = new Set<string>();
 const xp = experience.filter((x) => (seen.has(x.place) ? false : (seen.add(x.place), true)));
 const url = (l: string) => site.links.find((x) => x.label === l)!.url;
@@ -31,7 +46,7 @@ const socials = [
       </div>
       <div class="socials">
         {socials.map((s) => (
-          <a class="soc raised" href={s.href} target={s.icon === 'mail' ? undefined : '_blank'} rel={s.icon === 'mail' ? undefined : 'me noopener'} aria-label={s.label} data-tip={s.label}><Icons name={s.icon} /></a>
+          <a class="soc raised" href={s.href} target={s.icon === 'mail' ? undefined : '_blank'} rel={s.icon === 'mail' ? undefined : 'me noopener'} aria-label={s.label}><Icons name={s.icon} /></a>
         ))}
       </div>
       <h1>Hi, I'm Shanmukh Pilla</h1>
@@ -47,7 +62,6 @@ const socials = [
       </div>
       <div class="actions">
         <a class="raised" href="/cv/"><Icons name="down" />Download resume</a>
-        <a class="raised" href={`mailto:${site.email}`}><Icons name="mail" />Email me</a>
       </div>
       <p class="thanks">
         Designing experiences that <b>simplify complexity</b>
@@ -58,7 +72,7 @@ const socials = [
 
     <main class="main" id="main">
       <section class="sect" id="research" aria-labelledby="research-h">
-        <div class="sect-h"><h2 id="research-h">Selected work</h2><p>Design, development and research, each with the thinking behind it.</p></div>
+        <div class="sect-h"><h2 id="research-h">Selected work</h2><p>Research and product design, each with the thinking behind it.</p></div>
         <ul class="rows">
           {work.map(({ e, img }) => {
             const d = e.data;
@@ -93,7 +107,7 @@ const socials = [
         <ul class="shows">
           {ui.map((u, i) => (
             <li>
-              <button class="show" type="button" data-i={i} aria-haspopup="dialog">
+              <button class="show" type="button" data-set="ui" data-i={i} aria-haspopup="dialog">
                 <span class="pic"><img src={u.image} {...u.size} alt={u.alt} loading="lazy" /></span>
                 <span class="cap"><b>{u.title}</b><span>{u.focus.join(' · ')}</span></span>
               </button>
@@ -112,7 +126,38 @@ const socials = [
             </div>
           </div>
         </dialog>
-        <script type="application/json" id="shows-data" set:html={JSON.stringify(ui.map(({ title, text, focus, image, alt }) => ({ title, text, focus, image, alt })))} />
+        <script type="application/json" id="shows-data" set:html={JSON.stringify(sets)} />
+      </section>
+
+      <section class="sect" id="creative" aria-labelledby="creative-h">
+        <div class="sect-h"><h2 id="creative-h">Creative works</h2><p>Graphic design, video editing and short films.</p></div>
+        <div class="tabs" role="tablist" aria-label="Creative works">
+          <button role="tab" aria-selected="true" aria-controls="t-gd" id="tb-gd">Graphic design</button>
+          <button role="tab" aria-selected="false" aria-controls="t-vid" id="tb-vid" tabindex="-1">Video editing</button>
+          <button role="tab" aria-selected="false" aria-controls="t-film" id="tb-film" tabindex="-1">Short films</button>
+        </div>
+        <div class="tabp" role="tabpanel" id="t-gd" aria-labelledby="tb-gd">
+          <ul class="gfx">
+            {gfx.map((g, i) => (
+              <li class:list={{ more: i >= 12 }}><button class="show" type="button" data-set="gd" data-i={i} aria-haspopup="dialog"><img src={g.image} {...g.size} alt={g.alt} loading="lazy" /></button></li>
+            ))}
+          </ul>
+          <button class="btn see-all" type="button">See all {gfx.length} designs</button>
+        </div>
+        <div class="tabp" role="tabpanel" id="t-vid" aria-labelledby="tb-vid" hidden>
+          <ul class="vids">
+            {videos.map((v, i) => (
+              <li><button class="show vid" type="button" data-set="vid" data-i={i} aria-haspopup="dialog"><span class="th"><img src={yt(v.id)} width="480" height="360" alt="" loading="lazy" /><i aria-hidden="true">▶</i></span><b>{v.title}</b></button></li>
+            ))}
+          </ul>
+        </div>
+        <div class="tabp" role="tabpanel" id="t-film" aria-labelledby="tb-film" hidden>
+          <ul class="vids films">
+            {films.map((f, i) => (
+              <li><button class="show vid" type="button" data-set="film" data-i={i} aria-haspopup="dialog"><span class="th"><img src={yt(f.id)} width="480" height="360" alt="" loading="lazy" /><i aria-hidden="true">▶</i></span><b>{f.title}</b><span>{f.note}</span></button></li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section class="sect" id="words" aria-labelledby="words-h">
@@ -145,9 +190,9 @@ const socials = [
     <div class="seg">
       <a href="#research" class="on">Selected work</a>
       <a href="#ui"><span class="l-long">UI Design</span><span class="l-short">UI</span></a>
+      <a href="#creative"><span class="l-long">Creative works</span><span class="l-short">Creative</span></a>
       <a href="#words">Kind words</a>
     </div>
-    <ThemeToggle />
   </nav>
 
   <script>
@@ -190,26 +235,56 @@ const socials = [
 
       // UI showcases open in a sheet: the piece on one side, how and why on the other.
       const dlg = document.querySelector<HTMLDialogElement>('dialog.sheet');
-      const data = JSON.parse(document.getElementById('shows-data')?.textContent || '[]');
-      if (!dlg || !data.length) return;
+      const sets = JSON.parse(document.getElementById('shows-data')?.textContent || '{}');
+      if (!dlg) return;
       const inner = dlg.querySelector<HTMLElement>('.inner')!;
+      const media = dlg.querySelector<HTMLElement>('.media')!;
+      let data: any[] = sets.ui || [];
       let cur = 0;
       const fill = (i: number) => {
         cur = (i + data.length) % data.length;
         const d = data[cur];
-        const img = dlg.querySelector('img')!;
-        img.src = d.image; img.alt = d.alt;
+        media.classList.toggle('is-video', !!d.video);
+        if (d.video) {
+          media.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${d.video}?rel=0" title="${d.alt.replace(/"/g, '&quot;')}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
+        } else {
+          media.innerHTML = '<img alt="" />';
+          const img = media.querySelector('img')!;
+          img.src = d.image; img.alt = d.alt;
+        }
         dlg.querySelector('h3')!.textContent = d.title;
         dlg.querySelector('.txt')!.textContent = d.text;
         dlg.querySelector('.pills')!.innerHTML = d.focus.map((f: string) => `<span>${f}</span>`).join('');
         inner.classList.remove('swap'); void inner.offsetWidth; inner.classList.add('swap');
       };
-      document.querySelectorAll<HTMLButtonElement>('.show').forEach((b) => b.addEventListener('click', () => { fill(+b.dataset.i!); dlg.showModal(); }, { signal }));
+      document.querySelectorAll<HTMLButtonElement>('.show').forEach((b) => b.addEventListener('click', () => { data = sets[b.dataset.set || 'ui']; fill(+b.dataset.i!); dlg.showModal(); }, { signal }));
+      dlg.addEventListener('close', () => { media.innerHTML = '<img alt="" />'; }, { signal });
       dlg.querySelector('.close')!.addEventListener('click', () => dlg.close(), { signal });
       dlg.querySelector('.prev')!.addEventListener('click', () => fill(cur - 1), { signal });
       dlg.querySelector('.next')!.addEventListener('click', () => fill(cur + 1), { signal });
       dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }, { signal });
       dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') fill(cur + 1); if (e.key === 'ArrowLeft') fill(cur - 1); }, { signal });
+
+      // Creative works tabs.
+      const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tabs [role=tab]')];
+      const pick = (t: HTMLButtonElement) => tabs.forEach((x) => {
+        const on = x === t;
+        x.setAttribute('aria-selected', String(on));
+        x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')!)!.hidden = !on;
+      });
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => pick(t), { signal });
+        t.addEventListener('keydown', (e) => {
+          const j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -9;
+          if (j === -9) return;
+          const n = tabs[(j + tabs.length) % tabs.length]; pick(n); n.focus();
+        }, { signal });
+      });
+      document.querySelector('.see-all')?.addEventListener('click', (e) => {
+        document.querySelector('.gfx')!.classList.add('all');
+        (e.currentTarget as HTMLElement).remove();
+      }, { signal });
     }
     document.addEventListener('astro:page-load', () => { if (document.querySelector('.home')) initHome(); else stopHome?.abort(); });
   </script>

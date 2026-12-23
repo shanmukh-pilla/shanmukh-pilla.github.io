@@ -126,6 +126,17 @@ For hands-free control, Vista listens to plain sentences like "Turn on the livin
   framed
 />
 
+## Visual language :: Calm neutrals, and **one warm colour that means "on".**
+
+The interface is mostly white and soft grey, so photos of rooms and device states carry the screen. A single orange marks everything that is active: a switched-on device, a running scene, the selected tab. If it is orange, it is on.
+
+<Palette colors={[
+  { hex: '#FF4411', name: 'Signal orange', use: 'Active devices, scenes and the current tab' },
+  { hex: '#1A1A1A', name: 'Ink', use: 'Text and icons' },
+  { hex: '#F4F4F4', name: 'Soft grey', use: 'Cards and controls at rest' },
+  { hex: '#FFFFFF', name: 'White', use: 'Screens' },
+]} />
+
 ## Principles :: Five principles **I designed by.** [wide]
 
 <Cards cols={3} items={[
@@ -138,6 +149,8 @@ For hands-free control, Vista listens to plain sentences like "Turn on the livin
 
 ## What I learned :: Design around how people think about their space, **not around the technology.**
 
-Vista made me design a system instead of a set of screens. The hardest part was keeping one mental model while adapting it to three very different devices.
-
-The main lesson: design around how people think about their space, not around the technology. Organising by rooms and plain sentences turned out to be simpler than organising by device type.
+<Learned items={[
+  { title: 'Design a system, not screens', body: 'Phone, watch and voice had to feel like one product. Keeping one mental model across all three was the hardest part.' },
+  { title: 'Rooms beat device types', body: 'People think "the living room", not "my air conditioners". Organising by rooms made the whole app simpler.' },
+  { title: 'Every action needs an answer', body: 'On the watch and by voice there is little room for feedback, so every request is confirmed in plain words.' },
+]} />

@@ -1,0 +1,20 @@
+---
+// Brand and visual language: colour swatches and type.
+// <Palette colors={[{ hex, name, use }]} fonts={[{ name, use }]} />
+interface C { hex: string; name: string; use?: string; }
+interface F { name: string; use: string; }
+const { colors = [], fonts = [] } = Astro.props as { colors?: C[]; fonts?: F[] };
+const dark = (hex: string) => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 < 150; };
+---
+<div class="palette">
+  <ul class="sw">
+    {colors.map((c) => (
+      <li style={`--c:${c.hex}`} class:list={{ dk: dark(c.hex) }}><span class="chip"></span><b>{c.name}</b><span>{c.hex.toUpperCase()}</span>{c.use && <em>{c.use}</em>}</li>
+    ))}
+  </ul>
+  {fonts.length > 0 && (
+    <ul class="ty">
+      {fonts.map((f) => <li><span class="aa" aria-hidden="true">Aa</span><b>{f.name}</b><span>{f.use}</span></li>)}
+    </ul>
+  )}
+</div>
