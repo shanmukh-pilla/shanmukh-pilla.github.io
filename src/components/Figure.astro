@@ -6,7 +6,7 @@ import { imgSize } from '../lib';
 const size = await imgSize(src);
 ---
 <figure class:list={[{ wide, framed }]}>
-  <img src={src} alt={alt} {...size} loading="lazy" decoding="async" />
+  <div class="frame"><img src={src} alt={alt} {...size} loading="lazy" decoding="async" /></div>
   {(caption || n) && (
     <figcaption>{n && <span class="fig">Fig. {n}</span>}<span>{caption}</span></figcaption>
   )}

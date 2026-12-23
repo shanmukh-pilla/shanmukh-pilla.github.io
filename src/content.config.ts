@@ -17,7 +17,8 @@ const work = defineCollection({
     dark: z.boolean().default(true),        // true = white text on the colour
     frame: z.enum(['none', 'inset', 'browser']).default('none'), // how the cover sits on the colour
     ready: z.boolean().default(true),
-    card: z.string().optional(),            // short line for the home card, may use **bold**
+    card: z.string().optional(),
+    badge: z.string().optional(),           // small label on the home thumbnail, may use **bold**            // short line for the home card, may use **bold**
     shots: z.array(z.string()).default([]), // phone screens shown on the home card
     span: z.enum(['w2', 'w3', 'w4', 'w6']).default('w3'), // card width on the home grid       // false = card on the home page, no page yet
     kind: z.enum(['case-study', 'more']).default('case-study'),

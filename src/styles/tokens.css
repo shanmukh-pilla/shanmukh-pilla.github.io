@@ -1,27 +1,63 @@
-/* Design tokens. Swap the whole look from this one file.
-   Each project also has an accent colour, set in its MDX file (color). */
+/* Design tokens. Light is the default; dark is set by the toggle or by the system setting.
+   The accent is the sky blue from the Notion banner. */
 :root {
-  --ink: #0f1d3a;          /* navy text */
-  --ink-2: #3f5072;        /* secondary text, 8:1 on white */
-  --ink-3: #65728d;        /* captions and labels, 4.9:1 on white */
-  --ink-4: #a7b0c2;        /* decorative only */
+  --ink: #0f1d3a;
+  --ink-2: #3f5072;
+  --ink-3: #65728d;
+  --ink-4: #a7b0c2;
+  --head-dim: #8a94a8;
   --bg: #ffffff;
-  --canvas: #f3f4f7;       /* behind case-study panels */
+  --canvas: #f2f5fa;
   --card: #ffffff;
-  --soft: #f6f7fa;
+  --soft: #f5f7fb;
+  --fill: rgba(15, 29, 58, .05);
   --hair: rgba(15, 29, 58, .08);
   --ring: inset 0 0 0 1px rgba(15, 29, 58, .07);
-  --lift: 0 1px 2px rgba(15,29,58,.04), 0 16px 40px -18px rgba(15,29,58,.22);
+  --lift: 0 1px 2px rgba(15,29,58,.04), 0 18px 44px -20px rgba(15,29,58,.25);
+  --glass: rgba(255, 255, 255, .78);
+  --raised: linear-gradient(180deg, #f7f8fb, #e6e9f0);
+  --raised-shadow: 0 8px 18px -6px rgba(15,29,58,.22), inset 0 1px 0 #fff, inset 0 -2px 3px rgba(15,29,58,.06);
 
-  --accent: #2f5bff;
+  --accent: #3d72d8;
+  --accent-2: #2b5bb8;
+  --accent-soft: #e8f1fd;
+  --sky: linear-gradient(135deg, #e3efff 0%, #f1f7ff 55%, #fbfdff 100%);
+  --grid-line: rgba(61, 114, 216, .07);
+  --tint: #eef4fd;
+  --c: var(--accent);
+  --c-ink: #ffffff;
 
   --font: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-
   --radius: 28px;
   --radius-m: 20px;
   --radius-s: 14px;
+  color-scheme: light;
 }
+:root[data-theme='dark'] {
+  --ink: #e9eef8;
+  --ink-2: #b6c1d6;
+  --ink-3: #8d99b2;
+  --ink-4: #4f5c78;
+  --head-dim: #66738f;
+  --bg: #080c18;
+  --canvas: #060913;
+  --card: #0f1526;
+  --soft: #151d32;
+  --fill: rgba(255, 255, 255, .06);
+  --hair: rgba(255, 255, 255, .08);
+  --ring: inset 0 0 0 1px rgba(255, 255, 255, .07);
+  --lift: 0 1px 2px rgba(0,0,0,.3), 0 22px 50px -20px rgba(0,0,0,.7);
+  --glass: rgba(17, 24, 42, .72);
+  --raised: linear-gradient(180deg, #1c253d, #121a2e);
+  --raised-shadow: 0 10px 22px -8px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08), inset 0 -2px 3px rgba(0,0,0,.3);
 
-/* Image stages are neutral on purpose; the project colour is only a small dot. */
-:root { --tint: #f4f5f8; --c: #2f5bff; --c-ink: #ffffff; }
+  --accent: #7fb2ff;
+  --accent-2: #a9cbff;
+  --accent-soft: rgba(127, 178, 255, .12);
+  --sky: radial-gradient(120% 140% at 0% 0%, #17305e 0%, #0e1a36 45%, #0b1328 100%);
+  --grid-line: rgba(127, 178, 255, .08);
+  --tint: #111c34;
+  --c-ink: #0b1328;
+  color-scheme: dark;
+}

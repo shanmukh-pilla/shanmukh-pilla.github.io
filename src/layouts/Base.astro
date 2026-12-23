@@ -10,18 +10,43 @@ const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.r
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
-    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      // Pick the theme before the first paint: saved choice, else the system setting.
+      (function () {
+        var apply = function () {
+          var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = t;
+          document.documentElement.dataset.view = localStorage.getItem('view') || 'horizontal';
+        };
+        apply();
+        document.addEventListener('astro:after-swap', apply);
+      })();
+    </script>
     <ClientRouter />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <slot />
+    <script>
+      function bindTheme() {
+        document.querySelectorAll<HTMLButtonElement>('.theme-toggle').forEach((b) => {
+          if (b.dataset.bound) return;
+          b.dataset.bound = '1';
+          b.addEventListener('click', () => {
+            const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+          });
+        });
+      }
+      document.addEventListener('astro:page-load', bindTheme);
+    </script>
   </body>
 </html>

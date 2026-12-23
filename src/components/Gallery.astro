@@ -9,7 +9,7 @@ const sized = await Promise.all(items.map(async (it) => ({ ...it, size: await im
 <div class:list={['gallery', `c${cols}`]}>
   {sized.map((it) => (
     <figure class:list={[{ framed }]}>
-      <img src={it.src} alt={it.alt} {...it.size} loading="lazy" decoding="async" />
+      <div class="frame"><img src={it.src} alt={it.alt} {...it.size} loading="lazy" decoding="async" /></div>
       {it.caption && <figcaption><span>{it.caption}</span></figcaption>}
     </figure>
   ))}

@@ -12,13 +12,13 @@ const hasPdf = fs.existsSync(path.join(process.cwd(), 'public', pdf));
     <a class="back" href="/">← Home</a>
     <h1>{site.name}</h1>
     <p class="sub">{site.role} · {site.focus}</p>
-    <div class="row">
-      {hasPdf && <a class="btn dark" href={pdf} download>Download CV (PDF)</a>}
+    <div class="row-btns">
+      {hasPdf && <a class="btn accent" href={pdf} download>Download CV (PDF)</a>}
       <a class="btn" href={`mailto:${site.email}`}>{site.email}</a>
     </div>
     <h2>Experience</h2>
-    <ul class="rows">{experience.map((x) => <li><span><b>{x.title}</b>{x.place} · {x.type}</span><small>{x.period}</small></li>)}</ul>
+    <ul class="list">{experience.map((x) => <li><span><b>{x.title}</b>{x.place} · {x.type}</span><small>{x.period}</small></li>)}</ul>
     <h2>Education</h2>
-    <ul class="rows">{education.map((x) => <li><span><b>{x.title}</b>{x.place}</span><small>{x.period}</small></li>)}</ul>
+    <ul class="list">{education.map((x) => <li><span><b>{x.title}</b>{x.place}</span><small>{x.period}</small></li>)}</ul>
   </main>
 </Base>

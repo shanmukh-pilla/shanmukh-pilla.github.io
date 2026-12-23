@@ -2,11 +2,14 @@
 import Base from './Base.astro';
 import { imgSize } from '../lib';
 import Phone from '../components/Phone.astro';
+import Icons from '../components/Icons.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import type { CollectionEntry } from 'astro:content';
 interface Props { entry: CollectionEntry<'work'>; next?: CollectionEntry<'work'>; }
 const { entry, next } = Astro.props;
 const d = entry.data;
 const cover = { src: d.cover, ...(await imgSize(d.cover)) };
+const back = d.kind === 'case-study' ? '/#research' : '/#engineering';
 const meta = [
   ['Role', d.role.join(' · ')],
   ['Team', d.team],
@@ -17,13 +20,13 @@ const meta = [
 ].filter(([, v]) => v) as [string, string][];
 ---
 <Base title={d.title} description={d.summary} image={d.cover}>
-  <div class="cs" style={`--c:${d.color}`} transition:animate="slide">
-    <main class="canvas" id="main" tabindex="-1">
+  <div class="cs" style={`--dot:${d.color}`} transition:animate="slide">
+    <main class="canvas" id="main" tabindex="-1" data-back={back}>
       <section class="panel w-l intro-panel" id="s-intro" data-label="Intro">
         <p class="lbl" aria-hidden="true">Intro</p>
         <div class="body">
           <div class="left">
-            <a class="back" href="/#work">← All work</a>
+            <a class="back" href={back}>← All work</a>
             <span class="kicker"><i></i>{d.title}</span>
             <h1>{d.outcome}</h1>
             <p class="sum">{d.summary}</p>
@@ -31,55 +34,85 @@ const meta = [
             <dl>{meta.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
           </div>
           {d.shots.length ? (
-            <div class="visual phones-hero">{d.shots.map((s, i) => <Phone src={s} alt="" width={i === 1 ? 190 : 160} />)}</div>
+            <div class="visual sky phones-hero">{d.shots.map((s, i) => <Phone src={s} alt="" width={i === 1 ? 190 : 160} />)}</div>
+          ) : d.frame === 'browser' ? (
+            <div class="visual sky"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src={cover.src} width={cover.width} height={cover.height} alt={d.coverAlt} fetchpriority="high" /></div></div>
           ) : (
-            <div class:list={['visual', { bleed: d.frame === 'none' }]}><img src={cover.src} width={cover.width} height={cover.height} alt={d.coverAlt} fetchpriority="high" /></div>
+            <div class="visual sky"><img src={cover.src} width={cover.width} height={cover.height} alt={d.coverAlt} fetchpriority="high" /></div>
           )}
         </div>
       </section>
       <slot />
       {next && (
         <section class="panel w-s next-panel" id="s-next" data-label="Next project">
-          <p class="lbl" aria-hidden="true">Next project</p>
-          <a class="body" href={`/work/${next.id}/`} style={`--c:${next.data.color}`}>
-            <div><span class="chip"><i></i>{next.data.title}</span><h3>{next.data.outcome}</h3><p class="muted" style="font-size:13.5px;margin-top:8px">{next.data.summary}</p></div>
-            <div class="stage"><img src={next.data.cover} alt="" loading="lazy" /></div>
+          <p class="lbl" aria-hidden="true">Up next</p>
+          <a class="body" href={`/work/${next.id}/`} style={`--dot:${next.data.color}`}>
+            <div>
+              <span class="eyebrow">Next project <span class="go" aria-hidden="true">→</span></span>
+              <h3>{next.data.title}</h3>
+              <p class="muted" style="font-size:13.5px;margin-top:8px">{next.data.outcome}</p>
+            </div>
+            <div class="stage sky"><img src={next.data.cover} alt="" loading="lazy" /></div>
           </a>
         </section>
       )}
     </main>
     <nav class="dock" aria-label="Chapters">
       <div class="seg" id="chapters"></div>
-      <a class="x" href="/#work" aria-label="Close and go back to all work">✕</a>
+      <button class="rb view" type="button" aria-label="Switch between side-scrolling and top-to-bottom reading" title="Change reading direction"><span class="ico-v"><Icons name="rows" /></span><span class="ico-h"><Icons name="cols" /></span></button>
+      <ThemeToggle />
+      <a class="rb" href={back} aria-label="Close and go back to all work"><Icons name="x" /></a>
     </nav>
   </div>
   <script>
+    let stop: AbortController | null = null;
     function initCase() {
+      stop?.abort();
+      stop = new AbortController();
+      const signal = stop.signal;
       const canvas = document.querySelector<HTMLElement>('.canvas');
       const nav = document.getElementById('chapters');
       if (!canvas || !nav) return;
+      const back = canvas.dataset.back || '/';
       const panels = [...canvas.querySelectorAll<HTMLElement>('section.panel')];
+      const horizontal = () => getComputedStyle(canvas).display === 'flex';
+      const go = (p: HTMLElement) => horizontal() ? p.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' }) : p.scrollIntoView({ behavior: 'smooth', block: 'start' });
       nav.innerHTML = '';
       const links = panels.map((p) => {
         const a = document.createElement('a');
         a.href = '#' + p.id;
-        a.textContent = p.dataset.label || '';
-        a.addEventListener('click', (e) => { e.preventDefault(); p.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'start' }); });
+        a.textContent = p.id === 's-next' ? 'Next project →' : p.dataset.label || '';
+        if (p.id === 's-next') a.className = 'go';
+        a.addEventListener('click', (e) => { e.preventDefault(); go(p); });
         nav.appendChild(a);
         return a;
       });
-      const horizontal = () => getComputedStyle(canvas).display === 'flex';
       const setOn = (id: string) => links.forEach((a) => {
         const on = a.hash === '#' + id;
         a.classList.toggle('on', on);
         if (on) nav.scrollTo({ left: a.offsetLeft - nav.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' });
       });
-      const io = new IntersectionObserver((es) => {
-        const vis = es.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (vis) setOn(vis.target.id);
-      }, horizontal() ? { root: canvas, threshold: [0.4, 0.6, 0.8] } : { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
-      panels.forEach((p) => io.observe(p));
+      let io: IntersectionObserver;
+      const watch = () => {
+        io?.disconnect();
+        io = new IntersectionObserver((es) => {
+          const vis = es.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (vis) setOn(vis.target.id);
+        }, horizontal() ? { root: canvas, threshold: [0.4, 0.6, 0.8] } : { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+        panels.forEach((p) => io.observe(p));
+      };
+      watch();
       setOn(panels[0].id);
+      // Reading direction: side by side, or one under the other.
+      document.querySelector('.rb.view')?.addEventListener('click', () => {
+        const on = links.find((a) => a.classList.contains('on'));
+        const v = document.documentElement.dataset.view === 'vertical' ? 'horizontal' : 'vertical';
+        document.documentElement.dataset.view = v;
+        localStorage.setItem('view', v);
+        watch();
+        const p = on && document.getElementById(on.hash.slice(1));
+        if (p) requestAnimationFrame(() => horizontal() ? p.scrollIntoView({ inline: 'start', block: 'nearest' }) : p.scrollIntoView({ block: 'start' }));
+      }, { signal });
       // A vertical mouse wheel moves sideways, unless a panel still has its own text to scroll.
       canvas.addEventListener('wheel', (e) => {
         if (!horizontal() || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
@@ -90,17 +123,17 @@ const meta = [
         }
         e.preventDefault();
         canvas.scrollBy({ left: e.deltaY * 1.2 });
-      }, { passive: false });
+      }, { passive: false, signal });
       document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { location.href = back; return; }
         if (!horizontal()) return;
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
           const i = links.findIndex((a) => a.classList.contains('on'));
           const j = Math.max(0, Math.min(panels.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)));
-          panels[j].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'start' });
+          go(panels[j]);
         }
-        if (e.key === 'Escape') location.href = '/#work';
-      });
+      }, { signal });
     }
-    document.addEventListener('astro:page-load', () => { if (document.querySelector('.canvas')) initCase(); });
+    document.addEventListener('astro:page-load', () => { if (document.querySelector('.canvas')) initCase(); else stop?.abort(); });
   </script>
 </Base>

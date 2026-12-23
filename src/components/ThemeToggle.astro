@@ -1,0 +1,6 @@
+---
+import Icons from './Icons.astro';
+interface Props { class?: string; }
+const { class: cls = 'rb' } = Astro.props;
+---
+<button class:list={[cls, 'theme-toggle']} type="button" aria-label="Switch between light and dark mode"><Icons name="moon" /><Icons name="sun" /></button>

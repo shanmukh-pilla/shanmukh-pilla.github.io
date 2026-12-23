@@ -1,99 +1,143 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getWork } from '../lib';
-import { imgSize } from '../lib';
-import { site, testimonials, education, experience, uiShots } from '../data/site';
+import Phone from '../components/Phone.astro';
+import Icons from '../components/Icons.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { getWork, imgSize } from '../lib';
+import { site, testimonials, experience, uiShots } from '../data/site';
+
 const { caseStudies, more } = await getWork();
 const md = (s = '') => s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-const sized = async (src: string) => ({ src, ...(await imgSize(src)) });
-const cards = await Promise.all(caseStudies.map(async (e) => ({ e, cover: await sized(e.data.cover) })));
-const builds = await Promise.all(more.map(async (e) => ({ e, cover: await sized(e.data.cover) })));
+const withCover = (list: typeof more) => Promise.all(list.map(async (e) => ({ e, cover: { src: e.data.cover, ...(await imgSize(e.data.cover)) } })));
+const research = await withCover(caseStudies);
+const engineeringAll = await withCover(more);
+const engWide = engineeringAll.slice(0, 2);   // the two biggest builds get wide cards
+const engSmall = engineeringAll.slice(2);
+const ui = await Promise.all(uiShots.map(async (u) => ({ ...u, size: await imgSize(u.image) })));
+const icon = { LinkedIn: 'linkedin', Dribbble: 'dribbble', GitHub: 'github' } as const;
+const seen = new Set<string>();
+const xp = experience.filter((x) => (seen.has(x.place) ? false : (seen.add(x.place), true)));
+const github = site.links.find((l) => l.label === 'GitHub')!.url;
 ---
 <Base>
   <div class="home">
     <aside class="side" aria-label="About Shanmukh">
       <div class="handle">
-        <span class="who">Shanmukh Pilla</span>
-        {site.links.map((l) => <a class="soc" href={l.url} target="_blank" rel="me noopener">{l.label}</a>)}
+        <span class="me"><img src="/images/avatar.webp" width="96" height="96" alt="Shanmukh Pilla" /><span>Shanmukh Pilla</span></span>
+        {site.links.map((l) => (
+          <a class="soc raised" href={l.url} target="_blank" rel="me noopener" aria-label={l.label} title={l.label}><Icons name={icon[l.label as keyof typeof icon]} /></a>
+        ))}
       </div>
-      <h1>Hi, I'm Shanmukh</h1>
-      <p class="bio">I'm a product designer and developer with a computer science background. I've designed for <b>industrial platforms</b>, <b>mobile apps</b> and <b>startups</b>.</p>
-      <p class="bio">Now I'm doing a Master's in Oldenburg and work as a research assistant at DFKI, studying how interfaces shape the way people think and act.</p>
+      <h1>Hi, I'm Shanmukh Pilla</h1>
+      <p class="bio">I'm a <span class="hl">Product Designer &amp; Developer</span> with a computer science background. I've designed for <b>industrial platforms</b>, <b>mobile apps</b> and <b>startups</b>, and I build the prototypes myself.</p>
+      <p class="bio">Now I'm doing a Master's in Oldenburg and work as a research assistant at <b>DFKI</b>, studying how interfaces shape the way people think and act.</p>
       <div class="xp-block">
         <h2>Experience</h2>
         <ul class="xp">
-          {experience.map((x, i) => (
-            <li><b>{x.place}{i === 0 && <span class="chip">Currently here</span>}</b><span>{x.title}</span></li>
+          {xp.map((x, i) => (
+            <li><span class="tile" style={`--t:${x.tile}`} aria-hidden="true">{x.mark}</span><div><b>{x.place}{i === 0 && <span class="chip">Currently here</span>}</b><span class="r">{x.title}</span></div></li>
           ))}
         </ul>
       </div>
       <div class="actions">
-        <a class="btn" href="/cv/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10"/></svg>Resume</a>
-        <a class="btn" href={`mailto:${site.email}`}>Email me</a>
+        <a class="raised" href="/cv/"><Icons name="down" />Download resume</a>
       </div>
-      <p class="foot">Thankful to my teammates and supervisors in Oldenburg for every round of feedback.</p>
+      <p class="thanks">
+        Forever grateful to my teammates and mentors in Oldenburg for every round of feedback
+        <button class="heart" type="button" aria-label="Send some love"><Icons name="heart" /><span class="n"></span></button>
+        <span class="made">Designed and coded by hand · <a href={github} target="_blank" rel="me noopener">source on GitHub</a></span>
+      </p>
     </aside>
 
     <main class="main" id="main">
-      <section class="intro">
-        <p class="quote">Good interfaces help people <b>think</b>, <b>decide</b> and <b>act</b> with less effort.</p>
-        <p class="sub">HCI · Human-centred AI · Interactive systems</p>
+      <section class="hero sky" aria-label="Introduction">
+        <p class="q">Designing experiences<br />that <b>simplify complexity</b></p>
+        <div class="meta">
+          <p>Product design · HCI research · Prototyping</p>
+          <div class="tags"><span>HCI</span><span>Human-centred AI</span><span>Interactive systems</span></div>
+        </div>
       </section>
 
-      <section class="sect" id="work" aria-labelledby="work-h">
-        <div class="sect-h"><h2 id="work-h">Selected work</h2><p>Research and product design, each with the reasoning behind it.</p></div>
-        <ul class="bento">
-          {cards.map(({ e, cover }) => {
+      <section class="sect" id="research" aria-labelledby="research-h">
+        <div class="sect-h"><h2 id="research-h">Design &amp; Research</h2><p>Studies and products, each with the reasoning behind it.</p></div>
+        <ul class="rows">
+          {research.map(({ e, cover }) => {
             const d = e.data;
-            const Tag = d.ready ? 'a' : 'div';
             return (
-              <li class={d.span}>
-                <Tag class="case" href={d.ready ? `/work/${e.id}/` : undefined} style={`--c:${d.color}`}>
-                  <div class="top"><span class="ctx"><i></i>{d.tags[0]}</span>{d.ready && <span class="arrow" aria-hidden="true">↗</span>}</div>
-                  <h3>{d.title}</h3>
-                  <p class="line" set:html={md(d.card ?? d.outcome)} />
-                  <div class="shot">
-                    <div class:list={['stage', { fill: !d.shots.length && d.frame === 'none' }]}>
-                      {d.shots.length ? (
-                        <div class="phones">{d.shots.map((s, i) => <div class="phone peek" style={`--pw:${i === 1 ? 190 : 170}px`}><img src={s} alt="" loading="lazy" /></div>)}</div>
-                      ) : (
-                        <img src={cover.src} width={cover.width} height={cover.height} alt={d.coverAlt} loading="lazy" />
-                      )}
-                    </div>
+              <li>
+                <a class="row" href={`/work/${e.id}/`} style={`--dot:${d.color}`}>
+                  <div class="txt">
+                    <span class="ctx"><i></i>{d.tags[0]}</span>
+                    <h3>{d.title}</h3>
+                    <p class="line" set:html={md(d.card ?? d.outcome)} />
+                    <div class="pills">{d.role.slice(0, 3).map((r) => <span>{r}</span>)}</div>
+                    <span class="more">Read case study <span>→</span></span>
                   </div>
-                </Tag>
+                  <div class="art sky">
+                    {d.shots.length ? (
+                      <div class="phones">{d.shots.map((s, i) => <Phone src={s} alt="" width={i === 1 ? 150 : 128} />)}</div>
+                    ) : d.frame === 'browser' ? (
+                      <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src={cover.src} width={cover.width} height={cover.height} alt={d.coverAlt} loading="lazy" /></div>
+                    ) : (
+                      <img class="shot-float" src={cover.src} width={cover.width} height={cover.height} alt={d.coverAlt} loading="lazy" />
+                    )}
+                    {d.badge && <span class="badge" set:html={md(d.badge)} />}
+                  </div>
+                </a>
               </li>
             );
           })}
         </ul>
       </section>
 
-      {builds.length > 0 && (
-        <section class="sect" id="builds" aria-labelledby="builds-h">
-          <div class="sect-h"><h2 id="builds-h">Prototypes I built</h2><p>Smaller projects where I designed and coded the whole thing.</p></div>
-          <ul class="bento">
-            {builds.map(({ e, cover }) => {
-              const d = e.data;
-              return (
-                <li class={d.span}>
-                  <a class="case" href={`/work/${e.id}/`} style={`--c:${d.color}`}>
-                    <div class="top"><span class="ctx"><i></i>{d.tags[0]}</span><span class="arrow" aria-hidden="true">↗</span></div>
+      <section class="sect" id="engineering" aria-labelledby="eng-h">
+        <div class="sect-h"><h2 id="eng-h">Engineering</h2><p>Things I designed and built end to end, from interface to code.</p></div>
+        <ul class="rows">
+          {engWide.map(({ e, cover }) => {
+            const d = e.data;
+            return (
+              <li>
+                <a class="row" href={`/work/${e.id}/`} style={`--dot:${d.color}`}>
+                  <div class="txt">
+                    <span class="ctx"><i></i>{d.tags[0]}</span>
                     <h3>{d.title}</h3>
                     <p class="line" set:html={md(d.card ?? d.summary)} />
-                    <div class="shot"><div class:list={['stage', { fill: d.frame === 'none' }]}><img src={cover.src} width={cover.width} height={cover.height} alt={d.coverAlt} loading="lazy" /></div></div>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
+                    <div class="pills">{d.tools.slice(0, 4).map((r) => <span>{r}</span>)}</div>
+                    <span class="more">See how it works <span>→</span></span>
+                  </div>
+                  <div class="art sky">
+                    <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src={cover.src} width={cover.width} height={cover.height} alt={d.coverAlt} loading="lazy" /></div>
+                    {d.badge && <span class="badge" set:html={md(d.badge)} />}
+                  </div>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        <ul class="trio-cards">
+          {engSmall.map(({ e, cover }) => {
+            const d = e.data;
+            return (
+              <li>
+                <a class="card" href={`/work/${e.id}/`} style={`--dot:${d.color}`}>
+                  <div class="txt">
+                    <span class="ctx"><i></i>{d.tags[0]}</span>
+                    <h3>{d.title}</h3>
+                    <p class="line" set:html={md(d.card ?? d.outcome)} />
+                  </div>
+                  <div class="art sky"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src={cover.src} width={cover.width} height={cover.height} alt={d.coverAlt} loading="lazy" /></div></div>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
       <section class="sect" id="ui" aria-labelledby="ui-h">
-        <div class="sect-h"><h2 id="ui-h">Interface design</h2><p>Screens from client work.</p></div>
-        <ul class="bento">
-          {uiShots.map((u) => (
-            <li class="w3"><div class="case" style={`--c:${u.color}`}><div class="top"><span class="ctx"><i></i>{u.tools}</span></div><h3>{u.title}</h3><div class="shot"><div class="stage"><img src={u.image} alt={u.alt} loading="lazy" /></div></div></div></li>
+        <div class="sect-h"><h2 id="ui-h">UI Design Showcases</h2><p>Screens from client and freelance work.</p></div>
+        <ul class="ui-grid">
+          {ui.map((u) => (
+            <li><div class="card" style={`--dot:${u.color}`}><div class="txt"><span class="ctx"><i></i>{u.tools}</span><h3>{u.title}</h3></div><div class="art"><img src={u.image} {...u.size} alt={u.alt} loading="lazy" /></div></div></li>
           ))}
         </ul>
       </section>
@@ -102,7 +146,7 @@ const builds = await Promise.all(more.map(async (e) => ({ e, cover: await sized(
         <div class="sect-h"><h2 id="words-h">Kind words</h2><p>From the team at Urzza Charge Tech.</p></div>
         <div class="words">
           {testimonials.map((t) => (
-            <figure><blockquote>“{t.quote}”</blockquote><figcaption><b>{t.name}</b>{t.title}</figcaption></figure>
+            <figure><blockquote>{t.quote}</blockquote><figcaption><b>{t.name}</b>{t.title}</figcaption></figure>
           ))}
         </div>
       </section>
@@ -110,40 +154,70 @@ const builds = await Promise.all(more.map(async (e) => ({ e, cover: await sized(
       <div class="xp-block m">
         <h2>Experience</h2>
         <ul class="xp">
-          {experience.map((x, i) => (
-            <li><b>{x.place}{i === 0 && <span class="chip">Currently here</span>}</b><span>{x.title}</span></li>
+          {xp.map((x, i) => (
+            <li><span class="tile" style={`--t:${x.tile}`} aria-hidden="true">{x.mark}</span><div><b>{x.place}{i === 0 && <span class="chip">Currently here</span>}</b><span class="r">{x.title}</span></div></li>
           ))}
         </ul>
       </div>
 
-      <section class="contact" id="contact">
-        <h2>Let's talk.</h2>
+      <section class="contact sky" id="contact">
+        <h2>Let's build something <em>clear</em>.</h2>
         <p>I'm looking for working-student roles in UX, UI and product design. The fastest way to reach me is email.</p>
-        <div class="row">
-          <a class="btn dark" href={`mailto:${site.email}`}>{site.email}</a>
-          {site.links.map((l) => <a class="btn" href={l.url} target="_blank" rel="me noopener">{l.label}</a>)}
+        <div class="row-btns">
+          <a class="btn accent" href={`mailto:${site.email}`}><Icons name="mail" />{site.email}</a>
+          <a class="raised" href="/cv/"><Icons name="down" />Resume</a>
         </div>
       </section>
+
+      <p class="thanks m">
+        Forever grateful to my teammates and mentors in Oldenburg
+        <button class="heart" type="button" aria-label="Send some love"><Icons name="heart" /><span class="n"></span></button>
+        <span class="made">Designed and coded by hand · <a href={github} target="_blank" rel="me noopener">source on GitHub</a></span>
+      </p>
     </main>
   </div>
 
   <nav class="dock" aria-label="Sections">
     <div class="seg">
-      <a href="#work" class="on">Selected work</a>
-      <a href="#builds">Prototypes</a>
+      <a href="#research" class="on"><span class="l-long">Design &amp; Research</span><span class="l-short">Research</span></a>
+      <a href="#engineering">Engineering</a>
+      <a href="#ui"><span class="l-long">UI Design</span><span class="l-short">UI</span></a>
       <a href="#contact">Contact</a>
     </div>
+    <ThemeToggle />
   </nav>
 
   <script>
     function initHome() {
       const links = [...document.querySelectorAll<HTMLAnchorElement>('.dock .seg a')];
-      const ids = links.map((a) => a.hash.slice(1));
       const io = new IntersectionObserver((es) => es.forEach((e) => {
         if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.hash === '#' + e.target.id));
       }), { rootMargin: '-35% 0px -55% 0px' });
-      ids.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
-      links.forEach((a) => a.addEventListener('click', (ev) => { ev.preventDefault(); document.getElementById(a.hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+      links.forEach((a) => {
+        const el = document.getElementById(a.hash.slice(1));
+        if (el) io.observe(el);
+        a.addEventListener('click', (ev) => { ev.preventDefault(); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      });
+      // The heart: a small burst and a count kept in this browser.
+      const hearts = [...document.querySelectorAll<HTMLButtonElement>('.heart')];
+      const show = () => { const n = +(localStorage.getItem('hearts') || 0); hearts.forEach((h) => (h.querySelector('.n')!.textContent = n ? String(n) : '')); };
+      show();
+      hearts.forEach((h) => h.addEventListener('click', () => {
+        localStorage.setItem('hearts', String(+(localStorage.getItem('hearts') || 0) + 1));
+        show();
+        h.classList.remove('pop'); void h.offsetWidth; h.classList.add('pop');
+        for (let i = 0; i < 7; i++) {
+          const p = document.createElement('span');
+          p.className = 'p';
+          p.innerHTML = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 14.2S1.5 10.4 1.5 5.9A3.4 3.4 0 0 1 8 4.4a3.4 3.4 0 0 1 6.5 1.5c0 4.5-6.5 8.3-6.5 8.3z"/></svg>';
+          const a = (Math.PI * 2 * i) / 7 - Math.PI / 2;
+          p.style.setProperty('--x', `${Math.cos(a) * (22 + Math.random() * 14)}px`);
+          p.style.setProperty('--y', `${Math.sin(a) * (22 + Math.random() * 14) - 10}px`);
+          p.style.setProperty('--r', `${Math.random() * 60 - 30}deg`);
+          h.appendChild(p);
+          setTimeout(() => p.remove(), 950);
+        }
+      }));
     }
     document.addEventListener('astro:page-load', () => { if (document.querySelector('.home')) initHome(); });
   </script>

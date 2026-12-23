@@ -42,12 +42,12 @@ export const education = [
 ];
 
 export const experience = [
-  { title: 'Research Assistant', place: 'DFKI', type: 'Work study', period: 'Jul 2026 – present' },
-  { title: 'User Experience Engineer', place: 'Tasko', type: 'Work study', period: 'Jul 2026 – Oct 2026' },
-  { title: 'Associate', place: 'Cognizant', type: 'Full time', period: 'Jan 2023 – Oct 2025' },
-  { title: 'UI Designer', place: 'Caset', type: 'Freelance', period: 'Jun 2023 – Nov 2023' },
-  { title: 'Full Stack Designer', place: 'Urzza Charge Tech', type: 'Freelance', period: 'Jan 2023 – Jul 2023' },
-  { title: 'Programmer Analyst Trainee', place: 'Cognizant', type: 'Internship', period: 'May 2022 – Oct 2022' },
+  { title: 'Research Assistant', place: 'DFKI', type: 'Work study', period: 'Jul 2026 – present', mark: 'D', tile: '#1f4e8c' },
+  { title: 'User Experience Engineer', place: 'Tasko', type: 'Work study', period: 'Jul 2026 – Oct 2026', mark: 'T', tile: '#6a4cf0' },
+  { title: 'Associate', place: 'Cognizant', type: 'Full time', period: 'Jan 2023 – Oct 2025', mark: 'C', tile: '#0b3d91' },
+  { title: 'UI Designer', place: 'Caset', type: 'Freelance', period: 'Jun 2023 – Nov 2023', mark: 'C', tile: '#1c1f26' },
+  { title: 'Full Stack Designer', place: 'Urzza Charge Tech', type: 'Freelance', period: 'Jan 2023 – Jul 2023', mark: 'U', tile: '#13a36b' },
+  { title: 'Programmer Analyst Trainee', place: 'Cognizant', type: 'Internship', period: 'May 2022 – Oct 2022', mark: 'C', tile: '#0b3d91' },
 ];
 
 // Smaller UI pieces from the Notion "Recent Works (2)" gallery.
