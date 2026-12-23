@@ -659,3 +659,53 @@ html:has(.cs) { scroll-snap-type: y proximity; }
 html:has(dialog.sheet[open]) .home, html:has(dialog.sheet[open]) .dock { filter: blur(14px); }
 html:has(.lightbox.open) .cs { filter: blur(14px); }
 .handle .soc::after, .socials .soc::after { display: none !important; content: none; }
+
+/* ================= Round 6: two ways to read ================= */
+.dock .rb.view { display: grid !important; }
+html:has(.cs) { scroll-snap-type: none !important; }
+
+/* Horizontal (default on wide screens): side-scrolling panels, like a row of slides */
+@media (min-width: 900px) {
+  :root:not([data-view='vertical']) .cs .canvas { display: flex; gap: 22px; height: 100vh; overflow-x: auto; overflow-y: hidden; padding: 56px 40px 96px; max-width: none; margin: 0; scroll-snap-type: x proximity; }
+  :root:not([data-view='vertical']) .cs .canvas::after { display: block; content: ''; flex: 0 0 18px; }
+  :root:not([data-view='vertical']) .cs .panel { width: min(860px, 82vw); height: 100%; min-height: 0; padding: 0; margin: 0; justify-content: flex-start; scroll-snap-align: start; }
+  :root:not([data-view='vertical']) .cs .panel.w-l { width: min(1120px, 90vw); }
+  :root:not([data-view='vertical']) .cs .panel.w-s, :root:not([data-view='vertical']) .cs .panel.end-panel { width: min(560px, 82vw); }
+  :root:not([data-view='vertical']) .cs .panel.learned-panel { width: min(1040px, 88vw); }
+  :root:not([data-view='vertical']) .cs .panel > .body { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; display: block; padding: 40px 44px 44px; }
+  :root:not([data-view='vertical']) .cs .intro-panel > .body { display: grid; }
+  :root:not([data-view='vertical']) .cs .end-panel > .body { display: flex; }
+  :root:not([data-view='vertical']) .cs .panel:not(.end-panel)::after { content: '→'; left: auto; right: -19px; top: 50%; bottom: auto; transform: translateY(-50%); }
+}
+
+/* Vertical: one plain, continuous long read */
+:root[data-view='vertical'] .cs { background: var(--bg); }
+:root[data-view='vertical'] .cs .canvas { display: block; height: auto; overflow: visible; max-width: 940px; margin: 0 auto; padding: 32px 28px 150px; }
+:root[data-view='vertical'] .cs .panel, :root[data-view='vertical'] .cs .panel.w-l, :root[data-view='vertical'] .cs .panel.w-s { width: auto; height: auto; min-height: 0; padding: 0; margin: 0; }
+:root[data-view='vertical'] .cs .panel > .body { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; padding: 30px 0 64px; min-height: 0; display: block; overflow: visible; }
+:root[data-view='vertical'] .cs .panel > .lbl { margin: 56px 0 0; height: auto; }
+:root[data-view='vertical'] .cs .panel:first-child > .lbl { margin-top: 24px; }
+:root[data-view='vertical'] .cs .intro-panel > .body { border-top: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 18px; }
+:root[data-view='vertical'] .cs .intro-panel .visual { order: 2; height: auto; max-height: none; }
+:root[data-view='vertical'] .cs .intro-panel .visual > img { max-height: 70vh; }
+:root[data-view='vertical'] .cs .intro-panel h1 { font-size: clamp(30px, 4vw, 48px); max-width: 16em; }
+:root[data-view='vertical'] .cs .panel::after { display: none; }
+:root[data-view='vertical'] .cs .end-panel > .body { border-top: 1px solid var(--line); display: flex; padding: 80px 0 40px; }
+:root[data-view='vertical'] .prose figure .frame img { max-height: 80vh; }
+:root[data-view='vertical'] .prose .phones-row .phone { --pw: 200px !important; }
+
+/* Phones: always the plain long read */
+@media (max-width: 899px) {
+  .dock .rb.view { display: none !important; }
+  .cs { background: var(--bg); }
+  .cs .canvas, :root .cs .canvas { display: block; height: auto; overflow: visible; padding: 8px 18px 120px; }
+  .cs .panel, .cs .panel.w-l, .cs .panel.w-s { width: auto; height: auto; min-height: 0; padding: 0; margin: 0; }
+  .cs .panel > .body, .cs .intro-panel > .body { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; padding: 22px 0 44px; min-height: 0; display: block; }
+  .cs .intro-panel > .body { border-top: 0; display: grid; }
+  .cs .panel > .lbl { margin: 30px 0 0; }
+  .cs .panel::after { display: none; }
+  .cs .end-panel { min-height: 0 !important; }
+  .cs .end-panel > .body { display: flex; padding: 56px 0 30px; }
+}
+:root[data-view='vertical'] .prose figure .frame img { max-height: 70vh; }
+@media (max-width: 899px) { .cs .intro-panel .phones-hero .phone { --pw: 92px !important; } .cs .intro-panel .phones-hero .phone:nth-child(2) { --pw: 110px !important; } }

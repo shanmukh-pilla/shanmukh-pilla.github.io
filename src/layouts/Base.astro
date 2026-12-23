@@ -20,8 +20,10 @@ const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.r
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline>
       // One light theme only.
-      document.documentElement.dataset.theme = 'light';
-      document.addEventListener('astro:after-swap', function () { document.documentElement.dataset.theme = 'light'; });
+      // Case studies read side by side by default; the reader can switch to one long page.
+      var setUp = function () { var d = document.documentElement; d.dataset.theme = 'light'; d.dataset.view = localStorage.getItem('view') || 'horizontal'; };
+      setUp();
+      document.addEventListener('astro:after-swap', setUp);
     </script>
     <ClientRouter />
   </head>
