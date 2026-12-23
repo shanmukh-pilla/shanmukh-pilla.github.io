@@ -20,42 +20,49 @@ tags: [Mobility, Service design, Dashboard]
 year: "2025"
 eyebrow: 'Product design · Electric public transport'
 thumb: /images/covers/nepal-phones.webp
+palette: ['#025464', '#0E8A7E', '#EEAA44', '#E5484D', '#5B8DEF', '#1E1F28']
 ---
 
-## Background :: Electric buses for Nepal, designed for **both sides of the service.**
+## Background :: Electric buses for Nepal, designed for **both sides of the service.** [wide]
 
 This was a client project for a sustainable transport initiative: a digital system to support electric public buses in Nepal. I designed the experience for both sides of the service, the people riding the buses and the people running them.
 
 
-<Stats items={[
-  { v: '3', l: 'connected products' },
-  { v: '2', l: 'user groups: riders and operators' },
-  { v: 'Live', l: 'bus tracking for passengers' },
-  { v: 'Wallet', l: 'instead of cash tickets' },
+<Who label="Three groups, one service" items={[
+  { who: 'Riders', sit: 'Wait at the stop, pay in cash', need: 'Know when the bus comes, and pay with the phone' },
+  { who: 'Operators', sit: 'Run routes and vehicles every day', need: 'See the whole network at once and change routes' },
+  { who: 'Administrators', sit: 'Keep the service in order', need: 'Users, vehicles, routes and records in one place' },
 ]} />
 
-## The challenge :: Riders and operators had one gap in common: **nobody could see what was happening.** [wide]
+## The challenge :: Riders and operators had one gap in common: **nobody could see what was happening.** [xwide]
 
 Riders and operators had different problems, but they came from the same gap: nobody could see what was happening.
 
-<Trio
-  labels={['Riders', 'Operators', 'The goal']}
-  need="Unpredictable arrival times, little route information, no real-time updates, and cash-only tickets."
-  question="No central tool to monitor routes, vehicles and how the service was performing."
-  decision="One system that makes the service visible to riders and manageable for operators."
-/>
+<Decide a="What was missing" b="What the system does" items={[
+  { a: 'Riders: unpredictable arrival times', b: 'Upcoming buses and live tracking on the map' },
+  { a: 'Riders: little route information', b: 'Route discovery by location, stops and arrival times' },
+  { a: 'Riders: cash-only tickets', b: 'A wallet: top up, pay with the phone, see every transaction' },
+  { a: 'Operators: no central tool to monitor routes and vehicles', b: 'An operator app with vehicles on the map and route management' },
+  { a: 'Nobody had one record of the service', b: 'An admin CMS for users, vehicles, routes and records' },
+]} />
+
+<p class="hmw">One system that makes the service visible to riders and manageable for operators.</p>
 
 ## Concept model :: Three products, **one connected system.** [wide]
 
-<Cards cols={3} items={[
-  { k: 'App', title: 'Passenger app', body: 'Sign-up, route discovery by location, live bus tracking, wallet, trip history, notifications.' },
-  { k: 'App', title: 'Operator app', body: 'Track active vehicles, monitor route performance, update information, manage routes.' },
-  { k: 'Web', title: 'Admin CMS', body: 'Manage users, vehicles, routes and transport records for the whole network.' },
+<Tree root="SET4NPL" note="Electric public transport, one connected system" branches={[
+  { title: 'Passenger app', items: ['Sign-up and location', 'Route discovery', 'Live bus tracking', 'Wallet and payments', 'Trip history', 'Notifications'] },
+  { title: 'Operator app', items: ['Active vehicles on the map', 'Route performance', 'Update information', 'Manage routes'] },
+  { title: 'Admin CMS · web', items: ['Users', 'Vehicles', 'Routes', 'Transport records'] },
 ]} />
 
 ## User flow :: The passenger app follows **the whole trip.** [wide]
 
 I designed the passenger app around the full trip, from the first launch to the end of a ride.
+
+<Pipe items={[
+  { t: 'Sign up' }, { t: 'Allow location' }, { t: 'Find a route' }, { t: 'Track the bus live' }, { t: 'Pay with the wallet' }, { t: 'Trip history' },
+]} />
 
 <Figure
   src="/images/set4npl-nepal/set4npl-nepal-2.webp"
@@ -77,21 +84,15 @@ Riders see upcoming buses, can follow one live on the map, and see stops and arr
   wide
 />
 
-## Payments :: A wallet **replaces cash tickets.** [wide]
+## Payments :: A wallet **replaces cash tickets.** [xwide]
 
 The wallet replaces cash tickets. Riders keep a balance, top up digitally, pay with their phone, and see every transaction.
 
-<Gallery cols={2} items={[
-  { src: '/images/set4npl-nepal/set4npl-nepal-5.webp', alt: 'Upcoming trips, a scanning screen for paying with the device, and the wallet with balance and transactions', caption: 'Paying with the phone, then the wallet balance and recent transactions.' },
-  { src: '/images/set4npl-nepal/set4npl-nepal-7.webp', alt: 'Trip history with completed and cancelled tabs', caption: 'Trip history, split into completed and cancelled journeys.' },
+<Gallery cols={3} items={[
+  { src: '/images/set4npl-nepal/set4npl-nepal-5.webp', alt: 'Upcoming trips, a scanning screen for paying with the device, and the wallet with balance and transactions', caption: 'Pay with the phone, then see the balance and transactions.' },
+  { src: '/images/set4npl-nepal/set4npl-nepal-7.webp', alt: 'Trip history with completed and cancelled tabs', caption: 'Trip history: completed and cancelled.' },
+  { src: '/images/set4npl-nepal/set4npl-nepal-6.webp', alt: 'Home screen next to a notifications screen with payment and booking messages', caption: 'Notifications confirm payments and bookings.' },
 ]} />
-
-<Figure
-  src="/images/set4npl-nepal/set4npl-nepal-6.webp"
-  alt="Home screen next to a notifications screen with payment and booking messages"
-  caption="Notifications confirm payments and bookings, so riders are not left guessing."
-  n="3"
-/>
 
 ## Operator app :: Operators need the opposite view: **the whole network at once.** [wide]
 

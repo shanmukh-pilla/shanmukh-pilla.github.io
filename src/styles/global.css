@@ -899,3 +899,6 @@ html:has(dialog.cv-sheet[open]) .home, html:has(dialog.cv-sheet[open]) .dock { f
 .cv-bar .btn svg { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; }
 .xp .logo { border-radius: 10px; background: #fff; border: 1px solid #e6e7ec; object-fit: contain; padding: 3px; }
 @media (max-width: 899px) { .prose .phones-row { flex-wrap: wrap; justify-content: center; row-gap: 18px; } .prose .phones-row .phone { --pw: 132px !important; } }
+/* Screens sit on the page itself: no grid, no tinted box behind them */
+.cs .prose figure .frame, .cs .prose figure:not(.bare) .frame, .cs .phones-row { background: none !important; border: 0; box-shadow: none; }
+.cs .prose figure.framed .frame { padding: 0; }

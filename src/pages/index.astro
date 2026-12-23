@@ -30,8 +30,12 @@ const sets = {
   vid: videos.map((v) => ({ title: v.title, text: 'Edited for OutofTheBox EA, a YouTube channel that explains SAP topics in a simple, friendly way. I also designed its thumbnails.', focus: ['Video editing'], video: v.id, alt: v.title })),
   film: films.map((f) => ({ title: f.title, text: `${f.note}, made with friends under the name Uga Films.`, focus: ['Short film'], video: f.id, alt: f.title })),
 };
-const cvFile = '/Shanmukh_Pilla_CV.pdf';
-const hasCv = fs.existsSync(path.join(process.cwd(), 'public', cvFile));
+// The resume lives on Google Drive: shown in a viewer, with a download and an open-in-Drive link.
+const cvId = '1Xvg1tpA6SpcenPBH0sbT583mvx3nSK-t';
+const cvView = `https://drive.google.com/file/d/${cvId}/view?usp=sharing`;
+const cvPreview = `https://drive.google.com/file/d/${cvId}/preview`;
+const cvDown = `https://drive.google.com/uc?export=download&id=${cvId}`;
+const hasCv = true;
 const seen = new Set<string>();
 const xp = experience.filter((x) => (seen.has(x.place) ? false : (seen.add(x.place), true)));
 const url = (l: string) => site.links.find((x) => x.label === l)!.url;
@@ -52,6 +56,7 @@ const socials = [
         {socials.map((s) => (
           <a class="soc raised" href={s.href} target={s.icon === 'mail' ? undefined : '_blank'} rel={s.icon === 'mail' ? undefined : 'me noopener'} aria-label={s.label}><Icons name={s.icon} /></a>
         ))}
+        <a class="raised open-cv cv-top" href={cvView} target="_blank" rel="noopener" aria-haspopup="dialog"><Icons name="down" />Resume</a>
       </div>
       <h1>Hi, I'm Shanmukh Pilla</h1>
       <p class="bio">I'm a <span class="hl">Product Designer &amp; Developer</span> who takes products from <em>early concepts to user-focused solutions</em>. With a foundation in computer science, I've designed for <b>industrial platforms</b>, <b>mobile applications</b> and <b>startups</b>, building intuitive, scalable experiences and prototyping them myself.</p>
@@ -65,7 +70,7 @@ const socials = [
         </ul>
       </div>
       <div class="actions">
-        {hasCv ? <button class="raised open-cv" type="button" aria-haspopup="dialog"><Icons name="down" />Download resume</button> : <a class="raised" href="/cv/"><Icons name="down" />Download resume</a>}
+        <a class="raised open-cv" href={cvView} target="_blank" rel="noopener" aria-haspopup="dialog"><Icons name="down" />Download resume</a>
       </div>
       <p class="thanks">
         Designing experiences that simplify complexity
@@ -134,11 +139,11 @@ const socials = [
             <div class="cv-in">
               <div class="cv-bar">
                 <b>Resume · Shanmukh Pilla</b>
-                <a class="btn dark" href={cvFile} download>Download resume</a>
+                <a class="btn dark" href={cvDown} rel="noopener"><Icons name="down" />Download</a>
                 <button class="close raised" type="button" aria-label="Close"><Icons name="x" /></button>
               </div>
-              <iframe data-src={`${cvFile}#view=FitH`} title="Resume of Shanmukh Pilla"></iframe>
-              <a class="cv-open" href={cvFile} target="_blank" rel="noopener">Open the PDF in a new tab ↗</a>
+              <iframe data-src={cvPreview} title="Resume of Shanmukh Pilla" allow="autoplay"></iframe>
+              <a class="cv-open" href={cvView} target="_blank" rel="noopener">Open in Google Drive ↗</a>
             </div>
           </dialog>
         )}
@@ -284,7 +289,7 @@ const socials = [
       const cv = document.querySelector<HTMLDialogElement>('dialog.cv-sheet');
       if (cv) {
         const fr = cv.querySelector('iframe')!;
-        document.querySelectorAll('.open-cv').forEach((b) => b.addEventListener('click', () => { if (!fr.src) fr.src = fr.dataset.src!; cv.showModal(); }, { signal }));
+        document.querySelectorAll('.open-cv').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); if (!fr.src) fr.src = fr.dataset.src!; cv.showModal(); }, { signal }));
         cv.querySelector('.close')!.addEventListener('click', () => cv.close(), { signal });
         cv.addEventListener('click', (e) => { if (e.target === cv) cv.close(); }, { signal });
       }
