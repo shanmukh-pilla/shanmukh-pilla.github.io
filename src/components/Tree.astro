@@ -1,0 +1,17 @@
+---
+// Information architecture as a map: a root, coloured branches, their contents.
+// <Tree root="PilotLens" note="Always visible: …" branches={[{ title, items: [] , c? }]} />
+interface B { title: string; items: string[]; c?: string; }
+const { root, note, branches = [] } = Astro.props as { root: string; note?: string; branches: B[] };
+---
+<div class="ia" style={`--n:${branches.length}`}>
+  <div class="ia-root"><b>{root}</b>{note && <span>{note}</span>}</div>
+  <ul class="ia-br">
+    {branches.map((b, i) => (
+      <li style={`--c:${b.c ?? `var(--k${(i % 6) + 1}, #3154f5)`}`}>
+        <b class="ia-h">{b.title}</b>
+        <ul>{b.items.map((t) => <li>{t}</li>)}</ul>
+      </li>
+    ))}
+  </ul>
+</div>

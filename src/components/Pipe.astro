@@ -1,0 +1,15 @@
+---
+// Numbered steps on a line.  <Pipe title? items={[{ t, n? , c? }]} />
+interface I { t: string; n?: string; c?: string; }
+const { title, items = [] } = Astro.props as { title?: string; items: I[] };
+---
+<div class="pipe">
+  {title && <p class="pt">{title}</p>}
+  <ol style={`--n:${items.length}`}>
+    {items.map((it, i) => (
+      <li style={`--c:${it.c ?? `var(--k${(i % 6) + 1}, #3154f5)`}`}>
+        <i>{i + 1}</i><b>{it.t}</b>{it.n && <span>{it.n}</span>}
+      </li>
+    ))}
+  </ol>
+</div>

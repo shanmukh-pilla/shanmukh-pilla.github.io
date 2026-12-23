@@ -1,0 +1,22 @@
+---
+// A user flow with an optional decision.
+// <FlowChart title steps={[{ t, kind?: 'start'|'step'|'q'|'end', no?: 'What happens on no' }]} />
+interface S { t: string; kind?: 'start' | 'step' | 'q' | 'end'; no?: string; }
+const { title, steps = [] } = Astro.props as { title?: string; steps: S[] };
+---
+<div class="fc">
+  {title && <p class="pt">{title}</p>}
+  <ol>
+    {steps.map((s, i) => (
+      <li class:list={['fn', s.kind ?? 'step']} style={`--c:var(--k${(i % 6) + 1}, #3154f5)`}>
+        {s.kind === 'q' ? (
+          <>
+            <span class="dia"><b>{s.t}</b></span>
+            {s.no && <span class="no"><em>no</em><b>{s.no}</b></span>}
+            <em class="yes" aria-hidden="true">yes</em>
+          </>
+        ) : <b>{s.t}</b>}
+      </li>
+    ))}
+  </ol>
+</div>

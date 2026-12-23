@@ -1,0 +1,16 @@
+---
+// A product screen, presented without a background: rounded, with a soft shadow.
+// <Shot src alt caption? also? alsoAlt? tilt? />  "also" floats a second screen over the corner.
+import { imgSize } from '../lib';
+interface Props { src: string; alt: string; caption?: string; also?: string; alsoAlt?: string; small?: boolean; }
+const { src, alt, caption, also, alsoAlt = '', small = false } = Astro.props;
+const a = await imgSize(src);
+const b = also ? await imgSize(also) : {};
+---
+<figure class:list={['shot', { duo: also, small }]}>
+  <div class="sh">
+    <img class="s1" src={src} alt={alt} {...a} loading="lazy" decoding="async" />
+    {also && <img class="s2" src={also} alt={alsoAlt} {...b} loading="lazy" decoding="async" />}
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

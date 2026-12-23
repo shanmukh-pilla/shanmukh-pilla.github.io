@@ -9,6 +9,7 @@ const { entry, next } = Astro.props;
 const d = entry.data;
 const cover = { src: d.cover, ...(await imgSize(d.cover)) };
 const back = '/#research';
+const kv = d.palette.map((c, i) => `--k${i + 1}:${c}`).join(';');
 const meta = [
   ['Role', d.role.join(' · ')],
   ['Team', d.team],
@@ -19,7 +20,7 @@ const meta = [
 ].filter(([, v]) => v) as [string, string][];
 ---
 <Base title={d.title} description={d.summary} image={d.cover}>
-  <div class="cs" style={`--dot:${d.color}`} transition:animate="slide">
+  <div class="cs" style={`--dot:${d.color};${kv}`} transition:animate="slide">
     <main class="canvas" id="main" tabindex="-1" data-back={back}>
       <section class="panel w-l intro-panel" id="s-intro" data-label="Intro">
         <p class="lbl" aria-hidden="true">Intro</p>

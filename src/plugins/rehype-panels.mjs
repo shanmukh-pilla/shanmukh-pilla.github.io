@@ -26,12 +26,12 @@ export default function rehypePanels() {
       if (node.type === 'element' && node.tagName === 'h2') {
         let t = textOf(node).trim();
         let size = '';
-        const m = t.match(/\s*\[(wide|narrow)\]\s*$/);
+        const m = t.match(/\s*\[(xwide|wide|narrow)\]\s*$/);
         if (m) {
-          size = m[1] === 'wide' ? 'w-l' : 'w-s';
+          size = m[1] === 'xwide' ? 'w-xl' : m[1] === 'wide' ? 'w-l' : 'w-s';
           t = t.replace(m[0], '');
           const last = node.children[node.children.length - 1];
-          if (last && last.type === 'text') last.value = last.value.replace(/\s*\[(wide|narrow)\]\s*$/, '');
+          if (last && last.type === 'text') last.value = last.value.replace(/\s*\[(xwide|wide|narrow)\]\s*$/, '');
         }
         // "## Label :: Heading" puts a short name on the chapter nav and a full sentence in the panel.
         let label = t;

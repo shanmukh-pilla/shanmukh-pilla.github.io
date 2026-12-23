@@ -36,6 +36,7 @@ const work = defineCollection({
     showYear: z.boolean().default(false),
     links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
     draft: z.boolean().default(false),
+    palette: z.array(z.string()).default([]), // colours for the diagrams, in order
   }),
 });
 

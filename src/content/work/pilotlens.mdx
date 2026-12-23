@@ -1,82 +1,212 @@
 ---
 title: PilotLens
-outcome: Ask a question of a city's open data, in your own language
-summary: A hackathon entry for the European DS2 data-space programme. PilotLens fetches pilot datasets live and turns them into plain answers, charts and data cards for people who have never used an API.
-cover: /images/pilotlens/ask.webp
-coverAlt: The PilotLens Ask screen with a question box, suggested questions and a live air-quality summary for Murska Sobota
-color: '#111827'
+outcome: City and farm data, explained. Ask a plain question, get an answer, see the proof.
+summary: A team entry for the DS2 Hackathon, December 2026. PilotLens fetches European data-space pilot data live and turns it into plain answers, charts and a trust score, in English, Slovenian, Romanian and Greek.
+cover: /images/pilotlens/compare.webp
+coverAlt: PilotLens answering "Compare PM10 in Murska Sobota and Cluj-Napoca" with a one-line verdict, a bar chart against the EU limit, and a proof panel with the daily chart
+color: '#2F6B66'
 frame: browser
 ready: true
-eyebrow: 'Hackathon · European data spaces'
-card: 'A multilingual assistant that turns live data-space datasets into plain answers, charts and data cards for non-experts.'
+eyebrow: 'Hackathon · DS2 data spaces · Team entry'
+card: 'A multilingual assistant that turns live data-space datasets into plain answers, charts and a trust score for non-experts.'
 kind: case-study
 order: 7
-context: DS2 (Data Space 2) hackathon
-platform: Web app
-tools: [Python, Streamlit, pandas, Plotly, Gemini]
+context: DS2 Hackathon, December 2026 · team entry
+platform: Web app · 3 pilots · 4 languages
+tools: [Python, Streamlit, pandas, Plotly, Gemini, scikit-learn, Docker, Helm]
 tags: [Hackathon, Data, Human-centred AI]
+palette: ['#2F6B66', '#6CC46C', '#E9BE2E', '#F0626E', '#7FA8A3', '#0F1F1E']
 ---
 
-## Background :: Data spaces hold real city data. **Almost nobody outside them can read it.**
+## About :: Real city data, published through a Connector. **Almost nobody outside can read it.**
 
-DS2 is a European programme that lets organisations share data through connectors and data offers. The hackathon gave teams pilot datasets from three regions: air quality and bike stations in Murska Sobota (Slovenia), PM10 history and city bikes in Cluj-Napoca (Romania), and crop yields in Greece.
+DS2 is a European project for sharing data between organisations through a "Connector". Its pilots publish real data: air quality, bike stations and crop yield. PilotLens sits on top of that data so that people who are not data specialists can understand it. It fetches everything live and never answers from saved copies.
 
-The data was real, but it arrived as raw JSON behind tokens, paging rules and field names in Romanian and Greek. A citizen, a journalist or a city officer could not do much with it.
+<div class="chips3">
+  <div style="--c:var(--k1)"><b>Murska Sobota</b><em>Slovenia</em><span>Air quality since 2019, bike-hire stations</span></div>
+  <div style="--c:var(--k3)"><b>Cluj-Napoca</b><em>Romania</em><span>PM10 history, live ClujBike stations</span></div>
+  <div style="--c:var(--k2)"><b>Greece</b><em>Agriculture</em><span>Crop yield per field, 2020–2025</span></div>
+</div>
 
-## The challenge :: How might someone ask a dataset a question **without knowing what an API is?**
-
-<Cards items={[
-  { k: 'Challenge 01', title: 'Make it readable', body: 'How might we turn raw, nested data into an answer a non-expert can act on?' },
-  { k: 'Challenge 02', title: 'Make it trustworthy', body: 'How might people see where an answer comes from and how fresh it is?' },
-  { k: 'Challenge 03', title: 'Make it local', body: 'How might people in each pilot region ask in their own language?' },
-  { k: 'Challenge 04', title: 'Close the loop', body: 'How might data owners see how their data is being used?' },
+<Pipe title="Goal: make pilot data easy to understand and easy to trust" items={[
+  { t: 'Answer plain questions', n: 'across all three pilots' },
+  { t: 'Explain any dataset', n: 'in plain language' },
+  { t: 'Show data owners', n: 'how their data was used' },
 ]} />
 
-## Design strategies :: Answer first, **then show the working.** [wide]
+## Who it is for :: Four people, **four different questions.** [wide]
 
-<Steps items={[
-  { k: 'Strategy 01', title: 'Always live', body: 'Every answer is fetched from the data offer at the moment of asking, never from a saved copy.' },
-  { k: 'Strategy 02', title: 'Numbers come from code', body: 'The language model chooses the datasets. Every figure is calculated in code, not written by the model.' },
-  { k: 'Strategy 03', title: 'Trust you can see', body: 'Each answer carries its sources, the steps taken and a trust score for how complete and fresh the data was.' },
-  { k: 'Strategy 04', title: 'Your language', body: 'The whole interface and every answer work in English, Slovenian, Romanian and Greek, typed or spoken.', hl: true },
+<Who label="Design assumptions taken from the problem, not research findings" items={[
+  { who: 'Resident', sit: 'Wants to know if it is a good day to cycle', need: 'A direct answer in their own language, typed or spoken' },
+  { who: 'City or pilot staff', sit: 'Checks air quality against limits', need: 'Correct numbers, a chart, the period covered, a download' },
+  { who: 'Data owner', sit: 'Shared data and wants to know what happened to it', need: 'A record of what was fetched, how often and why' },
+  { who: 'Developer or analyst', sit: 'Meets an unfamiliar endpoint', need: 'Field meanings, units and quality problems' },
 ]} />
 
-## Information architecture :: Four doors into **the same live data.**
+## Insights :: We read the live data first. **Each finding became a design decision.** [xwide]
 
-<Cards items={[
-  { k: 'Ask', title: 'Questions in plain words', body: 'Type or speak a question. Get an answer with a chart, sources and the steps behind it.' },
-  { k: 'Insights', title: 'The key numbers', body: 'Charts across the pilots, each with a one-line takeaway and a CSV download.' },
-  { k: 'Explain', title: 'A data card for any dataset', body: 'What a dataset contains, in plain language, for a pilot, any DS2 endpoint or your own file.' },
-  { k: 'Owner report', title: 'For the people who share data', body: 'How each dataset was used, built from a log of every connector call.' },
+<Decide a="What the data showed" b="What we decided" items={[
+  { a: 'Every source has a different shape and paging rule', b: 'One data layer hides the differences: the same interface for every pilot' },
+  { a: 'Field names in Romanian or Greek; numbers arrive as text', b: 'Plain-language names and units everywhere' },
+  { a: 'Some data is days or weeks old', b: 'Every answer states its period; freshness counts toward trust' },
+  { a: 'Sensors send 65535 on failure; some stations report all zeros', b: 'Remove or flag them, and say so' },
+  { a: 'Murska Sobota bike data has no coordinates or live availability', b: 'Show station size only; never imply live availability' },
+  { a: 'Cluj gives one value a day, Murska Sobota many sensors', b: 'Compare daily means and state the caveat' },
+  { a: 'Generated text can sound confident and be wrong', b: 'Numbers computed in code; the model only picks tools and words the answer' },
 ]} />
 
-## User flow :: From a question **to an answer you can check.** [wide]
+<p class="hmw">How might we let anyone ask about open pilot data, in their own language, and know whether to believe the answer?</p>
 
-<Flow
-  before={[{ title: 'Ask', note: 'Type or speak, in one of four languages' }]}
-  loop={{ title: 'Behind the scenes', times: 'live', nodes: [
-    { title: 'Pick datasets', note: 'The agent chooses which pilots can answer' },
-    { title: 'Fetch live', note: 'Through the DS2 connector, page by page' },
-    { title: 'Compute', note: 'Every number in code' },
-  ] }}
-  after={[{ title: 'Answer', note: 'Chart, trust score, sources and steps' }]}
-/>
+## Strategies :: Seven rules for **an answer you can believe.** [wide]
 
-## Key features :: One question box, with **the city's pulse beside it.** [wide]
+<div class="split2">
+<div>
+<ol class="strat">
+  <li style="--c:var(--k1)"><b>Answer first</b><span>A one-line verdict, then the explanation.</span></li>
+  <li style="--c:var(--k1)"><b>Proof on demand</b><span>"Show proof" opens charts, sources, steps and raw data.</span></li>
+  <li style="--c:var(--k1)"><b>Show how sure we are</b><span>A trust score from freshness, completeness and coverage.</span></li>
+  <li style="--c:var(--k2)"><b>Colour means something</b><span>Green, yellow and coral only for data levels.</span></li>
+  <li style="--c:var(--k5)"><b>Speak the user's language</b><span>English, Slovenian, Romanian and Greek, with voice.</span></li>
+  <li style="--c:var(--k4)"><b>Say what we don't know</b><span>A forecast is hidden when its backtest is weak (R² below 0.3).</span></li>
+  <li style="--c:var(--k6)"><b>Ask, don't guess</b><span>If a question names no place, the app asks which one.</span></li>
+</ol>
+</div>
+<div>
+<Ring center="0–100" sub="trust score" parts={[
+  { label: 'Freshness', pct: 40 },
+  { label: 'Completeness', pct: 30, c: 'var(--k2)' },
+  { label: 'Coverage', pct: 30, c: 'var(--k3)' },
+]} note="Every answer carries this score, so people can see how far to trust it." />
+</div>
+</div>
 
-<Figure
-  src="/images/pilotlens/ask.webp"
-  alt="PilotLens Ask screen: a question box with suggested questions in several languages, and a side panel with live air quality for Murska Sobota"
-  caption="The Ask screen in the design mockup (sample values). Suggested questions show what is possible, across pilots and languages, and the side panel keeps the current reading in view."
-  n="1"
-/>
+## Trust, in the product :: The score is not decoration. **It shows its own working.** [wide]
 
-For air quality the app also gives a 7-day PM10 forecast, with its accuracy on past data shown next to it, so a forecast is never presented as certain.
+<div class="split2">
+<div>
+
+"Why this answer?" sits beside every reply. Here the trust score is 64: completeness and coverage are full, but the newest reading was nine days old, so freshness pulls the score down.
+
+Under the score, the agent's steps are listed in plain words: what it understood, which datasets it fetched and how many rows, and that only computed numbers were used.
+
+</div>
+<Shot src="/images/pilotlens/why.webp" alt="Why this answer panel: trust score 64 with freshness 10, completeness 100 and coverage 100, followed by the three steps the agent took" />
+</div>
+
+## Information architecture :: Five tabs into **the same live data.** [xwide]
+
+<Tree root="PilotLens" note="Always visible: sidebar with new chat and history · top bar with tabs, EN SL RO EL, live indicator" branches={[
+  { title: 'Ask', items: ['Suggested questions', 'Question bar: data, upload, mic, send', 'Answers with verdict and level', 'Proof: chart, sources, steps, trust'] },
+  { title: 'Insights', items: ['Four key numbers', 'PM10 trend', 'ClujBike availability', 'Greek crop yield', 'CSV and PDF downloads'] },
+  { title: 'Explain', items: ['Pilot datasets', 'Any DS2 endpoint', 'Upload CSV or JSON', '→ a plain data card'] },
+  { title: 'Owner', items: ['Usage today and this week', 'What people asked', 'Dataset health', 'Written summary'] },
+  { title: 'About', items: ['What it is', 'How trust is scored', 'Pilots and sources', 'How to use · privacy'] },
+]} />
+
+## User flows :: Three journeys, **one decision point.** [xwide]
+
+<FlowChart title="A · Ask, with a decision point" steps={[
+  { t: 'Type, speak or tap a suggestion', kind: 'start' },
+  { t: 'Place named?', kind: 'q', no: 'App asks: which city?' },
+  { t: 'Choose datasets' },
+  { t: 'Fetch live via the Connector' },
+  { t: 'Compute numbers in code' },
+  { t: 'Verdict, level and sources' },
+  { t: 'Show proof · Listen · follow-up · PDF', kind: 'end' },
+]} />
+
+<div class="two">
+<Pipe title="B · Explain" items={[
+  { t: 'Pick a dataset, endpoint or file' },
+  { t: 'Take a live sample' },
+  { t: 'Facts and quality checks' },
+  { t: 'Data card' },
+  { t: 'Suggested question → Ask' },
+]} />
+<Pipe title="C · Owner" items={[
+  { t: 'Every request and question logged' },
+  { t: 'Grouped by dataset' },
+  { t: 'Health and usage' },
+  { t: 'Themes and summary' },
+]} />
+</div>
+
+## Solution: Ask :: A verdict first, **the proof one click away.** [wide]
+
+<Shot src="/images/pilotlens/compare.webp" alt="Ask: Murska Sobota averaged higher PM10 than Cluj-Napoca over the shared week, shown as bars below the EU limit, with the daily chart and sources open in the proof panel" caption="The verdict states the shared period, the level and the trust score. The proof panel holds the daily chart and the sources." />
+
+## Everyday questions :: "Is today good for cycling?" **answered from live data.** [wide]
+
+<div class="split2">
+<div>
+
+Typed or spoken questions work in four languages. A question about cycling in Cluj combines the latest PM10 week with live ClujBike stations on a map.
+
+When there is no reading for this week, the answer says so and uses the latest available week instead, and the trust score drops to match.
+
+Answers can be read aloud, downloaded as a CSV or PDF, and include a 7-day PM10 forecast only when its backtest is good enough.
+
+</div>
+<Shot src="/images/pilotlens/cycling.webp" alt="Answer to Is today good for cycling in Cluj: PM10 stayed low and 240 bikes are available, with a weekly line chart and a map of ClujBike stations" />
+</div>
+
+## Explain & Owner :: A data card for any dataset, **a report for the people who share it.** [xwide]
+
+<div class="two">
+<Shot src="/images/pilotlens/explain.webp" alt="Explain: a data card for ClujBike stations with records, time range, a quality check and the meaning of every field" caption="Explain: what a dataset is, what each field means, a quality check and questions it can answer." />
+<Shot src="/images/pilotlens/owner.webp" alt="Owner report: connector calls today, datasets used, an hourly usage chart and the health of each dataset" caption="Owner report: usage, dataset health and a short written summary of how the data was used." />
+</div>
+
+## How it works :: The model chooses and words. **Code does the maths.** [wide]
+
+<Pipe items={[
+  { t: 'Question', n: 'typed, spoken or tapped' },
+  { t: 'Agent chooses a tool', n: 'which pilot can answer' },
+  { t: 'Connector fetches', n: 'live, page by page' },
+  { t: 'Code computes', n: 'every number' },
+  { t: 'Model words it', n: 'in the user\'s language' },
+  { t: 'Answer with proof', n: 'chart, sources, trust' },
+]} />
+
+Built with Python, Streamlit, pandas and Plotly, Google Gemini for tool calling and speech, scikit-learn for the forecast, the DS2 Connector APIs, and Docker with a Helm chart for the DS2 Marketplace.
+
+## Iteration :: From a glowing orb **to a calm, boxed tool.** [wide]
+
+<Pipe items={[
+  { t: 'First mockup', n: 'Warm grey, large round gauges, a glowing orb' },
+  { t: 'Chat layout', n: 'Conversation centre, proof panel right' },
+  { t: 'Calmer and boxed', n: 'One radius, thin borders, lighter shadows' },
+  { t: 'Final', n: 'DS2 Marketplace palette, teal as the only accent' },
+]} />
+
+<Shot src="/images/pilotlens/mockup.webp" also="/images/pilotlens/empty.webp" alsoAlt="The final empty Ask screen with four suggested questions" alt="The first design mockup with large gauges and a glowing orb above the question box (sample values)" caption="The first mockup (sample values), and the final empty Ask screen in front of it." />
+
+## Visual language :: Teal for action. **Colour only for data levels.** [wide]
+
+<Palette colors={[
+  { hex: '#2F6B66', name: 'Teal', use: 'Actions, active state' },
+  { hex: '#0F1F1E', name: 'Ink', use: 'Text' },
+  { hex: '#E6EFEE', name: 'Teal soft', use: 'Selected, focus ring' },
+  { hex: '#6CC46C', name: 'Good', use: 'PM10 below 20' },
+  { hex: '#F2D45C', name: 'Moderate', use: 'PM10 20–50' },
+  { hex: '#F0626E', name: 'Above limit', use: 'PM10 over 50' },
+]} fonts={[
+  { name: 'Inter', use: 'Weights 300 to 700. Large light numerals for key values, medium headings, small muted context.' },
+]} />
+
+## Limits :: What it cannot do yet, **said plainly.**
+
+<ul class="lim">
+  <li style="--c:var(--k4)"><b>Sensor names.</b> No token yet for the Murska Sobota sensor list, so sensors have no names or locations.</li>
+  <li style="--c:var(--k3)"><b>Bike data.</b> The Slovenian bike data has no live availability.</li>
+  <li style="--c:var(--k5)"><b>Forecast.</b> A simple trend model, without weather.</li>
+  <li style="--c:var(--k1)"><b>Next.</b> Test with real residents and data owners to check the assumptions about who it is for.</li>
+</ul>
 
 ## What I learned :: Explaining data is **a design problem first.**
 
 <Learned items={[
-  { title: 'Explaining is the hard part', body: 'Fetching the data was the easy half. Deciding what someone needs to see to believe an answer took most of the design.' },
+  { title: 'Explaining is the hard part', body: 'Fetching the data was the easy half. Deciding what someone needs to see before they believe an answer took most of the design.' },
   { title: 'Show the working', body: 'Every answer shows where it came from, how fresh it is and what was done to it, not just a number.' },
   { title: 'Design for the longest language', body: 'With four languages, labels, buttons and charts had to fit the longest translation, not the English one.' },
 ]} />

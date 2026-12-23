@@ -1,0 +1,17 @@
+---
+// Who it is for: person, situation → need.  <Who label? items={[{ who, sit, need, c? }]} />
+interface I { who: string; sit: string; need: string; c?: string; }
+const { label, items = [] } = Astro.props as { label?: string; items: I[] };
+---
+<div class="who">
+  {label && <p class="wl">{label}</p>}
+  <ul>
+    {items.map((it, i) => (
+      <li style={`--c:${it.c ?? `var(--k${(i % 6) + 1}, #3154f5)`}`}>
+        <div><b>{it.who}</b><span>{it.sit}</span></div>
+        <span class="wa" aria-hidden="true"></span>
+        <p>{it.need}</p>
+      </li>
+    ))}
+  </ul>
+</div>
