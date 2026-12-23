@@ -18,74 +18,95 @@ links:
   - label: Open the live studio
     url: https://test-3dmodel-kappa.vercel.app/studio
 eyebrow: 'Design & development · 3D and VR'
+palette: ['#E0457B', '#3C6FD8', '#F2A33A', '#2BA88C', '#8E6FD8', '#1F2230']
 card: 'From a flat floor plan to a home you can walk through, light and furnish in the browser, and visit in a VR headset.'
 ---
 
-## Background :: Buyers are asked to imagine a home **from a flat drawing.**
+## Background :: Buyers are asked to imagine a home **from a flat drawing.** [wide]
 
 Buying a flat off-plan means deciding on a home you can't stand in yet. You get a floor plan and a brochure. HomeCanvas turns that plan into a home you can look around: empty, as the builder hands it over, with its permanent fittings and the real sunlight.
 
-<Figure
-  src="/images/homecanvas/01-landing.webp"
-  alt="HomeCanvas landing page: See your home before it is built, with an upload area for a floor plan and a six-step overview"
-  caption="The start: upload a floor plan (PDF, PNG or JPG) or open the sample home. Six steps from plan to walk-through."
-  n="1"
-  framed
-/>
+<Shot small src="/images/homecanvas/01-landing.webp" alt="HomeCanvas landing page: See your home before it is built, with an upload area for a floor plan and a six-step overview" caption="The start: upload a floor plan (PDF, PNG or JPG) or open the sample home." />
 
-## How it works :: From a floor plan **to a 3D home at real size.** [wide]
+## How it works :: From a floor plan **to a 3D home at real size.** [xwide]
 
 The plan is read in the browser. The app reads its text, works out the scale from dimension lines and room sizes, and finds walls, doors, windows and stairs. Because detection is never perfect, there is a step to check and correct the result by hand before the home opens in 3D.
 
-<Figure
-  src="/images/homecanvas/09-trace.webp"
-  alt="A floor plan with detected walls and rooms drawn over it"
-  caption="Detected walls and rooms over the original drawing, ready to be checked."
-  n="2"
-  framed
-/>
+<FlowChart steps={[
+  { t: 'Upload a floor plan', kind: 'start' },
+  { t: 'Read text and scale' },
+  { t: 'Find walls, doors, windows' },
+  { t: 'Looks right?', kind: 'q', no: 'Correct it by hand' },
+  { t: 'Open in 3D at real size' },
+  { t: 'Walk through, or open in VR', kind: 'end' },
+]} />
 
 One rule shapes the whole app: **the plan stays on the device.** Reading, scaling and tracing all happen in the browser. Nothing needs an account.
 
-## Key features :: One studio to **look, walk and change things.** [wide]
+## Check & correct :: Detection is never perfect, **so people get the last word.** [wide]
+
+<Shot src="/images/homecanvas/09-trace.webp" alt="A floor plan with detected walls and rooms drawn over it" caption="Detected walls and rooms over the original drawing, ready to be checked." />
+
+## Studio map :: One studio, **five things to change, four ways to look.** [xwide]
+
+<Tree root="HomeCanvas studio" note="The home at real size, with a list of rooms and their areas" branches={[
+  { title: 'Rooms', items: ['Every room with its area', 'Labels in 3D'] },
+  { title: 'Walls & floors', items: ['Wall colours', 'Flooring, room by room'] },
+  { title: 'Furniture', items: ['Empty, as handed over', 'Furnished, one toggle'] },
+  { title: 'Lighting', items: ['Daylight', 'Sun study by hour and season', 'Evening with lamps'] },
+  { title: 'Views', items: ['3D', '2D plan', 'Walk at eye level', 'VR headset'] },
+  { title: 'Ask', items: ['Type or speak a change', 'Rules in the app, no outside AI', 'Every change can be undone'] },
+]} />
+
+## Key features :: One studio to **look, walk and change things.** [xwide]
 
 The studio shows the home at real size. A side list gives every room with its area, and the top bar groups what you can change: rooms, walls, flooring, furniture and lighting.
 
-<Gallery cols={2} items={[
-  { src: '/images/homecanvas/02-empty.webp', alt: 'Empty two-bedroom home in 3D with room labels and areas', caption: 'Empty home: walls, floors, doors and windows as delivered.' },
-  { src: '/images/homecanvas/03-furnished.webp', alt: 'The same home with furniture', caption: 'Furnished: switch with one toggle to check that furniture fits.' },
+<div class="four">
+<Shot src="/images/homecanvas/02-empty.webp" alt="Empty two-bedroom home in 3D with room labels and areas" caption="Empty, as delivered." />
+<Shot src="/images/homecanvas/03-furnished.webp" alt="The same home with furniture" caption="Furnished, one toggle away." />
+<Shot src="/images/homecanvas/04-plan2d.webp" alt="Top-down 2D plan view of the home" caption="2D, read like a plan." />
+<Shot src="/images/homecanvas/07-walk.webp" alt="Eye-level view walking through the home" caption="Walk, at eye level." />
+</div>
+
+## Light & finishes :: Follow the sun, **try the finishes.** [wide]
+
+<div class="split2">
+<div>
+
+The lighting panel has three modes: even daylight for choosing colours, a sun study that shows where the real sun falls at any hour and season, and an evening mode with lamps on.
+
+Floors and wall colours can be changed room by room.
+
+</div>
+<Shot src="/images/homecanvas/05-lighting.webp" alt="Studio with the lighting panel open, showing Daylight, Sun study and Evening options" caption="Lighting: daylight, sun study and evening." />
+</div>
+
+## Ask in words :: Change the home **by saying what you want.** [wide]
+
+<div class="split2">
+<div>
+
+Changes can also be typed or spoken, such as “Oak wood flooring in all bedrooms”.
+
+Requests are understood with rules written into the app, with no outside AI service, and every change can be undone.
+
+</div>
+<Shot src="/images/homecanvas/08-ask.webp" alt="Chat panel with suggested requests about materials, rooms, sunlight and furniture" caption="Suggested requests by materials, rooms, sunlight and furniture." />
+</div>
+
+## Design decisions :: No accounts. **The plan stays in the browser.** [wide]
+
+Every edit is stored as an operation on the original home and checked before it is applied. Undo, redo, saving, sharing and the chat all work on that list, so a broken or old link can't corrupt a home.
+
+<Pipe items={[
+  { t: 'A change', n: 'Clicked, typed or spoken' },
+  { t: 'Stored as an operation', n: 'On the original home' },
+  { t: 'Checked', n: 'Before it is applied' },
+  { t: 'Undo, save, share', n: 'All work on the same list' },
 ]} />
 
-<Gallery cols={2} items={[
-  { src: '/images/homecanvas/04-plan2d.webp', alt: 'Top-down 2D plan view of the home', caption: '2D view, for reading the layout like a plan.' },
-  { src: '/images/homecanvas/07-walk.webp', alt: 'Eye-level view walking through the home', caption: 'Walk: every room at eye level.' },
-]} />
-
-## The solution :: Follow the sun, try finishes, **ask in plain words.** [wide]
-
-The lighting panel has three modes: even daylight for choosing colours, a sun study that shows where the real sun falls at any hour and season, and an evening mode with lamps on. Floors and wall colours can be changed room by room.
-
-<Figure
-  src="/images/homecanvas/05-lighting.webp"
-  alt="Studio with the lighting panel open, showing Daylight, Sun study and Evening options"
-  caption="Lighting: daylight, sun study and evening."
-  n="3"
-  framed
-/>
-
-Changes can also be typed or spoken, such as “Oak wood flooring in all bedrooms”. Requests are understood with rules written into the app, with no outside AI service, and every change can be undone.
-
-<Figure
-  src="/images/homecanvas/08-ask.webp"
-  alt="Chat panel with suggested requests about materials, rooms, sunlight and furniture"
-  caption="Ask in words: suggested requests grouped by materials, rooms, sunlight and furniture."
-  n="4"
-  framed
-/>
-
-## Design decisions :: No accounts. **The plan stays in the browser.**
-
-Every edit is stored as an operation on the original home and checked before it is applied. Undo, redo, saving, sharing and the chat all work on that list, so a broken or old link can't corrupt a home. The same scene runs in a VR headset through WebXR, where one metre in the scene is one real metre.
+The same scene runs in a VR headset through WebXR, where one metre in the scene is one real metre.
 
 ## Lessons learned :: The project showed that a home is easier to judge **when you can walk into it.**
 
