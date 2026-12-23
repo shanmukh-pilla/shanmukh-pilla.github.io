@@ -894,3 +894,8 @@ html:has(dialog.cv-sheet[open]) .home, html:has(dialog.cv-sheet[open]) .dock { f
 .prose .decide li, .prose .pipe li, .prose .fc li, .prose .ia li, .prose .who li { margin: 0; }
 @media (min-width: 900px) { :root:not([data-view='vertical']) .cs .shot .s1 { max-height: calc(100svh - 360px); } :root:not([data-view='vertical']) .cs .shot.duo .s1 { max-height: calc(100svh - 420px); } }
 @media (min-width: 900px) { :root:not([data-view='vertical']) .cs .shot .s1 { max-height: calc(100svh - 375px); } :root:not([data-view='vertical']) .cs .shot.duo .s1 { max-height: calc(100svh - 500px); } }
+.socials .cv-top { display: inline-flex; align-items: center; gap: 6px; width: auto; height: 40px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.socials .cv-top svg { width: 15px; height: 15px; }
+.cv-bar .btn svg { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; }
+.xp .logo { border-radius: 10px; background: #fff; border: 1px solid #e6e7ec; object-fit: contain; padding: 3px; }
+@media (max-width: 899px) { .prose .phones-row { flex-wrap: wrap; justify-content: center; row-gap: 18px; } .prose .phones-row .phone { --pw: 132px !important; } }

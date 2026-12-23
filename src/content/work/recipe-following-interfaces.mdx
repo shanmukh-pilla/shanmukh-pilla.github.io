@@ -23,6 +23,7 @@ links:
   - label: Open the Figma prototype
     url: https://www.figma.com/proto/02lv72LTmZiLgGA7aiaNak/PSY-III-Mini-Project--Copy-?node-id=2-10&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A10
 eyebrow: 'Course research · University of Oldenburg'
+palette: ['#1B3A6B', '#F2994A', '#3E7CC9', '#E5484D', '#8E6FD8', '#111111']
 ---
 
 ## Background :: Recipe apps compete on content. Almost none think about **how the steps are laid out.**
@@ -40,47 +41,71 @@ Following a recipe is not just reading. You switch attention between the screen 
   { n: 'RQ4', title: 'Workload', body: 'How much mental effort does it take? Measured with NASA-TLX.' },
 ]} />
 
-## Findings :: Cooking from a screen fails in **four predictable ways.**
+## Findings :: Cooking from a screen fails in four ways. **Each one became a need.** [xwide]
 
-Before building anything, we read up on procedural tasks and cognitive load, and listed what goes wrong when people cook from a screen.
+Before building anything, we read up on procedural tasks and cognitive load, and listed what goes wrong when people cook from a screen. Then we wrote each problem as a need, from the cook's side of the counter.
 
-<Cards items={[
-  { k: 'Finding 1', title: 'Losing their place', body: 'People lose track of where they are in the recipe.' },
-  { k: 'Finding 2', title: 'Forgetting', body: 'An instruction read a minute ago is already gone.' },
-  { k: 'Finding 3', title: 'Missed details', body: 'A quantity or a time gets skipped.' },
-  { k: 'Finding 4', title: 'Scrolling back and forth', body: 'Moving between steps breaks the flow, and effort grows with recipe complexity.' },
+<Decide a="What goes wrong" b="What a cook needs" items={[
+  { a: 'Losing their place in the recipe', b: 'I want to find my place at a glance, so stirring does not cost me a step' },
+  { a: 'Forgetting an instruction read a minute ago', b: 'I want to see what comes next, so I can get the next ingredient ready' },
+  { a: 'Skipping a quantity or a time', b: 'I want quantities and times right where I need them' },
+  { a: 'Scrolling back and forth between steps', b: 'I want the procedure in view, so effort does not grow with the recipe' },
 ]} />
 
-<Trio labels={['What we saw', 'What we asked', 'Our hypothesis']} need="Most problems were about keeping the whole procedure in mind, not about understanding a single step." question="Is a screen that shows less really easier to cook from?" decision="The structure of information may affect performance as much as the information itself." />
-
-## User needs :: What a cook needs from the screen, **in their own words.**
-
-We turned the findings into needs, written from the cook's side of the counter. Each one became something the layouts had to answer.
-
-<Cards cols={3} items={[
-  { k: 'Need 01', title: 'I want to see what comes next', body: 'so I can get the next ingredient ready before the pan needs it.' },
-  { k: 'Need 02', title: 'I want to find my place at a glance', body: 'so that looking away to stir does not cost me a step.' },
-  { k: 'Need 03', title: 'I want quantities and times where I need them', body: 'so I do not skip a detail that changes the dish.' },
-]} />
+<p class="hmw">Hypothesis: the structure of information may affect performance as much as the information itself. Is a screen that shows less really easier to cook from?</p>
 
 ## Concept model :: Same look, similar recipes. **Only the layout changes.** [wide]
 
 The hardest part was keeping the comparison fair. Each layout came with its own recipe, chosen to be of similar length (about 10–12 minutes each), so nobody cooked the same dish twice. The visual design stayed the same, so the layout was what changed.
 
-<Phones width={200} items={[
-  { src: '/images/recipe-following-interfaces/screen-a.webp', alt: 'Step-by-Step layout showing one instruction', title: 'A · Step-by-Step', note: 'Omelette wrap · only the current step' },
-  { src: '/images/recipe-following-interfaces/screen-b.webp', alt: 'Overview layout listing every step with the current one marked', title: 'B · Overview', note: 'Tomato pasta · every step, position marked', lead: true },
-  { src: '/images/recipe-following-interfaces/screen-c.webp', alt: 'Timeline layout with steps along a line', title: 'C · Timeline', note: 'Yogurt fruit bowl · steps along a sequence' },
+<Phones width={180} items={[
+  { src: '/images/recipe-following-interfaces/screen-a.webp', alt: 'Step-by-Step layout showing one instruction', title: 'A · Step-by-Step', note: 'Omelette wrap · focus on the current step' },
+  { src: '/images/recipe-following-interfaces/screen-b.webp', alt: 'Overview layout listing every step with the current one marked', title: 'B · Overview', note: 'Tomato pasta · the whole recipe in view', lead: true },
+  { src: '/images/recipe-following-interfaces/screen-c.webp', alt: 'Timeline layout with steps along a line', title: 'C · Timeline', note: 'Yogurt fruit bowl · a mental model of the process' },
 ]} />
 
-## Ideation :: Three ideas about what helps a cook, **each with its own promise.**
+## The study app :: From the welcome screen **to the first step.** [xwide]
 
-We sketched many ways to show a recipe and narrowed them to three, each built on a different belief about attention.
+<Pipe items={[
+  { t: 'Welcome', n: 'What the study is and what is recorded' },
+  { t: 'Pick the recipe', n: 'Each recipe is locked to one layout' },
+  { t: 'Follow the layout', n: 'Cook along, step by step' },
+  { t: 'Checkpoints', n: '"What should be a logical step?"' },
+  { t: 'SUS + NASA-TLX', n: 'Right after every task' },
+]} />
 
-<Cards cols={3} items={[
-  { k: 'A', title: 'Step-by-Step', body: 'Fewer distractions, full focus on the task in front of you. The obvious favourite on paper.' },
-  { k: 'B', title: 'Overview', body: 'The whole recipe is visible: what you did, where you are, what comes next.' },
-  { k: 'C', title: 'Timeline', body: 'Steps along a sequence, to help people build a mental model of the whole process.' },
+<Phones width={150} items={[
+  { src: '/images/recipe-following-interfaces/flow-01.webp', alt: 'Welcome screen of the Recipe Following Study, University of Oldenburg, explaining that decision accuracy and time are recorded', title: 'Welcome', note: 'Accuracy and time are recorded' },
+  { src: '/images/recipe-following-interfaces/flow-02.webp', alt: 'Recipe list with the omelette wrap, tomato pasta and yogurt fruit bowl, each tagged with its layout', title: 'Recipes', note: 'Each locked to one layout', lead: true },
+  { src: '/images/recipe-following-interfaces/flow-03.webp', alt: 'Veggies Omelette Wrap intro with ingredients and a Start Cooking button', title: 'Recipe start', note: 'Ingredients, then Start cooking' },
+]} />
+
+## Layout A :: Step-by-step: **one instruction at a time.** [xwide]
+
+<div class="split2">
+<div>
+
+One instruction with a progress bar and the step number. It keeps the screen calm, but people only ever see the current step.
+
+At critical moments a checkpoint asks **"What should be a logical step?"** with three options. The answer shows whether the layout helped people keep track of the recipe, and the app records decision accuracy and the time taken.
+
+A clear finish screen closes the task, then the questionnaires follow before the next recipe and layout.
+
+</div>
+<Phones width={140} items={[
+  { src: '/images/recipe-following-interfaces/flow-04.webp', alt: 'Step 1 of 8: prep veggies', title: 'Step 1', note: 'Prepare' },
+  { src: '/images/recipe-following-interfaces/flow-05.webp', alt: 'Step 2 of 8: heat pan, with a checkpoint asking what a logical next step would be', title: 'Step 2', note: 'With a checkpoint', lead: true },
+  { src: '/images/recipe-following-interfaces/flow-07.webp', alt: 'Finish screen: your veggies omelet wrap is ready', title: 'Done', note: 'Then SUS + NASA-TLX' },
+]} />
+</div>
+
+## Layouts B & C :: Overview and timeline: **the whole recipe in view.** [xwide]
+
+<Phones width={140} items={[
+  { src: '/images/recipe-following-interfaces/flow-08.webp', alt: 'Quick Tomato Pasta intro with ingredients', title: 'B · Start', note: 'Tomato pasta' },
+  { src: '/images/recipe-following-interfaces/flow-09.webp', alt: 'Overview layout: all preparation steps in one list with two checkpoints in between', title: 'B · Overview', note: 'All steps, two checkpoints', lead: true },
+  { src: '/images/recipe-following-interfaces/flow-10.webp', alt: 'Yogurt Fruit Bowl intro with ingredients', title: 'C · Start', note: 'Yogurt fruit bowl' },
+  { src: '/images/recipe-following-interfaces/flow-11.webp', alt: 'Timeline layout: steps on a vertical line with time estimates and a checkpoint at the key moment', title: 'C · Timeline', note: 'Time estimates, one checkpoint', lead: true },
 ]} />
 
 ## Initial interfaces :: Three prototypes, **one shared design.**
@@ -122,10 +147,10 @@ One decision mattered a lot: **people filled in the questionnaires immediately a
 
 ### Two instruments
 
-<Cards items={[
-  { k: 'SUS', title: 'System Usability Scale', body: 'How usable each layout felt. Higher is better.' },
-  { k: 'NASA-TLX', title: 'Task Load Index', body: 'Mental demand, effort, frustration and perceived performance. Lower is better.' },
-]} />
+<div class="chips3" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+  <div style="--c:var(--k1)"><b>SUS</b><em>System Usability Scale</em><span>How usable each layout felt. Higher is better.</span></div>
+  <div style="--c:var(--k3)"><b>NASA-TLX</b><em>Task Load Index</em><span>Mental demand, effort, frustration and perceived performance. Lower is better.</span></div>
+</div>
 
 Usability and effort are not the same thing. A layout can feel pleasant and still be tiring, so we measured both.
 
@@ -161,10 +186,10 @@ People wanted context. Seeing what was coming next made them more confident abou
 
 ### What it means for a recipe app
 
-<Cards items={[
-  { k: 'Do', title: 'Keep the whole procedure visible', body: 'Let people see what is done and what comes next.' },
-  { k: 'Do', title: 'Mark the current step strongly', body: 'Orientation comes from a clear "you are here", not from hiding the rest.' },
-]} />
+<ul class="lim">
+  <li style="--c:var(--k1)"><b>Keep the whole procedure visible.</b> Let people see what is done and what comes next.</li>
+  <li style="--c:var(--k3)"><b>Mark the current step strongly.</b> Orientation comes from a clear "you are here", not from hiding the rest.</li>
+</ul>
 
 ## What I learned :: Layout shapes **attention, memory and effort.**
 
