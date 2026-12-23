@@ -8,6 +8,9 @@ color: '#2f5bff'
 dark: true
 frame: none
 ready: true
+card: 'Three layouts of one recipe app. The overview layout scored **SUS 85.0** and the lowest workload.'
+shots: [/images/recipe-following-interfaces/screen-a.webp, /images/recipe-following-interfaces/screen-b.webp, /images/recipe-following-interfaces/screen-c.webp]
+span: w6
 kind: case-study
 order: 1
 context: Master's project, Engineering of Socio-Technical Systems, University of Oldenburg
@@ -20,116 +23,103 @@ links:
     url: https://www.figma.com/proto/02lv72LTmZiLgGA7aiaNak/PSY-III-Mini-Project--Copy-?node-id=2-10&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A10
 ---
 
-<Stats items={[
-  { v: '3', l: 'layouts, same recipe content' },
-  { v: '85.0', l: 'SUS score of the winning layout' },
-  { v: '1.82', l: 'NASA-TLX workload, lowest of the three' },
-  { v: '35–40 min', l: 'per participant session' },
+## Problem :: Recipe apps compete on content. Almost none think about **how the steps are laid out.**
+
+More recipes, better photos. When my two teammates and I looked closely at recipe apps, almost none of them seemed to think about how the steps are laid out while you are actually cooking.
+
+Following a recipe is not just reading. You switch attention between the screen and the pan, remember what you already did, and look ahead to what is coming.
+
+> Can the way information is laid out change how well people perform a task, and how hard it feels?
+
+<RQ items={[
+  { n: 'RQ1', title: 'Accuracy', body: 'Does the layout change how many steps people get right?' },
+  { n: 'RQ2', title: 'Efficiency', body: 'Does it change how long the task takes?' },
+  { n: 'RQ3', title: 'Usability', body: 'How usable does each layout feel? Measured with SUS.' },
+  { n: 'RQ4', title: 'Workload', body: 'How much mental effort does it take? Measured with NASA-TLX.' },
 ]} />
 
-## The question
+## Research :: Cooking from a screen fails in **four predictable ways.**
 
-Recipe apps compete on content: more recipes, better photos. When my two teammates and I looked at them closely, we noticed that almost nobody seemed to think about how the steps are laid out while you are actually cooking.
+Before building anything, we read up on procedural tasks and cognitive load, and listed what goes wrong when people cook from a screen.
 
-Following a recipe is not just reading. You keep switching attention between the screen and the pan, remember what you already did, and look ahead to what is coming. So we asked a simple question:
+<Cards items={[
+  { k: 'Finding 1', title: 'Losing their place', body: 'People lose track of where they are in the recipe.' },
+  { k: 'Finding 2', title: 'Forgetting', body: 'An instruction read a minute ago is already gone.' },
+  { k: 'Finding 3', title: 'Missed details', body: 'A quantity or a time gets skipped.' },
+  { k: 'Finding 4', title: 'Scrolling back and forth', body: 'Moving between steps breaks the flow, and effort grows with recipe complexity.' },
+]} />
 
-> Can the way information is laid out change how well people perform a task and how hard it feels?
+<Trio labels={['What we saw', 'What we asked', 'Our hypothesis']} need="Most problems were about keeping the whole procedure in mind, not about understanding a single step." question="Is a screen that shows less really easier to cook from?" decision="The structure of information may affect performance as much as the information itself." />
 
-<Figure
-  src="/images/recipe-following-interfaces/recipe-following-interfaces-2.webp"
-  alt="Four research questions: accuracy, efficiency, usability (SUS) and workload (NASA-TLX)"
-  caption="We broke the question into four: does layout affect accuracy, completion time, perceived usability and mental workload?"
-  n="1"
-  framed
-/>
+## Three layouts :: Same recipe, same words. **Only the layout changes.** [wide]
 
-## What makes cooking hard
+The hardest part was keeping the comparison fair. Every participant saw exactly the same recipe text. Only the layout changed.
 
-Before building anything, we read up on procedural tasks and cognitive load and listed the problems people run into while cooking from a screen:
-
-- losing track of where they are,
-- forgetting an instruction they read a minute ago,
-- missing a detail like a quantity or a time,
-- scrolling back and forth between steps,
-- feeling more mental effort as the recipe gets more complex.
-
-That list gave us our hypothesis: **the structure of information may affect performance as much as the information itself.**
-
-## Three layouts, one variable
-
-The hardest part of the project was keeping the comparison fair. Every participant saw exactly the same recipe text. Only the layout changed.
-
-<Figure
-  src="/images/recipe-following-interfaces/recipe-following-interfaces-3.webp"
-  alt="Three phone screens side by side: Step-by-Step, Overview and Visual Timeline layouts"
-  caption="The independent variable. A shows one step, B shows every step with your position marked, C arranges steps along a timeline."
-  n="2"
-  framed
-/>
+<Phones width={200} items={[
+  { src: '/images/recipe-following-interfaces/screen-a.webp', alt: 'Step-by-Step layout showing one instruction', title: 'A · Step-by-Step', note: 'Only the current step' },
+  { src: '/images/recipe-following-interfaces/screen-b.webp', alt: 'Overview layout listing every step with the current one marked', title: 'B · Overview', note: 'Every step, position marked', lead: true },
+  { src: '/images/recipe-following-interfaces/screen-c.webp', alt: 'Timeline layout with steps along a line', title: 'C · Timeline', note: 'Steps along a sequence' },
+]} />
 
 <Cards cols={3} items={[
-  { k: 'A', title: 'Step-by-Step', body: 'Only the current instruction is on screen. The idea: fewer distractions, full focus on the task in front of you.' },
+  { k: 'A', title: 'Step-by-Step', body: 'Fewer distractions, full focus on the task in front of you. The obvious favourite on paper.' },
   { k: 'B', title: 'Overview', body: 'The whole recipe is visible: what you did, where you are, what comes next.' },
-  { k: 'C', title: 'Timeline', body: 'Steps arranged along a sequence, to help people build a mental model of the whole process.' },
+  { k: 'C', title: 'Timeline', body: 'Steps along a sequence, to help people build a mental model of the whole process.' },
 ]} />
 
-Step-by-Step looks like the simplest design, so it was the obvious favourite on paper. The study tested that assumption.
+## Prototype :: Three prototypes, **identical except for one thing.**
 
-## Building the prototypes
+We built all three as interactive mobile prototypes in Figma. Visual style, type, buttons and recipe content were identical, so layout was the only thing that could explain a difference.
 
-We built all three as interactive mobile prototypes in Figma. Visual style, type, buttons and recipe content were identical, so layout would be the only thing that could explain a difference.
-
-It took several iterations and a lot of discussion in the team. The hard part was balancing realism and control: participants had to feel they were using a real app, while every version stayed identical except for the arrangement of steps.
+It took several rounds of discussion in the team. The balance was realism against control: participants had to feel they were using a real app, while every version stayed identical except for the arrangement of steps.
 
 <Figure
   src="/images/recipe-following-interfaces/recipe-following-interfaces-7.webp"
   alt="Figma canvas with a start screen and three rows of screens labelled Layout 1, Layout 2 and Layout 3"
   caption="The Figma file: one shared start flow, then a full screen set for each layout."
-  n="3"
+  n="1"
   framed
 />
 
-## Running the study
+## Study :: Every participant cooked with **all three layouts.** [wide]
 
-Designing the session was as much work as designing the screens. We wrote participant instructions, prepared the questionnaires, ran the sessions and recorded observations.
+One session took 35–40 minutes, and every participant used all three layouts.
 
-<Figure
-  src="/images/recipe-following-interfaces/recipe-following-interfaces-4.webp"
-  alt="Diagram of the session: onboarding, familiarisation, then a loop of task and questionnaire repeated three times, then conclusion"
-  caption="One session took 35–40 minutes. Each participant used all three layouts."
-  n="4"
-  framed
+<Flow
+  before={[{ title: 'Onboarding', note: 'Consent, demographics' }, { title: 'Practice', note: 'So the first task is not a learning task' }]}
+  loop={{ title: 'For each layout', times: '×3', nodes: [{ title: 'Recipe task', note: '8–10 min' }, { title: 'SUS + NASA-TLX', note: 'Straight after' }] }}
+  after={[{ title: 'Debrief', note: 'Conclusion, questions' }]}
 />
 
-<Steps items={[
-  { k: 'Start', title: 'Onboarding', body: 'Consent and demographics.' },
-  { k: 'Practice', title: 'Familiarisation', body: 'A practice task so the first real task is not also a learning task.' },
-  { k: 'Loop ×3', title: 'Task + questionnaire', body: 'One recipe task per layout, with SUS and NASA-TLX straight after.', hl: true },
-  { k: 'End', title: 'Debrief', body: 'Conclusion and questions.' },
+One decision mattered a lot: **people filled in the questionnaires immediately after each task**, not at the end. They rated the layout they had just used, instead of comparing three from memory.
+
+### Anatomy of one task
+
+<TaskBar parts={[
+  { title: 'Briefing', time: '2 min', w: 2, note: 'The recipe and the goal.' },
+  { title: 'Exploration', time: '1–3 min', w: 2, note: 'Getting to know the layout.' },
+  { title: 'Critical checkpoints', time: '5–6 min', w: 5.5, note: 'Confirming set task parameters. This is where accuracy shows.', hl: true },
+  { title: 'Completion', time: '<1 min', w: 1, note: 'Finishing the task.' },
 ]} />
 
-One decision mattered a lot: **people filled in the questionnaires immediately after each task**, not at the end. That way they rated the layout they had just used, instead of comparing three from memory.
-
-<Figure
-  src="/images/recipe-following-interfaces/recipe-following-interfaces-5.webp"
-  alt="Timeline of one task: briefing 2 min, exploration 1–3 min, critical checkpoints 5–6 min, completion under 1 min"
-  caption="Each task followed the same 8–10 minute protocol. At the critical checkpoints, participants had to confirm predefined task parameters, which is where accuracy shows."
-  n="5"
-  framed
-/>
-
-## How we measured it
-
-We combined two standard instruments, because usability and effort are not the same thing. A layout can feel pleasant and still be tiring.
+### Two instruments
 
 <Cards items={[
   { k: 'SUS', title: 'System Usability Scale', body: 'How usable each layout felt. Higher is better.' },
   { k: 'NASA-TLX', title: 'Task Load Index', body: 'Mental demand, effort, frustration and perceived performance. Lower is better.' },
 ]} />
 
-## Results
+Usability and effort are not the same thing. A layout can feel pleasant and still be tiring, so we measured both.
 
-The Overview layout came out on top on both measures: the highest usability score and the lowest workload. Step-by-Step, the layout that shows the least, was rated least usable and most demanding.
+## Results :: Showing more **made the task feel easier.** [wide]
+
+The Overview layout came out on top on both measures. Step-by-Step, the layout that shows the least, was rated least usable and most demanding.
+
+<Stats items={[
+  { v: '85.0', l: 'SUS for Overview, the highest' },
+  { v: '1.82', l: 'NASA-TLX for Overview, the lowest' },
+  { v: '5.08', l: 'NASA-TLX for Step-by-Step, the highest' },
+]} />
 
 <BarsRow>
   <Bars title="Usability (SUS)" note="Score, 0–100. Higher is better." max={100} better="higher" items={[
@@ -144,28 +134,24 @@ The Overview layout came out on top on both measures: the highest usability scor
   ]} />
 </BarsRow>
 
-<Figure
-  src="/images/recipe-following-interfaces/recipe-following-interfaces-6.webp"
-  alt="Two bar plots with error bars, SUS and NASA-TLX for each layout"
-  caption="The original analysis plots, with error bars."
-  n="6"
-  framed
-/>
 
-## What the numbers mean
+## Insight :: People feel surer when they can **see where they are.**
 
-People wanted context. Seeing what was coming next made them more confident and less unsure about what to do. When we hid that context to "simplify" the screen, participants kept wanting to know where they were in the overall process.
+People wanted context. Seeing what was coming next made them more confident about what to do. When we hid that context to "simplify" the screen, participants kept wanting to know where they were in the process.
 
 > Simplifying what is on screen does not always make a task simpler.
 
-For a recipe app, this points to a clear design direction: keep the whole procedure visible, and mark the current step strongly, rather than hiding everything except the current step.
+### What it means for a recipe app
 
-## Limits
+<Cards items={[
+  { k: 'Do', title: 'Keep the whole procedure visible', body: 'Let people see what is done and what comes next.' },
+  { k: 'Do', title: 'Mark the current step strongly', body: 'Orientation comes from a clear "you are here", not from hiding the rest.' },
+]} />
 
-We tested with a small group, in a simulated cooking setup, not in real kitchens. Next steps would be a larger sample, real cooking, and other interaction patterns such as voice guidance or layouts that adapt to the user.
+## Reflection :: Layout shapes **attention, memory and effort.**
 
-## What I took away
+**Limits.** We tested with a small group, in a simulated cooking setup, not in real kitchens. Next would be a larger sample, real cooking, and other patterns such as voice guidance or layouts that adapt to the user.
 
-Before this project I saw layout as a way to organise content. Now I see it as something that shapes attention, memory, decisions, confidence and mental effort.
+**What I took away.** Before this project I saw layout as a way to organise content. Now I see it as something that shapes attention, memory, decisions, confidence and mental effort.
 
-It was also my first full experiment: designing conditions, running sessions, and analysing usability and workload data. The habit I kept from it is to test a design decision with real people and data before treating it as true.
+It was also my first full experiment: designing conditions, running sessions, and analysing usability and workload data. The habit I kept is to test a design decision with real people before treating it as true.

@@ -1,0 +1,15 @@
+---
+// A row of phones with labels. <Phones items={[{ src, alt, title, note, lead }]} />
+import Phone from './Phone.astro';
+interface Item { src: string; alt: string; title?: string; note?: string; lead?: boolean; }
+interface Props { items: Item[]; width?: number; }
+const { items, width = 190 } = Astro.props;
+---
+<div class="phones-row">
+  {items.map((it) => (
+    <figure class:list={[{ lead: it.lead }]}>
+      <Phone src={it.src} alt={it.alt} width={width} />
+      {(it.title || it.note) && <figcaption>{it.title}{it.note && <span>{it.note}</span>}</figcaption>}
+    </figure>
+  ))}
+</div>

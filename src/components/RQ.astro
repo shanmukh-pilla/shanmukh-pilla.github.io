@@ -1,0 +1,6 @@
+---
+// Research questions as cards. <RQ items={[{ n: 'RQ1', title, body }]} />
+interface Props { items: { n: string; title: string; body: string }[]; }
+const { items } = Astro.props;
+---
+<div class="rq">{items.map((q) => <div><span class="n">{q.n}</span><div><b>{q.title}</b><span>{q.body}</span></div></div>)}</div>

@@ -1,0 +1,12 @@
+---
+// Proportional timeline of one task. <TaskBar parts={[{ title, time, w, note, hl }]} />
+interface P { title: string; time: string; w: number; note?: string; hl?: boolean; }
+interface Props { parts: P[]; }
+const { parts } = Astro.props;
+---
+<div class="taskbar">
+  <div class="bar" role="img" aria-label={parts.map((p) => `${p.title} ${p.time}`).join(', ')}>
+    {parts.map((p) => <div class:list={[{ hl: p.hl }]} style={`flex:${p.w}`}>{p.time}</div>)}
+  </div>
+  <div class="legend">{parts.map((p) => <div><b>{p.title}</b>{p.note}</div>)}</div>
+</div>

@@ -16,7 +16,10 @@ const work = defineCollection({
     color: z.string().default('#2f5bff'),   // the project's colour field
     dark: z.boolean().default(true),        // true = white text on the colour
     frame: z.enum(['none', 'inset', 'browser']).default('none'), // how the cover sits on the colour
-    ready: z.boolean().default(true),       // false = card on the home page, no page yet
+    ready: z.boolean().default(true),
+    card: z.string().optional(),            // short line for the home card, may use **bold**
+    shots: z.array(z.string()).default([]), // phone screens shown on the home card
+    span: z.enum(['w2', 'w3', 'w4', 'w6']).default('w3'), // card width on the home grid       // false = card on the home page, no page yet
     kind: z.enum(['case-study', 'more']).default('case-study'),
     order: z.number().default(99),  // lower comes first
     context: z.string().optional(), // e.g. "Master's course, University of Oldenburg"

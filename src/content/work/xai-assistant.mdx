@@ -22,7 +22,7 @@ tags: [Explainable AI, Human-AI interaction, Full stack]
   { v: '2', l: 'parts: React front end, FastAPI back end' },
 ]} />
 
-## The problem: answers without reasons
+## Problem :: The problem: answers without reasons
 
 Most conversational AI gives you an answer and nothing else. You can't see why it said what it said, how sure it is, or which ideas drove the decision. So you either trust it blindly or not at all.
 
@@ -35,7 +35,7 @@ That matters most where trust is critical: healthcare, research, sports analytic
   decision="A dedicated explainability layer next to the chat that shows classification, confidence, keywords and each processing step."
 />
 
-## The interface
+## Interface :: The interface
 
 The screen has three parts that work together. You ask in the middle; the panel on the right explains what the system made of your question.
 
@@ -54,7 +54,7 @@ The screen has three parts that work together. You ask in the middle; the panel 
   { k: '03', title: 'Reasoning pipeline', body: 'Every stage the request went through, ticked off as it happens.' },
 ]} />
 
-## Making the pipeline visible
+## Pipeline :: Making the pipeline visible
 
 Instead of a spinner, the interface lists each step the system takes. This is the part I think matters most: the user sees the path from their question to the answer.
 
@@ -67,7 +67,7 @@ Instead of a spinner, the interface lists each step the system takes. This is th
   { k: '06', title: 'Response returned' },
 ]} />
 
-## How it is built
+## Build :: How it is built
 
 I kept interaction and processing apart. The React front end only talks to the FastAPI back end through REST, so the explainability engine can change without touching the interface.
 
@@ -79,7 +79,7 @@ User query → React front end → REST API → FastAPI back end
 
 The engine recognises research domains such as artificial intelligence, AR/VR, human-computer interaction, wearable computing and sports analytics.
 
-## Decisions and trade-offs
+## Trade-offs :: Decisions and trade-offs
 
 <Cards items={[
   { title: 'Show the middle, not just the end', body: 'Most AI tools hide intermediate reasoning. I surfaced classification, confidence and extracted concepts as first-class parts of the screen.' },
@@ -87,10 +87,10 @@ The engine recognises research domains such as artificial intelligence, AR/VR, h
   { title: 'Separate the layers', body: 'A clean client-server split keeps the interface simple and lets the processing logic grow later.' },
 ]} />
 
-## Where it could go next
+## Next :: Where it could go next
 
 The prototype is a starting point. Next steps I see: connecting a large language model, retrieval-augmented generation, SHAP or LIME explanations, voice and image input, feedback from users in the loop, and above all a user study to measure whether the panel actually changes how much people trust the answers.
 
-## What I learned
+## Learning :: What I learned
 
 Building this made the difference between accuracy and trust concrete for me. A correct answer is not enough if people can't tell whether it is correct. The interface has to give them something to judge it by.

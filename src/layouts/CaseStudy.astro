@@ -1,55 +1,106 @@
 ---
 import Base from './Base.astro';
-import Cover from '../components/Cover.astro';
-import { inkOn } from '../lib';
+import { imgSize } from '../lib';
+import Phone from '../components/Phone.astro';
 import type { CollectionEntry } from 'astro:content';
-interface Props {
-  entry: CollectionEntry<'work'>;
-  headings: { depth: number; slug: string; text: string }[];
-  index: number;
-  next?: CollectionEntry<'work'>;
-}
-const { entry, headings, index, next } = Astro.props;
+interface Props { entry: CollectionEntry<'work'>; next?: CollectionEntry<'work'>; }
+const { entry, next } = Astro.props;
 const d = entry.data;
-const sections = headings.filter((h) => h.depth === 2);
+const cover = { src: d.cover, ...(await imgSize(d.cover)) };
 const meta = [
-  d.role.length && { k: 'My role', v: d.role },
-  d.team && { k: 'Team', v: [d.team] },
-  d.context && { k: 'Context', v: [d.context] },
-  d.platform && { k: 'Platform', v: [d.platform] },
-  d.tools.length && { k: 'Tools', v: [d.tools.join(', ')] },
-  d.status && { k: 'Status', v: [d.status] },
-  d.showYear && d.year && { k: 'Year', v: [d.year] },
-].filter(Boolean) as { k: string; v: string[] }[];
-const dock = [{ href: '/#work', label: '← Work' }, ...sections.map((h) => ({ href: `#${h.slug}`, label: h.text }))];
+  ['Role', d.role.join(' · ')],
+  ['Team', d.team],
+  ['Context', d.context],
+  ['Platform', d.platform],
+  ['Tools', d.tools.join(', ')],
+  ['Status', d.status],
+].filter(([, v]) => v) as [string, string][];
 ---
-<Base title={d.title} description={d.summary} image={d.cover} dock={dock}>
-  <article style={`--c:${d.color};--c-ink:${inkOn(d.dark)}`}>
-    <header class="cs-hero">
-      <div class="wrap">
-        <a class="back" href="/#work">← All work</a>
-        <p class="label">{d.kind === 'case-study' ? `Case study ${String(index).padStart(2, '0')}` : 'Project'} · {d.title}</p>
-        <h1>{d.outcome}</h1>
-        <p class="summary">{d.summary}</p>
-      </div>
-    </header>
-    <div class="wrap">
-      <div class="cs-cover-wrap">
-        <Cover src={d.cover} alt={d.coverAlt} color={d.color} frame={d.frame} big eager />
-        <dl class="cs-meta">
-          {meta.map((m) => <div><dt class="label">{m.k}</dt><dd>{m.v.map((x) => <span>{x}</span>)}</dd></div>)}
-        </dl>
-        {d.links.length > 0 && (
-          <p class="cs-links">{d.links.map((l) => <a class="btn primary" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}</p>
-        )}
-      </div>
-      <div class="prose"><slot /></div>
+<Base title={d.title} description={d.summary} image={d.cover}>
+  <div class="cs" style={`--c:${d.color}`} transition:animate="slide">
+    <main class="canvas" id="main" tabindex="-1">
+      <section class="panel w-l intro-panel" id="s-intro" data-label="Intro">
+        <p class="lbl" aria-hidden="true">Intro</p>
+        <div class="body">
+          <div class="left">
+            <a class="back" href="/#work">← All work</a>
+            <span class="kicker"><i></i>{d.title}</span>
+            <h1>{d.outcome}</h1>
+            <p class="sum">{d.summary}</p>
+            {d.links.length > 0 && <div class="links">{d.links.map((l) => <a class="btn" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}</div>}
+            <dl>{meta.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+          </div>
+          {d.shots.length ? (
+            <div class="visual phones-hero">{d.shots.map((s, i) => <Phone src={s} alt="" width={i === 1 ? 190 : 160} />)}</div>
+          ) : (
+            <div class:list={['visual', { bleed: d.frame === 'none' }]}><img src={cover.src} width={cover.width} height={cover.height} alt={d.coverAlt} fetchpriority="high" /></div>
+          )}
+        </div>
+      </section>
+      <slot />
       {next && (
-        <a class="next" href={`/work/${next.id}/`} style={`--c:${next.data.color}`}>
-          <div><span class="label">Next project</span><h3>{next.data.title}</h3><p>{next.data.outcome}</p></div>
-          <Cover src={next.data.cover} alt="" color={next.data.color} frame={next.data.frame} />
-        </a>
+        <section class="panel w-s next-panel" id="s-next" data-label="Next">
+          <p class="lbl" aria-hidden="true">Next project</p>
+          <a class="body" href={`/work/${next.id}/`} style={`--c:${next.data.color}`}>
+            <div><span class="chip"><i></i>{next.data.title}</span><h3>{next.data.outcome}</h3><p class="muted" style="font-size:13.5px;margin-top:8px">{next.data.summary}</p></div>
+            <div class="stage"><img src={next.data.cover} alt="" loading="lazy" /></div>
+          </a>
+        </section>
       )}
-    </div>
-  </article>
+    </main>
+    <nav class="dock" aria-label="Chapters">
+      <div class="seg" id="chapters"></div>
+      <a class="x" href="/#work" aria-label="Close and go back to all work">✕</a>
+    </nav>
+  </div>
+  <script>
+    function initCase() {
+      const canvas = document.querySelector<HTMLElement>('.canvas');
+      const nav = document.getElementById('chapters');
+      if (!canvas || !nav) return;
+      const panels = [...canvas.querySelectorAll<HTMLElement>('section.panel')];
+      nav.innerHTML = '';
+      const links = panels.map((p) => {
+        const a = document.createElement('a');
+        a.href = '#' + p.id;
+        a.textContent = p.dataset.label || '';
+        a.addEventListener('click', (e) => { e.preventDefault(); p.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'start' }); });
+        nav.appendChild(a);
+        return a;
+      });
+      const horizontal = () => getComputedStyle(canvas).display === 'flex';
+      const setOn = (id: string) => links.forEach((a) => {
+        const on = a.hash === '#' + id;
+        a.classList.toggle('on', on);
+        if (on) nav.scrollTo({ left: a.offsetLeft - nav.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' });
+      });
+      const io = new IntersectionObserver((es) => {
+        const vis = es.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (vis) setOn(vis.target.id);
+      }, horizontal() ? { root: canvas, threshold: [0.4, 0.6, 0.8] } : { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+      panels.forEach((p) => io.observe(p));
+      setOn(panels[0].id);
+      // A vertical mouse wheel moves sideways, unless a panel still has its own text to scroll.
+      canvas.addEventListener('wheel', (e) => {
+        if (!horizontal() || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        const body = (e.target as HTMLElement).closest('.body') as HTMLElement | null;
+        if (body && body.scrollHeight > body.clientHeight + 2) {
+          const atTop = body.scrollTop <= 0, atEnd = body.scrollTop + body.clientHeight >= body.scrollHeight - 2;
+          if ((e.deltaY > 0 && !atEnd) || (e.deltaY < 0 && !atTop)) return;
+        }
+        e.preventDefault();
+        canvas.scrollBy({ left: e.deltaY * 1.2 });
+      }, { passive: false });
+      document.addEventListener('keydown', (e) => {
+        if (!horizontal()) return;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          const i = links.findIndex((a) => a.classList.contains('on'));
+          const j = Math.max(0, Math.min(panels.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)));
+          panels[j].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'start' });
+        }
+        if (e.key === 'Escape') location.href = '/#work';
+      });
+    }
+    document.addEventListener('astro:page-load', () => { if (document.querySelector('.canvas')) initCase(); });
+  </script>
 </Base>

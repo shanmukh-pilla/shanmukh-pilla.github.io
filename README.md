@@ -73,3 +73,12 @@ The workflow in `.github/workflows/deploy.yml` builds and publishes the site on 
 3. Push this folder to it. The site goes live a minute or two later.
 
 If you use a different repository name, set `base: '/<repo-name>'` in `astro.config.mjs` and change `site` to match.
+
+## Case-study layout (redesign)
+
+Each `## ` heading in a case study becomes one side-scrolling panel, and its name appears in the chapter bar at the bottom.
+
+- `## Results :: Showing more **made the task feel easier.**` — the part before `::` is the short chapter name; the rest is the panel heading. Bold words show dark, the rest light.
+- Add ` [wide]` or ` [narrow]` at the end of a heading to change the panel width.
+- New components: `Phones` (screens in phone frames), `Flow` (study procedure), `TaskBar` (proportional timeline), `RQ` (research questions), `Embed` (live prototype).
+- Home-card fields in the frontmatter: `card` (one line, may use **bold**), `shots` (phone screens for the card), `span: w6` for a full-width card.

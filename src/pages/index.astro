@@ -1,174 +1,150 @@
 ---
 import Base from '../layouts/Base.astro';
-import Cover from '../components/Cover.astro';
-import { getWork, inkOn } from '../lib';
+import { getWork } from '../lib';
+import { imgSize } from '../lib';
 import { site, testimonials, education, experience, uiShots } from '../data/site';
 const { caseStudies, more } = await getWork();
-const badge = ['var(--sun)', 'var(--blush)', 'var(--lime)', 'var(--violet)', 'var(--tangerine)', 'var(--teal)'];
-const initials = (s: string) => s.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+const md = (s = '') => s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const sized = async (src: string) => ({ src, ...(await imgSize(src)) });
+const cards = await Promise.all(caseStudies.map(async (e) => ({ e, cover: await sized(e.data.cover) })));
+const builds = await Promise.all(more.map(async (e) => ({ e, cover: await sized(e.data.cover) })));
 ---
 <Base>
-  <section class="wrap hero">
-    <p class="label reveal">{site.role} · {site.focus}</p>
-    <h1 class="reveal">
-      I design <mark style="--m:var(--sun)">interfaces</mark> and test whether they help people
-      <mark style="--m:var(--blush)">think</mark>, <mark style="--m:var(--lime)">decide</mark> and <mark class="m-dark" style="--m:var(--cobalt)">act</mark>.
-    </h1>
-    <div class="hero-foot reveal">
-      <p class="lede">{site.intro}</p>
-      <ul class="pills">
-        {site.now.map((n, i) => <li><span class="pill" style={`--c:${['var(--cobalt)', 'var(--tangerine)'][i % 2]}`}><span class="dot"></span>{n}</span></li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section class="wrap" id="work" aria-labelledby="work-h">
-    <div class="sec-head reveal">
-      <h2 id="work-h">Selected work</h2>
-      <p>Research, product design and builds. Each case study shows how I got from a question to a decision.</p>
-    </div>
-    <ul class="bento">
-      {caseStudies.map((e, i) => {
-        const d = e.data;
-        const inner = (
-          <>
-            <Cover src={d.cover} alt={d.coverAlt} color={d.color} frame={d.frame} eager={i < 2} />
-            <div class="txt">
-              <p class="meta"><span class="pill" style={`--c:${d.color}`}><span class="dot"></span>{d.title}</span>{d.status && <span class="pill">{d.status}</span>}</p>
-              <h3>{d.outcome}</h3>
-              <p>{d.summary}</p>
-              <ul class="chips">{d.tags.map((t) => <li>{t}</li>)}</ul>
-            </div>
-          </>
-        );
-        return (
-          <li class:list={['card reveal', i === 0 ? 'span-full' : 'span-half']} style={`--c:${d.color};--c-ink:${inkOn(d.dark)}`}>
-            {d.ready ? <a href={`/work/${e.id}/`} class="card-in">{inner}<span class="go" aria-hidden="true">↗</span></a> : <div class="card-in">{inner}</div>}
-          </li>
-        );
-      })}
-    </ul>
-  </section>
-
-  {more.length > 0 && (
-    <section class="wrap" aria-labelledby="more-h">
-      <div class="sec-head reveal">
-        <h2 id="more-h">Prototypes & builds</h2>
-        <p>Smaller projects where I designed and coded the whole thing.</p>
+  <div class="home">
+    <aside class="side" aria-label="About Shanmukh">
+      <div class="handle">
+        <span class="who">Shanmukh Pilla</span>
+        {site.links.map((l) => <a class="soc" href={l.url} target="_blank" rel="me noopener">{l.label}</a>)}
       </div>
-      <ul class="bento small">
-        {more.map((e) => {
-          const d = e.data;
-          const inner = (
-            <>
-              <Cover src={d.cover} alt={d.coverAlt} color={d.color} frame={d.frame} />
-              <div class="txt"><h3>{d.title}</h3><p>{d.summary}</p></div>
-            </>
-          );
-          return (
-            <li class="card reveal" style={`--c:${d.color}`}>
-              {d.ready ? <a href={`/work/${e.id}/`} class="card-in">{inner}<span class="go" aria-hidden="true">↗</span></a> : <div class="card-in">{inner}</div>}
-            </li>
-          );
-        })}
-      </ul>
-    </section>
-  )}
+      <h1>Hi, I'm Shanmukh</h1>
+      <p class="bio">I'm a product designer and developer with a computer science background. I've designed for <b>industrial platforms</b>, <b>mobile apps</b> and <b>startups</b>.</p>
+      <p class="bio">Now I'm doing a Master's in Oldenburg and work as a research assistant at DFKI, studying how interfaces shape the way people think and act.</p>
+      <div class="xp-block">
+        <h2>Experience</h2>
+        <ul class="xp">
+          {experience.map((x, i) => (
+            <li><b>{x.place}{i === 0 && <span class="chip">Currently here</span>}</b><span>{x.title}</span></li>
+          ))}
+        </ul>
+      </div>
+      <div class="actions">
+        <a class="btn" href="/cv/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10"/></svg>Resume</a>
+        <a class="btn" href={`mailto:${site.email}`}>Email me</a>
+      </div>
+      <p class="foot">Thankful to my teammates and supervisors in Oldenburg for every round of feedback.</p>
+    </aside>
 
-  <section class="wrap" aria-labelledby="ui-h">
-    <div class="sec-head reveal">
-      <h2 id="ui-h">Interface design</h2>
-      <p>Screens from client work, including Urzza Charge Tech.</p>
-    </div>
-    <ul class="bento small two">
-      {uiShots.map((u) => (
-        <li class="card reveal"><div class="card-in"><Cover src={u.image} alt={u.alt} color={u.color} frame="none" /><div class="txt"><h3>{u.title}</h3><p>{u.tools}</p></div></div></li>
-      ))}
-    </ul>
-  </section>
+    <main class="main" id="main">
+      <section class="intro">
+        <p class="quote">Good interfaces help people <b>think</b>, <b>decide</b> and <b>act</b> with less effort.</p>
+        <p class="sub">HCI · Human-centred AI · Interactive systems</p>
+      </section>
 
-  <section class="wrap" aria-labelledby="t-h">
-    <div class="sec-head reveal"><h2 id="t-h">Kind words</h2><p>From the team at Urzza Charge Tech.</p></div>
-    <div class="quotes">
-      {testimonials.map((t, i) => (
-        <figure class="reveal" style={`--q:${['var(--sun)', '#e6e0ff'][i % 2]}`}>
-          <span class="qmark" aria-hidden="true">“</span>
-          <blockquote>{t.quote}</blockquote>
-          <figcaption><span class="av" aria-hidden="true">{initials(t.name)}</span><span><strong>{t.name}</strong><br />{t.title}</span></figcaption>
-        </figure>
-      ))}
-    </div>
-  </section>
+      <section class="sect" id="work" aria-labelledby="work-h">
+        <div class="sect-h"><h2 id="work-h">Selected work</h2><p>Research and product design, each with the reasoning behind it.</p></div>
+        <ul class="bento">
+          {cards.map(({ e, cover }) => {
+            const d = e.data;
+            const Tag = d.ready ? 'a' : 'div';
+            return (
+              <li class={d.span}>
+                <Tag class="case" href={d.ready ? `/work/${e.id}/` : undefined} style={`--c:${d.color}`}>
+                  <div class="top"><span class="ctx"><i></i>{d.tags[0]}</span>{d.ready && <span class="arrow" aria-hidden="true">↗</span>}</div>
+                  <h3>{d.title}</h3>
+                  <p class="line" set:html={md(d.card ?? d.outcome)} />
+                  <div class="shot">
+                    <div class:list={['stage', { fill: !d.shots.length && d.frame === 'none' }]}>
+                      {d.shots.length ? (
+                        <div class="phones">{d.shots.map((s, i) => <div class="phone peek" style={`--pw:${i === 1 ? 190 : 170}px`}><img src={s} alt="" loading="lazy" /></div>)}</div>
+                      ) : (
+                        <img src={cover.src} width={cover.width} height={cover.height} alt={d.coverAlt} loading="lazy" />
+                      )}
+                    </div>
+                  </div>
+                </Tag>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
-  <section class="wrap" aria-labelledby="xp-h">
-    <div class="sec-head reveal"><h2 id="xp-h">Experience & education</h2></div>
-    <div class="cv-cols">
-      <ul class="rows reveal">
-        {experience.map((x, i) => (
-          <li><span class="av" style={`--b:${badge[i % badge.length]}`} aria-hidden="true">{initials(x.place)}</span><span class="t">{x.title}<br /><small>{x.place} · {x.type}</small></span><span class="m">{x.period}</span></li>
-        ))}
-      </ul>
-      <ul class="rows reveal">
-        {education.map((x, i) => (
-          <li><span class="av" style={`--b:${badge[(i + 3) % badge.length]}`} aria-hidden="true">{i === 0 ? 'MA' : 'BA'}</span><span class="t">{x.title}{x.place && <><br /><small>{x.place}</small></>}</span><span class="m">{x.period}</span></li>
-        ))}
-      </ul>
+      {builds.length > 0 && (
+        <section class="sect" id="builds" aria-labelledby="builds-h">
+          <div class="sect-h"><h2 id="builds-h">Prototypes I built</h2><p>Smaller projects where I designed and coded the whole thing.</p></div>
+          <ul class="bento">
+            {builds.map(({ e, cover }) => {
+              const d = e.data;
+              return (
+                <li class={d.span}>
+                  <a class="case" href={`/work/${e.id}/`} style={`--c:${d.color}`}>
+                    <div class="top"><span class="ctx"><i></i>{d.tags[0]}</span><span class="arrow" aria-hidden="true">↗</span></div>
+                    <h3>{d.title}</h3>
+                    <p class="line" set:html={md(d.card ?? d.summary)} />
+                    <div class="shot"><div class:list={['stage', { fill: d.frame === 'none' }]}><img src={cover.src} width={cover.width} height={cover.height} alt={d.coverAlt} loading="lazy" /></div></div>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      <section class="sect" id="ui" aria-labelledby="ui-h">
+        <div class="sect-h"><h2 id="ui-h">Interface design</h2><p>Screens from client work.</p></div>
+        <ul class="bento">
+          {uiShots.map((u) => (
+            <li class="w3"><div class="case" style={`--c:${u.color}`}><div class="top"><span class="ctx"><i></i>{u.tools}</span></div><h3>{u.title}</h3><div class="shot"><div class="stage"><img src={u.image} alt={u.alt} loading="lazy" /></div></div></div></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="sect" id="words" aria-labelledby="words-h">
+        <div class="sect-h"><h2 id="words-h">Kind words</h2><p>From the team at Urzza Charge Tech.</p></div>
+        <div class="words">
+          {testimonials.map((t) => (
+            <figure><blockquote>“{t.quote}”</blockquote><figcaption><b>{t.name}</b>{t.title}</figcaption></figure>
+          ))}
+        </div>
+      </section>
+
+      <div class="xp-block m">
+        <h2>Experience</h2>
+        <ul class="xp">
+          {experience.map((x, i) => (
+            <li><b>{x.place}{i === 0 && <span class="chip">Currently here</span>}</b><span>{x.title}</span></li>
+          ))}
+        </ul>
+      </div>
+
+      <section class="contact" id="contact">
+        <h2>Let's talk.</h2>
+        <p>I'm looking for working-student roles in UX, UI and product design. The fastest way to reach me is email.</p>
+        <div class="row">
+          <a class="btn dark" href={`mailto:${site.email}`}>{site.email}</a>
+          {site.links.map((l) => <a class="btn" href={l.url} target="_blank" rel="me noopener">{l.label}</a>)}
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="dock" aria-label="Sections">
+    <div class="seg">
+      <a href="#work" class="on">Selected work</a>
+      <a href="#builds">Prototypes</a>
+      <a href="#contact">Contact</a>
     </div>
-  </section>
+  </nav>
+
+  <script>
+    function initHome() {
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('.dock .seg a')];
+      const ids = links.map((a) => a.hash.slice(1));
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.hash === '#' + e.target.id));
+      }), { rootMargin: '-35% 0px -55% 0px' });
+      ids.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+      links.forEach((a) => a.addEventListener('click', (ev) => { ev.preventDefault(); document.getElementById(a.hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+    }
+    document.addEventListener('astro:page-load', () => { if (document.querySelector('.home')) initHome(); });
+  </script>
 </Base>
-
-<style>
-  .hero { padding-block: clamp(40px, 8vw, 110px) 40px; }
-  .hero h1 { font-size: clamp(42px, 8.2vw, 116px); letter-spacing: -.045em; line-height: .98; margin: 18px 0 40px; max-width: 13.5ch; font-weight: 700; }
-  mark { background: var(--m); color: var(--ink); padding: 0 .14em; border-radius: .18em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-  mark.m-dark { color: #fff; }
-  .hero-foot { display: grid; gap: 24px; align-items: end; }
-  @media (min-width: 900px) { .hero-foot { grid-template-columns: 1.2fr 1fr; gap: 48px; } .hero-foot .pills { justify-content: flex-end; } }
-  .lede { font-size: clamp(17px, 2vw, 20px); color: var(--ink-2); max-width: 34em; margin: 0; }
-
-  .sec-head { display: grid; gap: 8px; margin: 110px 0 28px; }
-  @media (min-width: 900px) { .sec-head { grid-template-columns: 1fr 1fr; align-items: end; } }
-  .sec-head h2 { font-size: clamp(32px, 4.6vw, 56px); letter-spacing: -.04em; }
-  .sec-head p { color: var(--ink-3); margin: 0; max-width: 32em; }
-
-  .bento { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
-  @media (min-width: 860px) { .bento { grid-template-columns: repeat(2, 1fr); } .bento .span-full { grid-column: 1 / -1; } .bento.small { grid-template-columns: repeat(3, 1fr); } .bento.small.two { grid-template-columns: repeat(2, 1fr); } }
-  .card-in { display: flex; flex-direction: column; height: 100%; background: var(--card); border: 1px solid var(--rule); border-radius: calc(var(--radius) + 8px); padding: 10px; text-decoration: none; color: inherit; position: relative; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
-  a.card-in:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-  .card-in :global(.cover img) { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
-  a.card-in:hover :global(.cover img) { transform: scale(1.025); }
-  .txt { padding: 20px 14px 14px; }
-  .txt h3 { font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -.03em; margin: 12px 0 10px; }
-  .small .txt h3 { font-size: 21px; margin-top: 4px; }
-  .txt p { color: var(--ink-2); font-size: 15.5px; }
-  .meta { display: flex; gap: 6px; flex-wrap: wrap; margin: 0; }
-  .meta .pill { font-size: 13px; padding: 4px 12px; }
-  .go { position: absolute; top: 24px; right: 24px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--card); color: var(--ink); font-size: 18px; box-shadow: var(--shadow); transition: transform .3s; }
-  a.card-in:hover .go { transform: rotate(45deg); }
-  @media (min-width: 860px) {
-    .span-full .card-in { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; }
-    .span-full .card-in :global(.cover) { aspect-ratio: 16 / 11; }
-    .span-full .txt { padding: 24px 28px; }
-    .span-full .txt h3 { font-size: clamp(30px, 3.4vw, 44px); }
-    .span-full .go { left: 24px; right: auto; }
-  }
-
-  .quotes { display: grid; gap: 18px; }
-  @media (min-width: 900px) { .quotes { grid-template-columns: 1.45fr 1fr; } }
-  .quotes figure { margin: 0; padding: 30px; background: var(--q); border-radius: var(--radius); display: flex; flex-direction: column; gap: 20px; position: relative; }
-  .qmark { font-family: var(--display); font-size: 96px; line-height: .6; height: 36px; font-weight: 700; }
-  .quotes blockquote { margin: 0; font-size: 17px; line-height: 1.6; flex: 1; }
-  .quotes figcaption { display: flex; gap: 12px; align-items: center; font-size: 14px; }
-
-  .av { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--b, #fff); font-family: var(--display); font-weight: 700; font-size: 14px; flex: none; color: var(--ink); }
-  .quotes .av { background: rgba(255,255,255,.7); }
-  .cv-cols { display: grid; gap: 18px; }
-  @media (min-width: 900px) { .cv-cols { grid-template-columns: 1.4fr 1fr; align-items: start; } }
-  .rows { list-style: none; padding: 10px 22px; margin: 0; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); }
-  .rows li { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--rule); }
-  .rows li:last-child { border-bottom: 0; }
-  .rows .t { font-weight: 600; line-height: 1.35; }
-  .rows small { font-weight: 400; color: var(--ink-3); font-size: 14px; }
-  .rows .m { grid-column: 2; font-size: 13px; color: var(--ink-3); font-family: var(--mono); }
-  @media (min-width: 560px) { .rows li { grid-template-columns: auto 1fr auto; } .rows .m { grid-column: auto; text-align: right; } }
-</style>

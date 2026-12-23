@@ -1,0 +1,6 @@
+---
+// A live prototype (Figma or any page) in a frame. Loads only when scrolled to.
+interface Props { src: string; title: string; }
+const { src, title } = Astro.props;
+---
+<div class="embed"><iframe src={src} title={title} loading="lazy" allowfullscreen></iframe></div>

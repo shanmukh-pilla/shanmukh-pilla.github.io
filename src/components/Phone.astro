@@ -1,0 +1,8 @@
+---
+// A screen inside a CSS phone frame. <Phone src alt width={180} />
+import { imgSize } from '../lib';
+interface Props { src: string; alt: string; width?: number; peek?: boolean; }
+const { src, alt, width = 180, peek = false } = Astro.props;
+const size = await imgSize(src);
+---
+<div class:list={['phone', { peek }]} style={`--pw:${width}px`}><img src={src} alt={alt} {...size} loading="lazy" decoding="async" /></div>
