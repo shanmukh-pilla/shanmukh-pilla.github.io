@@ -7,7 +7,7 @@ coverAlt: Dark dashboard showing heart rate, detected activity Walking and a 94 
 color: '#1f1b4d'
 dark: true
 frame: browser
-ready: false
+ready: true
 kind: more
 order: 12
 role: [Full-stack development]
@@ -15,5 +15,36 @@ tools: [React, FastAPI, Socket.IO]
 tags: [Wearables, XAI, Real-time]
 ---
 
-## Full case study in progress
+## The question
 
+Activity recognition is everywhere in wearables, health and sports. Usually it just says "Running" and stops there. It doesn't say why, how sure it is, or which signals led to that guess. I built this dashboard to explore how a real-time system can show its reasoning next to its predictions.
+
+<Figure
+  src="/images/home/home-8.webp"
+  alt="Dark dashboard with heart rate 74 BPM, confidence 93 percent, detected activity Walking, a 94 percent confidence ring, a heart rate trend and AI reasoning notes"
+  caption="The live dashboard: sensor feed, the detected activity, a confidence ring, the heart-rate trend and the reasoning behind the prediction."
+  n="1"
+  framed
+/>
+
+## Three layers
+
+<Cards cols={3} items={[
+  { k: 'Data', title: 'Sensor simulation', body: 'The back end streams simulated wearable data: heart rate, acceleration, gyroscope and activity states.' },
+  { k: 'View', title: 'Live dashboard', body: 'KPIs, activity status, confidence indicators and sensor widgets, updating in real time.' },
+  { k: 'Why', title: 'Explanations', body: 'Short reasons next to each prediction, such as "elevated heart rate detected" or "continuous movement identified".' },
+]} />
+
+## How it is built
+
+```
+Sensor simulation → FastAPI back end → activity service
+  → Socket.IO stream → React dashboard
+  → classification → confidence → explanation → interface
+```
+
+Updates arrive through Socket.IO, so the dashboard changes without page refreshes. It simulates recognition of walking, running, standing and sitting.
+
+## What I took from it
+
+Real-time interfaces tempt you to show more numbers. The useful part was the opposite: a short, human explanation next to each prediction, so the person watching can decide whether to trust it.

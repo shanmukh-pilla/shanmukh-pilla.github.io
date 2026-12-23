@@ -7,7 +7,7 @@ coverAlt: AI Solution Architect dashboard with analysis, architecture diagram, m
 color: '#b8e986'
 dark: false
 frame: browser
-ready: false
+ready: true
 kind: more
 order: 11
 role: [Development, Dashboard design]
@@ -15,5 +15,47 @@ tools: [Python, Streamlit, Pandas]
 tags: [Decision support, Human-centred AI]
 ---
 
-## Full case study in progress
+## Why build it
 
+Building with AI is no longer the hard part. Deciding how to build it is. Which model? Do you need retrieval-augmented generation? Which architecture pattern? How do you balance cost, performance and complexity? Those decisions are usually made from scattered docs, benchmarks and blog posts.
+
+AI Solution Architect treats that planning as a structured workflow. You describe a use case, and the tool helps you reason about how the solution should be designed, instead of generating AI output itself.
+
+<Figure
+  src="/images/ai-solution-architect/ai-solution-architect-1.webp"
+  alt="Dashboard with an analysis panel, an architecture diagram, cost estimate, model ranking and a solution score of 6.62"
+  caption="One use case, analysed: problem type, a suggested architecture, cost notes, a model ranking and an overall solution score."
+  n="1"
+  framed
+/>
+
+## How it works
+
+<Steps items={[
+  { k: '01', title: 'Analyse the problem', body: 'Domain, complexity and requirements of the use case.' },
+  { k: '02', title: 'Assess architecture', body: 'Which patterns fit, and what they need.' },
+  { k: '03', title: 'Compare models', body: 'Candidate models and approaches side by side.' },
+  { k: '04', title: 'Score and recommend', body: 'Feasibility, complexity and next steps.', hl: true },
+]} />
+
+The point is to show trade-offs, not to hand over one "correct" answer.
+
+## Design challenges
+
+<Cards cols={3} items={[
+  { title: 'Judgement into structure', body: 'Architecture decisions are usually qualitative. I turned solution characteristics into explicit evaluation criteria.' },
+  { title: 'Guidance without overload', body: 'Recommendations stay at the level of architecture, so they help without burying people in technical detail.' },
+  { title: 'Many variables, one view', body: 'Visual panels and a structured score make a complex decision easier to read.' },
+]} />
+
+<Figure
+  src="/images/ai-solution-architect/ai-solution-architect-2.webp"
+  alt="Further view of the AI Solution Architect dashboard"
+  caption="The recommendation view."
+  n="2"
+  framed
+/>
+
+## Reflection
+
+What struck me while building this: AI system design is still treated as an informal process, even as it gets more complex. A tool that makes the reasoning explicit and visible can make those decisions easier to discuss and check.
