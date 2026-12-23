@@ -15,7 +15,7 @@ tools: [Unity 6, C#]
 tags: [Spatial computing, Mixed reality]
 ---
 
-## Idea :: The idea
+## Idea :: Information that appears **when you touch the object.** [wide]
 
 In mixed reality and spatial interfaces, information increasingly lives on objects instead of in menus. I built a small Unity prototype to try the simplest version of that: touch an object, and its information appears.
 
@@ -29,7 +29,7 @@ Food and nutrition are just the example. The same pattern works for learning too
   framed
 />
 
-## How it works :: How it works
+## How it works
 
 <Steps items={[
   { k: '01', title: 'Select an object', body: 'The interaction is detected on the object.' },
@@ -40,6 +40,6 @@ Food and nutrition are just the example. The same pattern works for learning too
 
 I built it in three layers: the scene with its objects, an information layer with data attached to each object, and an interaction layer that connects selection to one shared panel. Keeping data, interaction and display separate made it easy to add objects.
 
-## Scope :: Why it is deliberately small
+## Scope :: Deliberately **small.**
 
 I kept the prototype simple on purpose so the interaction pattern is what you notice: information shows up only when it becomes relevant, and the interface stays quiet otherwise.

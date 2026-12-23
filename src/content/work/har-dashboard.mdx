@@ -15,7 +15,7 @@ tools: [React, FastAPI, Socket.IO]
 tags: [Wearables, XAI, Real-time]
 ---
 
-## Question :: The question
+## Question :: Can a prediction **explain itself?** [wide]
 
 Activity recognition is everywhere in wearables, health and sports. Usually it just says "Running" and stops there. It doesn't say why, how sure it is, or which signals led to that guess. I built this dashboard to explore how a real-time system can show its reasoning next to its predictions.
 
@@ -27,7 +27,7 @@ Activity recognition is everywhere in wearables, health and sports. Usually it j
   framed
 />
 
-## Three layers :: Three layers
+## Three layers :: Signal, prediction, **reason.** [wide]
 
 <Cards cols={3} items={[
   { k: 'Data', title: 'Sensor simulation', body: 'The back end streams simulated wearable data: heart rate, acceleration, gyroscope and activity states.' },
@@ -35,7 +35,7 @@ Activity recognition is everywhere in wearables, health and sports. Usually it j
   { k: 'Why', title: 'Explanations', body: 'Short reasons next to each prediction, such as "elevated heart rate detected" or "continuous movement identified".' },
 ]} />
 
-## Build :: How it is built
+## Build
 
 ```
 Sensor simulation → FastAPI back end → activity service
@@ -45,6 +45,6 @@ Sensor simulation → FastAPI back end → activity service
 
 Updates arrive through Socket.IO, so the dashboard changes without page refreshes. It simulates recognition of walking, running, standing and sitting.
 
-## Takeaways :: What I took from it
+## Takeaways
 
 Real-time interfaces tempt you to show more numbers. The useful part was the opposite: a short, human explanation next to each prediction, so the person watching can decide whether to trust it.
