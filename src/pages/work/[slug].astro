@@ -25,6 +25,7 @@ import Pipe from '../../components/Pipe.astro';
 import FlowChart from '../../components/FlowChart.astro';
 import Ring from '../../components/Ring.astro';
 import Who from '../../components/Who.astro';
+import Dash from '../../components/Dash.astro';
 import Shot from '../../components/Shot.astro';
 
 export async function getStaticPaths() {
@@ -38,5 +39,5 @@ const { entry, next } = Astro.props;
 const { Content } = await render(entry);
 ---
 <CaseStudy entry={entry} next={next}>
-  <Content components={{ Figure, Gallery, Cards, Stats, Steps, Trio, Bars, BarsRow, Todo, Phone, Phones, Flow, TaskBar, RQ, Embed, Learned, Palette, Tree, Decide, Pipe, FlowChart, Ring, Who, Shot }} />
+  <Content components={{ Figure, Gallery, Cards, Stats, Steps, Trio, Bars, BarsRow, Todo, Phone, Phones, Flow, TaskBar, RQ, Embed, Learned, Palette, Tree, Decide, Pipe, FlowChart, Ring, Who, Shot, Dash }} />
 </CaseStudy>

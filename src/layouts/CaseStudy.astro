@@ -43,21 +43,33 @@ const meta = [
         </div>
       </section>
       <slot />
-      <section class="panel w-s end-panel" id="s-end" data-label="Thanks">
-        <p class="lbl" aria-hidden="true">The end</p>
-        <div class="body">
-          <h2>Thanks for reading.</h2>
-          <p>That was {d.title}. If you would like to talk about it, or about a role, I would love to hear from you.</p>
-          <div class="end-btns">
-            <button class="btn to-start" type="button">↑ Back to the start</button>
-            {next && <a class="btn dark next-case" href={`/work/${next.id}/`}>Next case study →<span class="nx">{next.data.title}</span></a>}
-            <a class="rb close-x" href={back} aria-label="Close and go back to all work" title="Close"><Icons name="x" /></a>
-          </div>
-        </div>
-      </section>
+      {next ? (
+        <section class="panel w-l end-panel next-panel" id="s-end" data-label="Next case study">
+          <p class="lbl" aria-hidden="true">Up next</p>
+          <a class="body next-card" href={`/work/${next.id}/`} style={`--nc:${next.data.color}`}>
+            <div class="nc-text">
+              <span class="nc-k">Next case study</span>
+              <h2>{next.data.title}</h2>
+              <p>{next.data.outcome}</p>
+              <span class="nc-go">Read it <i aria-hidden="true">→</i></span>
+            </div>
+            <div class="nc-art"><img src={next.data.cover} alt="" loading="lazy" decoding="async" /></div>
+          </a>
+        </section>
+      ) : (
+        <section class="panel w-s end-panel" id="s-end" data-label="All work">
+          <p class="lbl" aria-hidden="true">The end</p>
+          <div class="body"><a class="btn dark" href={back}>Back to all work →</a></div>
+        </section>
+      )}
     </main>
     <nav class="dock" aria-label="Chapters">
-      <div class="seg" id="chapters"></div>
+      <button class="rb step prev" type="button" aria-label="Previous chapter"><Icons name="left" /></button>
+      <div class="chap">
+        <button class="chap-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="chapters"><span class="cn">01</span><span class="ct">Intro</span><span class="cc" aria-hidden="true">▾</span></button>
+        <div class="chap-pop" id="chapters" hidden></div>
+      </div>
+      <button class="rb step next" type="button" aria-label="Next chapter"><Icons name="right" /></button>
       <button class="rb view" type="button" aria-label="Switch between side-scrolling and top-to-bottom reading" title="Change reading direction"><span class="ico-v"><Icons name="rows" /></span><span class="ico-h"><Icons name="cols" /></span></button>
       <a class="rb" href={back} aria-label="Close and go back to all work"><Icons name="x" /></a>
     </nav>
@@ -76,19 +88,29 @@ const meta = [
       const horizontal = () => getComputedStyle(canvas).display === 'flex';
       const go = (p: HTMLElement) => horizontal() ? p.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' }) : p.scrollIntoView({ behavior: 'smooth', block: 'start' });
       nav.innerHTML = '';
-      const links = panels.map((p) => {
+      const btn = document.querySelector<HTMLButtonElement>('.chap-btn')!;
+      const pad = (n: number) => String(n).padStart(2, '0');
+      const open = (v: boolean) => { nav.hidden = !v; btn.setAttribute('aria-expanded', String(v)); if (v) nav.querySelector<HTMLElement>('a.on')?.scrollIntoView({ block: 'nearest' }); };
+      btn.addEventListener('click', (e) => { e.stopPropagation(); open(nav.hidden); }, { signal });
+      document.addEventListener('click', (e) => { if (!nav.hidden && !(e.target as HTMLElement).closest('.chap')) open(false); }, { signal });
+      const links = panels.map((p, i) => {
         const a = document.createElement('a');
         a.href = '#' + p.id;
-        a.textContent = p.dataset.label || '';
-        a.addEventListener('click', (e) => { e.preventDefault(); go(p); });
+        a.innerHTML = `<span class="cn">${pad(i + 1)}</span><span></span>`;
+        (a.lastChild as HTMLElement).textContent = p.dataset.label || '';
+        a.addEventListener('click', (e) => { e.preventDefault(); open(false); go(p); });
         nav.appendChild(a);
         return a;
       });
-      const setOn = (id: string) => links.forEach((a) => {
+      let cur = 0;
+      const setOn = (id: string) => links.forEach((a, i) => {
         const on = a.hash === '#' + id;
         a.classList.toggle('on', on);
-        if (on) nav.scrollTo({ left: a.offsetLeft - nav.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' });
+        if (on) { cur = i; btn.querySelector('.cn')!.textContent = pad(i + 1); btn.querySelector('.ct')!.textContent = panels[i].dataset.label || ''; }
       });
+      const step = (d: number) => go(panels[Math.max(0, Math.min(panels.length - 1, cur + d))]);
+      document.querySelector('.rb.step.prev')?.addEventListener('click', () => step(-1), { signal });
+      document.querySelector('.rb.step.next')?.addEventListener('click', () => step(1), { signal });
       let io: IntersectionObserver;
       const watch = () => {
         io?.disconnect();
@@ -121,7 +143,6 @@ const meta = [
         e.preventDefault();
         canvas.scrollBy({ left: e.deltaY * 1.2 });
       }, { passive: false, signal });
-      document.querySelector('.to-start')?.addEventListener('click', () => go(panels[0]), { signal });
       // Any screen in the story opens full size.
       const box = document.createElement('div');
       box.className = 'lightbox';
@@ -130,20 +151,52 @@ const meta = [
       signal.addEventListener('abort', () => box.remove());
       const shut = () => box.classList.remove('open');
       box.addEventListener('click', shut);
-      canvas.querySelectorAll<HTMLImageElement>('.panel .body img').forEach((img) => {
+      canvas.querySelectorAll<HTMLImageElement>('.panel .body img:not(.nolb)').forEach((img) => {
         img.classList.add('zoomable');
         img.addEventListener('click', () => { const big = box.querySelector('img')!; big.src = img.currentSrc || img.src; big.alt = img.alt; box.classList.add('open'); }, { signal });
       });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && box.classList.contains('open')) { shut(); return; }
+        if (e.key === 'Escape' && !nav.hidden) { open(false); btn.focus(); return; }
         if (e.key === 'Escape') { location.href = back; return; }
         if (!horizontal()) return;
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-          const i = links.findIndex((a) => a.classList.contains('on'));
-          const j = Math.max(0, Math.min(panels.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)));
-          go(panels[j]);
+          step(e.key === 'ArrowRight' ? 1 : -1);
         }
       }, { signal });
+      // Dashboard stage: tabs, click to zoom, move to pan.
+      canvas.querySelectorAll<HTMLElement>('[data-dash]').forEach((d) => {
+        const view = d.querySelector<HTMLElement>('.dash-view')!;
+        const imgs = [...view.querySelectorAll<HTMLImageElement>('img')];
+        const tabs = [...d.querySelectorAll<HTMLButtonElement>('.dash-tabs button')];
+        const show = (i: number) => { view.classList.remove('zoom'); imgs.forEach((im, j) => im.classList.toggle('on', i === j)); tabs.forEach((t, j) => t.setAttribute('aria-selected', String(i === j))); };
+        tabs.forEach((t, i) => t.addEventListener('click', () => show(i), { signal }));
+        const aim = (e: PointerEvent) => { const r = view.getBoundingClientRect(); view.style.setProperty('--zx', `${((e.clientX - r.left) / r.width) * 100}%`); view.style.setProperty('--zy', `${((e.clientY - r.top) / r.height) * 100}%`); };
+        view.addEventListener('click', (e) => { aim(e as PointerEvent); view.classList.toggle('zoom'); }, { signal });
+        view.addEventListener('pointermove', aim, { signal });
+        view.addEventListener('pointerleave', () => view.classList.remove('zoom'), { signal });
+      });
+      // Pieces appear one after another as they come into view, sideways or downwards.
+      const root = document.documentElement;
+      root.classList.remove('rv-on');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        const S = '.body > p, .body > ul, .body > figure, .shot, .phones-row figure, .decide li, .dh, .pipe, .pipe li, .fc li, .ia-root, .ia-br > li, .who li, .ring, .ring-box li, .strat > li, .chips3 > *, .two > *, .four > *, .gallery figure, .learned > li, .palette > *, .lim > li, .hmw, .split2 > *, .dash, .next-card, .intro-panel .left > *, .intro-panel .visual, .body > .cards > *, .stats > *';
+        const els = [...canvas.querySelectorAll<HTMLElement>(S)];
+        els.forEach((el) => { const sib = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0; el.style.setProperty('--i', String(Math.min(sib, 8))); el.classList.add('rv'); });
+        let rio: IntersectionObserver;
+        const arm = () => {
+          rio?.disconnect();
+          root.classList.toggle('rv-x', horizontal());
+          rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), horizontal() ? { root: canvas, rootMargin: '0px -4% 0px 0px', threshold: 0.12 } : { rootMargin: '0px 0px -6% 0px', threshold: 0.12 });
+          els.forEach((el) => { if (!el.classList.contains('in')) rio.observe(el); });
+        };
+        arm();
+        root.classList.add('rv-on');
+        document.querySelector('.rb.view')?.addEventListener('click', () => requestAnimationFrame(arm), { signal });
+        signal.addEventListener('abort', () => { rio?.disconnect(); root.classList.remove('rv-on'); });
+        // Never leave anything hidden: if the observer goes quiet, show everything after a while.
+        setTimeout(() => { if (signal.aborted) return; const vis = els.filter((el) => { const r = el.getBoundingClientRect(); return r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight; }); vis.forEach((el) => el.classList.add('in')); }, 2500);
+      }
     }
     document.addEventListener('astro:page-load', () => { if (document.querySelector('.canvas')) initCase(); else stop?.abort(); });
   </script>

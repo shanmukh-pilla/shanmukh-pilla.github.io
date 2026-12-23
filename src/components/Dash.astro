@@ -1,0 +1,21 @@
+---
+// A web dashboard on a stage: tabs switch screens, click (or tap) to zoom into detail, move to pan.
+// <Dash items={[{ src, alt, t, n? }]} />
+import { imgSize } from '../lib';
+interface Item { src: string; alt: string; t: string; n?: string; }
+interface Props { items: Item[]; }
+const { items } = Astro.props;
+const sized = await Promise.all(items.map(async (it) => ({ ...it, size: await imgSize(it.src) })));
+---
+<div class="dash" data-dash>
+  <div class="dash-tabs" role="tablist">
+    {sized.map((it, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-i={i}><b>{it.t}</b>{it.n && <span>{it.n}</span>}</button>)}
+  </div>
+  <div class="dash-stage">
+    <div class="dash-bar" aria-hidden="true"><i></i><i></i><i></i><span>admin.set4npl</span></div>
+    <div class="dash-view">
+      {sized.map((it, i) => <img class:list={['nolb', { on: i === 0 }]} src={it.src} alt={it.alt} {...it.size} loading="lazy" decoding="async" data-i={i} />)}
+    </div>
+    <span class="dash-hint" aria-hidden="true">Click to zoom · move to look around</span>
+  </div>
+</div>
