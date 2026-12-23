@@ -658,3 +658,4 @@ html:has(.cs) { scroll-snap-type: y proximity; }
 .home, .dock { transition: filter .35s ease; }
 html:has(dialog.sheet[open]) .home, html:has(dialog.sheet[open]) .dock { filter: blur(14px); }
 html:has(.lightbox.open) .cs { filter: blur(14px); }
+.handle .soc::after, .socials .soc::after { display: none !important; content: none; }
