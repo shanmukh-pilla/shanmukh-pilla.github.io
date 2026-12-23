@@ -535,3 +535,6 @@ figcaption .fig { background: var(--soft); color: var(--ink-3); }
 /* Dock: plain glass, ink for the current item */
 .dock .seg a.on { background: var(--ink); color: var(--bg); box-shadow: none; }
 .intro-panel .kicker i { background: var(--ink); }
+.prose figure .frame { justify-content: center; } .prose figure .frame img { width: auto; max-width: 100%; max-height: min(62vh, 560px); object-fit: contain; }
+.panel > .body { overflow-x: hidden; }
+.prose figure .frame img { box-shadow: none; }
