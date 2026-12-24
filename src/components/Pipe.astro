@@ -8,7 +8,7 @@ const { title, items = [] } = Astro.props as { title?: string; items: I[] };
   <ol style={`--n:${items.length}`}>
     {items.map((it, i) => (
       <li style={`--c:${it.c ?? `var(--k${(i % 6) + 1}, #3154f5)`}`}>
-        <i>{i + 1}</i><b>{it.t}</b>{it.n && <span>{it.n}</span>}
+        <i>{String(i + 1).padStart(2, "0")}</i><b>{it.t}</b>{it.n && <span>{it.n}</span>}
       </li>
     ))}
   </ol>

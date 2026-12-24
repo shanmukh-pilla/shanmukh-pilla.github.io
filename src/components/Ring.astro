@@ -1,17 +1,12 @@
 ---
-// A score ring made of weighted parts.  <Ring center="0–100" sub="trust score" parts={[{ label, pct, c? }]} note? />
+// A score made of weighted parts, drawn as one stacked bar.  <Ring center="0–100" sub="trust score" parts={[{ label, pct, c? }]} note? />
 interface P { label: string; pct: number; c?: string; }
 const { center, sub, parts = [], note } = Astro.props as { center: string; sub?: string; parts: P[]; note?: string };
-let acc = 0;
 const cols = parts.map((p, i) => p.c ?? `var(--k${i + 1}, #3154f5)`);
-const stops = parts.map((p, i) => { const a = acc; acc += p.pct; return `${cols[i]} ${a}% ${acc - 0.6}%, #fff ${acc - 0.6}% ${acc}%`; }).join(',');
 ---
-<div class="ring-box">
-  <div class="ring" style={`background:conic-gradient(${stops})`} role="img" aria-label={`${center} ${sub ?? ''}: ` + parts.map((p) => `${p.label} ${p.pct}%`).join(', ')}>
-    <div><b>{center}</b>{sub && <span>{sub}</span>}</div>
-  </div>
-  <ul>
-    {parts.map((p, i) => <li style={`--c:${cols[i]};--w:${p.pct}%`}><span>{p.label}</span><b>{p.pct}%</b><i></i></li>)}
-    {note && <li class="rn">{note}</li>}
-  </ul>
+<div class="score" role="img" aria-label={`${center} ${sub ?? ''}: ` + parts.map((p) => `${p.label} ${p.pct}%`).join(', ')}>
+  <p class="score-h"><b>{center}</b>{sub && <span>{sub}</span>}</p>
+  <div class="score-bar" aria-hidden="true">{parts.map((p, i) => <i style={`--c:${cols[i]};flex:${p.pct}`}><span>{p.pct}%</span></i>)}</div>
+  <ul class="score-key">{parts.map((p, i) => <li style={`--c:${cols[i]}`}><b>{p.pct}%</b>{p.label}</li>)}</ul>
+  {note && <p class="score-note">{note}</p>}
 </div>

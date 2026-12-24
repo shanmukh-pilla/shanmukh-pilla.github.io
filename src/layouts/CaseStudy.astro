@@ -64,14 +64,17 @@ const meta = [
       )}
     </main>
     <nav class="dock" aria-label="Chapters">
-      <button class="rb step prev" type="button" aria-label="Previous chapter"><Icons name="left" /></button>
-      <div class="chap">
-        <button class="chap-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="chapters"><span class="cn">•</span><span class="ct">Intro</span><span class="cc" aria-hidden="true">▾</span></button>
-        <div class="chap-pop" id="chapters" hidden></div>
+      <div class="pill">
+        <button class="pb step prev" type="button" aria-label="Previous chapter"><Icons name="left" /></button>
+        <div class="chap">
+          <button class="chap-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="chapters"><span class="cn">•</span><span class="ct">Intro</span><span class="cc" aria-hidden="true"><Icons name="chev" /></span></button>
+          <div class="chap-pop" id="chapters" hidden></div>
+        </div>
+        <button class="pb step next" type="button" aria-label="Next chapter"><Icons name="right" /></button>
+        <span class="sep" aria-hidden="true"></span>
+        <button class="pb rb view" type="button" aria-label="Switch between side-scrolling and top-to-bottom reading" title="Change reading direction"><span class="ico-v"><Icons name="rows" /></span><span class="ico-h"><Icons name="cols" /></span></button>
+        <a class="pb" href={back} aria-label="Close and go back to all work"><Icons name="x" /></a>
       </div>
-      <button class="rb step next" type="button" aria-label="Next chapter"><Icons name="right" /></button>
-      <button class="rb view" type="button" aria-label="Switch between side-scrolling and top-to-bottom reading" title="Change reading direction"><span class="ico-v"><Icons name="rows" /></span><span class="ico-h"><Icons name="cols" /></span></button>
-      <a class="rb" href={back} aria-label="Close and go back to all work"><Icons name="x" /></a>
     </nav>
   </div>
   <script>
@@ -110,8 +113,8 @@ const meta = [
         if (on) { cur = i; btn.querySelector('.cn')!.textContent = pad(i); btn.querySelector('.ct')!.textContent = panels[i].dataset.label || ''; }
       });
       const step = (d: number) => go(panels[Math.max(0, Math.min(panels.length - 1, cur + d))]);
-      document.querySelector('.rb.step.prev')?.addEventListener('click', () => step(-1), { signal });
-      document.querySelector('.rb.step.next')?.addEventListener('click', () => step(1), { signal });
+      document.querySelector('.pb.step.prev')?.addEventListener('click', () => step(-1), { signal });
+      document.querySelector('.pb.step.next')?.addEventListener('click', () => step(1), { signal });
       let io: IntersectionObserver;
       const watch = () => {
         io?.disconnect();
@@ -181,7 +184,7 @@ const meta = [
       const root = document.documentElement;
       root.classList.remove('rv-on');
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-        const S = '.body > p, .body > ul, .body > figure, .shot, .phones-row figure, .decide li, .dh, .pipe, .pipe li, .fc li, .ia-root, .ia-br > li, .who li, .ring, .ring-box li, .strat > li, .chips3 > *, .two > *, .four > *, .gallery figure, .learned > li, .palette > *, .lim > li, .hmw, .split2 > *, .dash, .next-card, .intro-panel .left > *, .intro-panel .visual, .body > .cards > *, .stats > *';
+        const S = '.body > p, .body > ul, .body > figure, .shot, .phones-row figure, .decide li, .dh, .pipe, .pipe li, .fc li, .ia-root, .ia-br > li, .who li, .score, .strat > li, .chips3 > *, .two > *, .four > *, .gallery figure, .learned > li, .palette > *, .lim > li, .hmw, .split2 > *, .dash, .next-card, .intro-panel .left > *, .intro-panel .visual, .body > .cards > *, .stats > *';
         const els = [...canvas.querySelectorAll<HTMLElement>(S)];
         els.forEach((el) => { const sib = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0; el.style.setProperty('--i', String(Math.min(sib, 8))); el.classList.add('rv'); });
         let rio: IntersectionObserver;

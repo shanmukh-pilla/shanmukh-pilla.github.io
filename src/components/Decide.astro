@@ -8,7 +8,7 @@ const { a = 'What we saw', b = 'What we decided', items = [] } = Astro.props as 
   <ol>
     {items.map((it, i) => (
       <li style={`--c:${it.c ?? `var(--k${(i % 6) + 1}, #3154f5)`}`}>
-        <p class="da"><i>{i + 1}</i>{it.a}</p>
+        <p class="da"><i>{String(i + 1).padStart(2, "0")}</i>{it.a}</p>
         <span class="dl" aria-hidden="true"></span>
         <p class="db"><span class="sr">Decision: </span>{it.b}</p>
       </li>
